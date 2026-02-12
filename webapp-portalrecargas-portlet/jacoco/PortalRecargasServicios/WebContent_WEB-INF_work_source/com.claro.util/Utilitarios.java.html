@@ -1,0 +1,733 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>Utilitarios.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.util</a> &gt; <span class="el_source">Utilitarios.java</span></div><h1>Utilitarios.java</h1><pre class="source lang-java linenums">package com.claro.util;
+
+import java.io.IOException;
+import java.io.Serializable;
+import java.io.UnsupportedEncodingException;
+import java.net.URLDecoder;
+
+import java.net.URLEncoder;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.UUID;
+
+import javax.crypto.spec.DESedeKeySpec;
+
+import org.apache.log4j.Logger;
+
+import com.bowstreet.appserver.utils.Base64;
+import com.bowstreet.util.IXml;
+import com.bowstreet.util.JSONUtil;
+import com.bowstreet.webapp.WebAppAccess;
+import com.claro.domain.BodyDefaultResponse;
+import com.claro.domain.BodyResponse;
+import com.claro.domain.BodyValueResponse;
+import com.claro.domain.CryptRequestBean;
+import com.claro.domain.HeaderDefaultResponse;
+import com.claro.domain.HeaderRequestBean;
+import com.claro.domain.HeaderStatusDefault;
+import com.claro.domain.HeaderValueResponse;
+import com.claro.domain.MessageResponse;
+import com.claro.domain.VarArg;
+import com.claro.services.ConsultasCompras;
+import com.fasterxml.jackson.core.JsonGenerationException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+<span class="nc" id="L39">public class Utilitarios implements Serializable {</span>
+<span class="fc" id="L40">  private static Utils utils = new Utils();</span>
+
+  /**
+   * create for jllopez
+   */
+  private static final long serialVersionUID = 1L;
+<span class="fc" id="L46">  private static final Logger log = Logger.getLogger(ConsultasCompras.class);</span>
+<span class="fc" id="L47">  private static final ObjectMapper mapper = new ObjectMapper();</span>
+
+  public static void llenarHeaderRequestDataPowerAPP(WebAppAccess webAppAccess,
+	  HeaderRequestBean headerRequestBean, String metodo, String operacion)
+	  throws IOException {
+
+<span class="fc" id="L53">	VarArg varArg = new VarArg();</span>
+<span class="fc" id="L54">	String transactionID = &quot;&quot;;</span>
+<span class="fc" id="L55">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L56">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="fc" id="L57">	String fechaActual = new SimpleDateFormat(&quot;yyyy-MM-dd'T'HH:mm:ssZ&quot;)</span>
+<span class="fc" id="L58">	    .format(new Date());</span>
+<span class="fc" id="L59">	transactionID = UUID.randomUUID().toString();</span>
+<span class="fc" id="L60">	datosSession.findElement(Constantes.SES_ID_TRANSACCION).setText(</span>
+<span class="fc" id="L61">	    transactionID);</span>
+<span class="fc" id="L62">	log.info(&quot;1 transactionID :&quot; + transactionID);</span>
+<span class="fc" id="L63">	headerRequestBean.setPid(transactionID);</span>
+<span class="fc" id="L64">	headerRequestBean.setIdTransaccion(transactionID);</span>
+<span class="fc" id="L65">	headerRequestBean.setCountry(Constantes.VALOR_COUNTRY);</span>
+<span class="fc" id="L66">	headerRequestBean.setLanguage(Constantes.VALOR_LANGUAGE);</span>
+<span class="fc" id="L67">	headerRequestBean.setConsumer(&quot;&quot;);</span>
+<span class="fc" id="L68">	headerRequestBean.setSystem(Constantes.VALOR_SYSTEM);</span>
+<span class="fc" id="L69">	headerRequestBean.setModulo(metodo);</span>
+<span class="fc" id="L70">	headerRequestBean.setUserId(Constantes.VALOR_USR);</span>
+<span class="fc" id="L71">	headerRequestBean.setDispositivo(Constantes.VALOR_DISPOSITIVO);</span>
+
+	// LEA - Pivot One
+<span class="pc bpc" id="L74" title="1 of 2 branches missed.">	if (operacion.equals(Constantes.HEADER_OPERACION_QUERY_PIVOT_VALUE)) {</span>
+<span class="fc" id="L75">	  headerRequestBean.setWsIp(Constantes.VALOR_WSIP_PIVOT);</span>
+<span class="fc" id="L76">	} else {</span>
+<span class="nc" id="L77">	  headerRequestBean.setWsIp(Constantes.VALOR_WSIP);</span>
+	}
+
+<span class="fc" id="L80">	datosSession.findElement(Constantes.SES_WS_IP).setText(</span>
+<span class="fc" id="L81">	    Constantes.VALOR_WSIP);</span>
+<span class="fc" id="L82">	headerRequestBean.setOperation(operacion);</span>
+<span class="fc" id="L83">	headerRequestBean.setTimestamp(fechaActual);</span>
+<span class="fc" id="L84">	headerRequestBean.setMsgType(Constantes.VALOR_MSG_REQUEST);</span>
+<span class="fc" id="L85">	headerRequestBean.setCanal(datosSession.findElement(Constantes.SES_CANAL)</span>
+<span class="fc" id="L86">	    .getText());</span>
+	// LEA - Pivot One
+<span class="pc bpc" id="L88" title="1 of 2 branches missed.">	if (operacion.equals(Constantes.HEADER_OPERACION_QUERY_PIVOT_VALUE)) {</span>
+<span class="fc" id="L89">	  headerRequestBean.setVarArg(varArg);</span>
+	}
+<span class="fc" id="L91">  }</span>
+
+  public static IXml setearResponseObtenerTipoCliente(
+	  WebAppAccess webAppAccess, IXml result, String idRespuestaDatosLinea,
+	  Utils utilitario) {
+<span class="fc" id="L96">	log.info(&quot;1 inicio setearResponseObtenerTipoCliente&quot;);</span>
+<span class="fc" id="L97">	IXml resultResponse = null;</span>
+<span class="fc" id="L98">	MessageResponse messageResponse = new MessageResponse();</span>
+<span class="fc" id="L99">	BodyResponse bodyResponse = new BodyResponse();</span>
+<span class="fc" id="L100">	BodyDefaultResponse bodyDefaultResponse = new BodyDefaultResponse();</span>
+<span class="fc" id="L101">	BodyValueResponse bodyValueResponse = new BodyValueResponse();</span>
+<span class="fc" id="L102">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L103">	    Constantes.VAR_DATOS_SESION);</span>
+
+	try {
+<span class="fc" id="L106">	  IXml xmlMsisdn = Utilitarios.obtenerBodyResponseIdentificarUsuario(</span>
+<span class="fc" id="L107">		  webAppAccess, result);</span>
+<span class="fc" id="L108">	  String msisdn = xmlMsisdn.findElement(&quot;msisdn&quot;).getText();</span>
+<span class="fc" id="L109">	  String tipoCliente = utilitario.getSafelySessionVariableItem(</span>
+<span class="fc" id="L110">		  datosSession, Constantes.SES_TIPO_CLIENTE);</span>
+<span class="fc" id="L111">	  String tipoLinea = utilitario.getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L112">		  Constantes.SES_TIPO_LINEA);</span>
+<span class="fc" id="L113">	  String correoClaro = utilitario.getSafelySessionVariableItem(</span>
+<span class="fc" id="L114">		  datosSession, Constantes.SES_EMAIL_CLARO);</span>
+<span class="fc" id="L115">	  String plan = utilitario.getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L116">		  Constantes.SES_PLAN);</span>
+<span class="fc" id="L117">	  String codigoPlanComercial = utilitario.getSafelySessionVariableItem(</span>
+<span class="fc" id="L118">		  datosSession, Constantes.SES_COD_PLAN_COMERCIAL);</span>
+<span class="fc" id="L119">	  String codigoPlanTarifario = utilitario.getSafelySessionVariableItem(</span>
+<span class="fc" id="L120">		  datosSession, Constantes.SES_COD_PLAN_TARIFARIO);</span>
+
+<span class="fc bfc" id="L122" title="All 2 branches covered.">	  if (isValid(correoClaro)) {</span>
+<span class="fc" id="L123">		bodyValueResponse.setEmailClaro(true);</span>
+<span class="fc" id="L124">	  } else {</span>
+<span class="fc" id="L125">		bodyValueResponse.setEmailClaro(false);</span>
+	  }
+	  
+<span class="fc" id="L128">	  bodyValueResponse.setCodigoTipoLinea(utilitario.getSafelySessionVariableItem(datosSession, Constantes.SES_CODIGO_TIPO_LINEA));</span>
+<span class="fc" id="L129">	  log.info(&quot;CodigoTipoLinea - bodyValueResponse: &quot;+bodyValueResponse.getCodigoTipoLinea());</span>
+<span class="fc" id="L130">	  bodyValueResponse.setCodigoTipoPlan(utilitario.getSafelySessionVariableItem(datosSession, Constantes.SES_CODIGO_TIPO_PLAN));</span>
+<span class="fc" id="L131">      log.info(&quot;CodigoTipoPlan - bodyValueResponse: &quot;+bodyValueResponse.getCodigoTipoPlan());</span>
+	  
+<span class="fc" id="L133">	  bodyValueResponse.setMsisdn(msisdn);</span>
+<span class="fc" id="L134">	  bodyValueResponse.setPlanRoaming(plan);</span>
+<span class="fc" id="L135">	  bodyValueResponse.setTipoCliente(tipoCliente);</span>
+<span class="fc" id="L136">	  bodyValueResponse.setTipoLinea(tipoLinea);</span>
+<span class="fc" id="L137">	  bodyValueResponse.setIdRespuesta(Integer.parseInt(idRespuestaDatosLinea));</span>
+<span class="fc" id="L138">	  bodyValueResponse.setCodigoPlanComercial(codigoPlanComercial);</span>
+<span class="fc" id="L139">	  bodyValueResponse.setCodigoPlanTarifario(codigoPlanTarifario);</span>
+<span class="fc" id="L140">	  bodyValueResponse.setCodigoBloqueo(utilitario</span>
+<span class="fc" id="L141">		  .getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L142">		      Constantes.SES_CODIGO_BLOQUEO));</span>
+
+<span class="fc" id="L144">	  bodyValueResponse.setCsIdPub(utilitario.getSafelySessionVariableItem(</span>
+<span class="fc" id="L145">		  datosSession, Constantes.SES_CSIDPUB));</span>
+<span class="fc" id="L146">	  log.info(&quot;CsIdPub - bodyValueResponse: &quot; + bodyValueResponse.getCsIdPub());</span>
+
+<span class="fc" id="L148">	  bodyValueResponse.setMensaje(Constantes.VALOR_MENSAJE_EXITO);</span>
+
+<span class="fc" id="L150">	  bodyValueResponse.setPivot(utilitario.getSafelySessionVariableItem(</span>
+<span class="fc" id="L151">		  datosSession, Constantes.QUERY_PIVOT_LINETYPE));</span>
+
+<span class="fc" id="L153">	  bodyDefaultResponse.setBodyValueResponse(bodyValueResponse);</span>
+<span class="fc" id="L154">	  bodyResponse.setBodyDefaultResponse(bodyDefaultResponse);</span>
+<span class="fc" id="L155">	  messageResponse.setBodyResponse(bodyResponse);</span>
+
+<span class="fc" id="L157">	  String input = &quot;&quot;;</span>
+<span class="fc" id="L158">	  input = mapper.writeValueAsString(messageResponse);</span>
+<span class="fc" id="L159">	  resultResponse = utilitario.convertJson2Xml(input);</span>
+
+<span class="pc" id="L161">	} catch (JsonGenerationException e) {</span>
+<span class="nc" id="L162">	  e.printStackTrace();</span>
+<span class="nc" id="L163">	} catch (JsonMappingException e) {</span>
+<span class="nc" id="L164">	  e.printStackTrace();</span>
+<span class="nc" id="L165">	} catch (IOException e) {</span>
+<span class="nc" id="L166">	  e.printStackTrace();</span>
+	}
+<span class="fc" id="L168">	return resultResponse;</span>
+  }
+
+  public static IXml setearErrorGeneral(WebAppAccess webAppAccess,
+	  String operacion) {
+<span class="nc" id="L173">	IXml result = null;</span>
+<span class="nc" id="L174">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess, operacion);</span>
+<span class="nc" id="L175">	log.info(mensajeLog + &quot;1 inicio setearErrorGeneral&quot;);</span>
+<span class="nc" id="L176">	MessageResponse messageResponse = new MessageResponse();</span>
+<span class="nc" id="L177">	BodyResponse bodyResponse = new BodyResponse();</span>
+<span class="nc" id="L178">	BodyDefaultResponse bodyDefaultResponse = new BodyDefaultResponse();</span>
+<span class="nc" id="L179">	BodyValueResponse bodyValueResponse = new BodyValueResponse();</span>
+<span class="nc" id="L180">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L181">	    Constantes.VAR_DATOS_SESION);</span>
+
+	try {
+<span class="nc bnc" id="L184" title="All 2 branches missed.">	  if (operacion.equalsIgnoreCase(Constantes.METODO_CAPCHA)) {</span>
+<span class="nc" id="L185">		bodyValueResponse.setIdRespuesta(Constantes.VALOR_ERROR_CAPCHA);</span>
+<span class="nc" id="L186">	  } else {</span>
+<span class="nc" id="L187">		bodyValueResponse.setIdRespuesta(Constantes.VALOR_ERROR_GENERAL);</span>
+	  }
+<span class="nc" id="L189">	  bodyValueResponse.setMensaje(operacion);</span>
+<span class="nc" id="L190">	  bodyValueResponse.setIdTransaccional(datosSession.findElement(</span>
+<span class="nc" id="L191">		  Constantes.SES_ID_TRANSACCION).getText());</span>
+
+<span class="nc" id="L193">	  bodyDefaultResponse.setBodyValueResponse(bodyValueResponse);</span>
+<span class="nc" id="L194">	  bodyResponse.setBodyDefaultResponse(bodyDefaultResponse);</span>
+<span class="nc" id="L195">	  messageResponse.setBodyResponse(bodyResponse);</span>
+
+<span class="nc" id="L197">	  String input = &quot;&quot;;</span>
+<span class="nc" id="L198">	  input = mapper.writeValueAsString(messageResponse);</span>
+<span class="nc" id="L199">	  result = JSONUtil.json2Xml(input);</span>
+<span class="nc" id="L200">	} catch (JsonGenerationException e) {</span>
+<span class="nc" id="L201">	  log.error(&quot;Error al generar JSON &quot;, e);</span>
+<span class="nc" id="L202">	} catch (JsonMappingException e) {</span>
+<span class="nc" id="L203">	  log.error(&quot;Error al generar JSON &quot;, e);</span>
+<span class="nc" id="L204">	} catch (IOException e) {</span>
+<span class="nc" id="L205">	  log.error(&quot;Error al generar error general &quot;, e);</span>
+	}
+
+<span class="nc" id="L208">	return result;</span>
+  }
+
+  public static IXml setearErrorControladoIdentificarUsuario(
+	  WebAppAccess webAppAccess, IXml result) {
+<span class="nc" id="L213">	log.info(&quot;1 inicio setearErrorControladoIdentificarUsuario&quot;);</span>
+<span class="nc" id="L214">	IXml xmlResult = null;</span>
+<span class="nc" id="L215">	MessageResponse messageResponse = new MessageResponse();</span>
+<span class="nc" id="L216">	BodyResponse bodyResponse = new BodyResponse();</span>
+<span class="nc" id="L217">	BodyDefaultResponse bodyDefaultResponse = new BodyDefaultResponse();</span>
+<span class="nc" id="L218">	BodyValueResponse bodyValueResponse = new BodyValueResponse();</span>
+	try {
+<span class="nc" id="L220">	  IXml xmlStatus = Utilitarios.obtenerBodyResponseStatus(webAppAccess,</span>
+<span class="nc" id="L221">		  result);</span>
+<span class="nc" id="L222">	  Integer idRespuesta = Integer.parseInt(xmlStatus.findElement(</span>
+<span class="nc" id="L223">		  Constantes.RESPONSE_BODY_CODIGO_RESPUESTA).getText());</span>
+<span class="nc" id="L224">	  String mensaje = xmlStatus.findElement(&quot;descripcionRespuesta&quot;).getText();</span>
+<span class="nc" id="L225">	  bodyValueResponse.setMensaje(mensaje);</span>
+<span class="nc" id="L226">	  bodyValueResponse.setIdRespuesta(idRespuesta);</span>
+<span class="nc" id="L227">	  bodyDefaultResponse.setBodyValueResponse(bodyValueResponse);</span>
+<span class="nc" id="L228">	  bodyResponse.setBodyDefaultResponse(bodyDefaultResponse);</span>
+<span class="nc" id="L229">	  messageResponse.setBodyResponse(bodyResponse);</span>
+<span class="nc" id="L230">	  String input = &quot;&quot;;</span>
+<span class="nc" id="L231">	  input = mapper.writeValueAsString(messageResponse);</span>
+<span class="nc" id="L232">	  xmlResult = JSONUtil.json2Xml(input);</span>
+<span class="nc" id="L233">	} catch (JsonGenerationException e) {</span>
+<span class="nc" id="L234">	  e.printStackTrace();</span>
+<span class="nc" id="L235">	} catch (JsonMappingException e) {</span>
+<span class="nc" id="L236">	  e.printStackTrace();</span>
+<span class="nc" id="L237">	} catch (IOException e) {</span>
+<span class="nc" id="L238">	  e.printStackTrace();</span>
+	}
+
+<span class="nc" id="L241">	return xmlResult;</span>
+  }
+
+  public static IXml setearErrorControladoOtrosMetodos(
+	  WebAppAccess webAppAccess, IXml result) {
+
+<span class="nc" id="L247">	log.info(&quot;1 inicio setearErrorControladoOtrosMetodos&quot;);</span>
+<span class="nc" id="L248">	IXml xmlResult = null;</span>
+<span class="nc" id="L249">	MessageResponse messageResponse = new MessageResponse();</span>
+<span class="nc" id="L250">	BodyResponse bodyResponse = new BodyResponse();</span>
+<span class="nc" id="L251">	BodyDefaultResponse bodyDefaultResponse = new BodyDefaultResponse();</span>
+<span class="nc" id="L252">	BodyValueResponse bodyValueResponse = new BodyValueResponse();</span>
+	try {
+<span class="nc" id="L254">	  IXml xmlStatus = Utilitarios.obtenerBodyResponseDefault(webAppAccess,</span>
+<span class="nc" id="L255">		  result);</span>
+<span class="nc" id="L256">	  Integer idRespuesta = Integer.parseInt(xmlStatus.findElement(</span>
+<span class="nc" id="L257">		  Constantes.RESPONSE_ID_RESPUESTA).getText());</span>
+<span class="nc" id="L258">	  String mensaje = xmlStatus.findElement(Constantes.RESPONSE_MENSAJE)</span>
+<span class="nc" id="L259">		  .getText();</span>
+<span class="nc" id="L260">	  bodyValueResponse.setMensaje(mensaje);</span>
+<span class="nc" id="L261">	  bodyValueResponse.setIdRespuesta(idRespuesta);</span>
+<span class="nc" id="L262">	  bodyDefaultResponse.setBodyValueResponse(bodyValueResponse);</span>
+<span class="nc" id="L263">	  bodyResponse.setBodyDefaultResponse(bodyDefaultResponse);</span>
+<span class="nc" id="L264">	  messageResponse.setBodyResponse(bodyResponse);</span>
+<span class="nc" id="L265">	  String input = &quot;&quot;;</span>
+<span class="nc" id="L266">	  input = mapper.writeValueAsString(messageResponse);</span>
+<span class="nc" id="L267">	  xmlResult = JSONUtil.json2Xml(input);</span>
+
+<span class="nc" id="L269">	} catch (JsonGenerationException e) {</span>
+<span class="nc" id="L270">	  e.printStackTrace();</span>
+<span class="nc" id="L271">	} catch (JsonMappingException e) {</span>
+<span class="nc" id="L272">	  e.printStackTrace();</span>
+<span class="nc" id="L273">	} catch (IOException e) {</span>
+<span class="nc" id="L274">	  e.printStackTrace();</span>
+	}
+
+<span class="nc" id="L277">	return xmlResult;</span>
+  }
+
+  public static IXml setearErrorControladoValidarUsuario(
+	  WebAppAccess webAppAccess, String idRespuesta, String mensajeRespuesta) {
+<span class="nc" id="L282">	final String nombreMetodo = &quot;setearErrorControladoValidarUsuario&quot;;</span>
+<span class="nc" id="L283">	log.info(&quot;1 inicio &quot; + nombreMetodo);</span>
+<span class="nc" id="L284">	IXml xmlResult = null;</span>
+<span class="nc" id="L285">	MessageResponse messageResponse = new MessageResponse();</span>
+<span class="nc" id="L286">	BodyResponse bodyResponse = new BodyResponse();</span>
+<span class="nc" id="L287">	HeaderDefaultResponse headerDefaultResponse = new HeaderDefaultResponse();</span>
+<span class="nc" id="L288">	HeaderValueResponse headerValueResponse = new HeaderValueResponse();</span>
+<span class="nc" id="L289">	HeaderStatusDefault headerStatus = new HeaderStatusDefault();</span>
+<span class="nc" id="L290">	BodyDefaultResponse bodyDefaultResponse = new BodyDefaultResponse();</span>
+<span class="nc" id="L291">	BodyValueResponse bodyValueResponse = new BodyValueResponse();</span>
+	try {
+<span class="nc" id="L293">	  headerStatus.setType(&quot;0&quot;);</span>
+<span class="nc" id="L294">	  headerValueResponse.setStatus(headerStatus);</span>
+<span class="nc" id="L295">	  headerDefaultResponse.setHeaderValueResponse(headerValueResponse);</span>
+<span class="nc" id="L296">	  bodyValueResponse.setMensaje(mensajeRespuesta);</span>
+<span class="nc" id="L297">	  bodyValueResponse.setIdRespuesta(Integer.valueOf(idRespuesta));</span>
+<span class="nc" id="L298">	  bodyDefaultResponse.setBodyValueResponse(bodyValueResponse);</span>
+<span class="nc" id="L299">	  bodyResponse.setHeaderDefaultResponse(headerDefaultResponse);</span>
+<span class="nc" id="L300">	  bodyResponse.setBodyDefaultResponse(bodyDefaultResponse);</span>
+<span class="nc" id="L301">	  messageResponse.setBodyResponse(bodyResponse);</span>
+<span class="nc" id="L302">	  String input = &quot;&quot;;</span>
+<span class="nc" id="L303">	  input = mapper.writeValueAsString(messageResponse);</span>
+<span class="nc" id="L304">	  xmlResult = JSONUtil.json2Xml(input);</span>
+
+<span class="nc" id="L306">	} catch (JsonGenerationException e) {</span>
+<span class="nc" id="L307">	  log.error(&quot;Error al generar JSON&quot;, e);</span>
+<span class="nc" id="L308">	} catch (JsonMappingException e) {</span>
+<span class="nc" id="L309">	  log.error(&quot;Error al generar JSON&quot;, e);</span>
+<span class="nc" id="L310">	} catch (IOException e) {</span>
+<span class="nc" id="L311">	  log.error(&quot;Error al generar JSON&quot;, e);</span>
+	}
+<span class="nc" id="L313">	log.info(&quot;1 fin &quot; + nombreMetodo);</span>
+<span class="nc" id="L314">	return xmlResult;</span>
+  }
+
+  public static String obtenerMensajeLog(WebAppAccess webAppAccess,
+	  String operacion) {
+<span class="pc bpc" id="L319" title="1 of 2 branches missed.">	if (webAppAccess != null) {</span>
+<span class="fc" id="L320">	  String mensajeLog = &quot;&quot;;</span>
+<span class="fc" id="L321">	  String idOperacion = &quot;&quot;;</span>
+<span class="fc" id="L322">	  String transactionID = &quot;&quot;;</span>
+<span class="fc" id="L323">	  String newIdSesion = &quot;&quot;;</span>
+<span class="fc" id="L324">	  IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L325">		  Constantes.VAR_DATOS_SESION);</span>
+<span class="fc" id="L326">	  String idTransaccion = datosSession.findElement(</span>
+<span class="fc" id="L327">		  Constantes.SES_ID_TRANSACCION).getText();</span>
+<span class="fc" id="L328">	  log.info(&quot;idTransaccion :&quot; + idTransaccion);</span>
+
+<span class="fc" id="L330">	  transactionID = UUID.randomUUID().toString();</span>
+<span class="fc" id="L331">	  datosSession.findElement(Constantes.SES_ID_TRANSACCION).setText(</span>
+<span class="fc" id="L332">		  transactionID);</span>
+<span class="fc" id="L333">	  idOperacion = transactionID;</span>
+
+<span class="fc" id="L335">	  String idSesion = utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L336">		  Constantes.SES_ID_TRANSACCION_UNICO);</span>
+	  // idSesion=idSesion.equals(Constantes.VALOR_VACIO)?Constantes.FALTA_DEFINIR:idSesion;
+
+<span class="pc bpc" id="L339" title="1 of 2 branches missed.">	  if (idSesion.equals(Constantes.VALOR_VACIO)) {</span>
+<span class="nc" id="L340">		log.info(&quot;idSesion Vacio - Autogenerar newIdSesion&quot;);</span>
+<span class="nc" id="L341">		newIdSesion = utils.startAndSaveSessionID(datosSession);</span>
+<span class="nc bnc" id="L342" title="All 2 branches missed.">		if (newIdSesion.equals(Constantes.VALOR_VACIO)) {</span>
+<span class="nc" id="L343">		  idSesion = Constantes.FALTA_DEFINIR;</span>
+<span class="nc" id="L344">		} else {</span>
+<span class="nc" id="L345">		  idSesion = newIdSesion;</span>
+		}
+	  }
+
+<span class="fc" id="L349">	  String idSesionFragment = String.format(&quot;[idSesion: %s] &quot;, idSesion);</span>
+
+<span class="fc" id="L351">	  mensajeLog = &quot;[&quot; + operacion + &quot; - &quot; + idOperacion + &quot;]&quot;;</span>
+<span class="fc" id="L352">	  mensajeLog += idSesionFragment;</span>
+<span class="fc" id="L353">	  return mensajeLog;</span>
+	} else {
+<span class="nc" id="L355">	  return Constantes.VALOR_VACIO;</span>
+	}
+  }
+
+  public static String obtenerMensajeLogKeepIdTx(WebAppAccess webAppAccess,
+	  String operacion) {
+	try {
+<span class="pc bpc" id="L362" title="1 of 2 branches missed.">	  if (webAppAccess != null) {</span>
+<span class="nc" id="L363">		String mensajeLog = &quot;&quot;;</span>
+<span class="nc" id="L364">		String idOperacion = &quot;&quot;;</span>
+<span class="nc" id="L365">		IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L366">		    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L367">		idOperacion = datosSession.findElement(Constantes.SES_ID_TRANSACCION)</span>
+<span class="nc" id="L368">		    .getText();</span>
+<span class="nc" id="L369">		String idSesion = utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L370">		    Constantes.SES_ID_TRANSACCION_UNICO);</span>
+<span class="nc bnc" id="L371" title="All 2 branches missed.">		idSesion = idSesion.equals(Constantes.VALOR_VACIO) ? Constantes.FALTA_DEFINIR</span>
+<span class="nc" id="L372">		    : idSesion;</span>
+<span class="nc" id="L373">		String idSesionFragment = String.format(&quot;[idSesion: %s] &quot;, idSesion);</span>
+<span class="nc" id="L374">		mensajeLog = &quot;[&quot; + operacion + &quot; - &quot; + idOperacion + &quot;]&quot;;</span>
+<span class="nc" id="L375">		mensajeLog += idSesionFragment;</span>
+<span class="nc" id="L376">		return mensajeLog;</span>
+	  } else {
+<span class="fc" id="L378">		return Constantes.VALOR_VACIO;</span>
+	  }
+<span class="nc" id="L380">	} catch (Exception e) {</span>
+<span class="nc" id="L381">	  log.error(&quot;Ocurrio error controlado obtenerMensajeLogKeepIdTx&quot;, e);</span>
+<span class="nc" id="L382">	  return Constantes.VALOR_VACIO;</span>
+	}
+  }
+
+  public static Boolean llegoLimiteConsulta(WebAppAccess webAppAccess) {
+<span class="nc" id="L387">	log.info(&quot;1 inicio obtenerIdSession&quot;);</span>
+<span class="nc" id="L388">	Boolean puedeConsultar = true;</span>
+<span class="nc" id="L389">	IXml datosContador = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L390">	    Constantes.VAR_CONTADOR_REQUEST);</span>
+<span class="nc" id="L391">	String idSessionTemp = datosContador.findElement(Constantes.SES_ID_SESSION)</span>
+<span class="nc" id="L392">	    .getText();</span>
+<span class="nc" id="L393">	String idSession = webAppAccess.getHttpServletRequest().getSession()</span>
+<span class="nc" id="L394">	    .getId();</span>
+	// webAppAccess.getHttpServletRequest().getSession().getId();
+<span class="nc" id="L396">	log.info(&quot;22 idSessionTemp :&quot; + idSessionTemp);</span>
+<span class="nc" id="L397">	log.info(&quot;2222 idSession :&quot; + idSession);</span>
+<span class="nc" id="L398">	Integer contadorWas = 1;</span>
+<span class="nc" id="L399">	Integer contador = 0;</span>
+
+<span class="nc bnc" id="L401" title="All 4 branches missed.">	if (!idSessionTemp.equalsIgnoreCase(&quot;&quot;) &amp;&amp; !idSessionTemp.isEmpty()</span>
+<span class="nc bnc" id="L402" title="All 2 branches missed.">	    &amp;&amp; idSessionTemp != null) {</span>
+<span class="nc" id="L403">	  log.info(&quot;2 entra if  session != null&quot;);</span>
+<span class="nc" id="L404">	  contador = Integer.parseInt(datosContador.findElement(</span>
+<span class="nc" id="L405">		  Constantes.SES_NRO_INTENTOS).getText());</span>
+<span class="nc" id="L406">	  log.info(&quot;2 contador :&quot; + contador);</span>
+<span class="nc" id="L407">	  String idContador = &quot;&quot;;</span>
+<span class="nc bnc" id="L408" title="All 2 branches missed.">	  if (idSessionTemp.equalsIgnoreCase(idSession)) {</span>
+<span class="nc" id="L409">		log.info(&quot;2 entra if  id == id&quot;);</span>
+<span class="nc bnc" id="L410" title="All 2 branches missed.">		if (contador &lt;= contadorWas) {</span>
+<span class="nc" id="L411">		  log.info(&quot;3 entra if  contador &lt; contadorWas&quot;);</span>
+<span class="nc" id="L412">		  contador = contador + 1;</span>
+<span class="nc" id="L413">		  idContador = contador.toString();</span>
+<span class="nc" id="L414">		  datosContador.findElement(Constantes.SES_NRO_INTENTOS).setText(</span>
+<span class="nc" id="L415">			  idContador);</span>
+<span class="nc" id="L416">		  datosContador.findElement(Constantes.SES_ID_SESSION).setText(</span>
+<span class="nc" id="L417">			  idSession);</span>
+<span class="nc" id="L418">		} else {</span>
+<span class="nc" id="L419">		  log.info(&quot;2 entra if  contador &gt; contadorWas&quot;);</span>
+<span class="nc" id="L420">		  puedeConsultar = false;</span>
+<span class="nc" id="L421">		  webAppAccess.getHttpServletRequest().getSession().invalidate();</span>
+		}
+
+<span class="nc" id="L424">	  } else {</span>
+<span class="nc" id="L425">		log.info(&quot;2 entra if  id != id&quot;);</span>
+<span class="nc" id="L426">		puedeConsultar = false;</span>
+	  }
+<span class="nc" id="L428">	} else {</span>
+<span class="nc" id="L429">	  String idContador = &quot;&quot;;</span>
+<span class="nc" id="L430">	  log.info(&quot;2 entra else  session == null&quot;);</span>
+<span class="nc" id="L431">	  contador = contador + 1;</span>
+<span class="nc" id="L432">	  idContador = contador.toString();</span>
+<span class="nc" id="L433">	  datosContador.findElement(Constantes.SES_NRO_INTENTOS)</span>
+<span class="nc" id="L434">		  .setText(idContador);</span>
+<span class="nc" id="L435">	  datosContador.findElement(Constantes.SES_ID_SESSION).setText(idSession);</span>
+	}
+
+<span class="nc" id="L438">	return puedeConsultar;</span>
+  }
+
+  public static IXml obtenerBodyUltimaRecarga(WebAppAccess webAppAccess,
+	  IXml result) {
+<span class="nc" id="L443">	IXml xmlRecarga = result.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L444">	    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L445">	    .findElement(Constantes.RESPONSE_BODY_RECARGA_CURSOR).cloneElement();</span>
+
+<span class="nc" id="L447">	return xmlRecarga;</span>
+  }
+
+  public static IXml obtenerBodyResponse(WebAppAccess webAppAccess, IXml result) {
+<span class="nc" id="L451">	IXml resultBody = result.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L452">	    .findElement(Constantes.RESPONSE_BODY).cloneElement();</span>
+<span class="nc" id="L453">	return resultBody;</span>
+  }
+
+  public static IXml obtenerBodyResponseDefault(WebAppAccess webAppAccess,
+	  IXml result) {
+
+<span class="nc" id="L459">	IXml resultBody = result.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L460">	    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L461">	    .findElement(Constantes.RESPONSE_BODY_DEFAULT).cloneElement();</span>
+
+<span class="nc" id="L463">	return resultBody;</span>
+  }
+
+  public static String obtenerBodyResponseDefaultID(WebAppAccess webAppAccess,
+	  IXml result) {
+
+<span class="nc" id="L469">	String resultBody = result</span>
+<span class="nc" id="L470">	    .findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L471">	    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L472">	    .findElement(Constantes.RESPONSE_BODY_DEFAULT)</span>
+<span class="nc" id="L473">	    .findElement(Constantes.RESPONSE_ID_RESPUESTA).getText();</span>
+
+<span class="nc" id="L475">	return resultBody;</span>
+  }
+
+  public static IXml obtenerBodyResponse(IXml datosLinea) {
+<span class="nc" id="L479">	return datosLinea.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L480">	    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L481">	    .findElement(Constantes.RESPONSE_BODY_OBJET);</span>
+  }
+
+  public static IXml obtenerBodyResponseIdentificarUsuario(
+	  WebAppAccess webAppAccess, IXml result) {
+
+<span class="fc" id="L487">	IXml resultBody = result.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="fc" id="L488">	    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="fc" id="L489">	    .findElement(Constantes.RESPONSE_OBTENER_TIPO_CLIENTE).cloneElement();</span>
+
+<span class="fc" id="L491">	return resultBody;</span>
+  }
+
+  public static IXml obtenerBodyResponseStatus(WebAppAccess webAppAccess,
+	  IXml result) {
+
+<span class="nc" id="L497">	IXml resultBody = result.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L498">	    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L499">	    .findElement(Constantes.RESPONSE_RESPONSE_STATUS).cloneElement();</span>
+
+<span class="nc" id="L501">	return resultBody;</span>
+  }
+
+  public static String obtenerResponseStatus(WebAppAccess webAppAccess,
+	  IXml result) {
+<span class="nc" id="L506">	String resultStatus = &quot;&quot;;</span>
+
+<span class="nc" id="L508">	resultStatus = result.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L509">	    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L510">	    .findElement(Constantes.RESPONSE_RESPONSE_STATUS)</span>
+<span class="nc" id="L511">	    .findElement(Constantes.RESPONSE_BODY_CODIGO_RESPUESTA).getText();</span>
+
+<span class="nc" id="L513">	return resultStatus;</span>
+  }
+
+  public static String obtenerHeaderResponseStatus(WebAppAccess webAppAccess,
+	  IXml result) {
+<span class="nc" id="L518">	String resultStatus = &quot;&quot;;</span>
+
+<span class="nc" id="L520">	resultStatus = result.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L521">	    .findElement(Constantes.RESPONSE_HEADER)</span>
+<span class="nc" id="L522">	    .findElement(Constantes.RESPONSE_HEADER_RESPONSE)</span>
+<span class="nc" id="L523">	    .findElement(Constantes.RESPONSE_HEADER_STATUS)</span>
+<span class="nc" id="L524">	    .findElement(Constantes.RESPONSE_TYPE).getText();</span>
+
+<span class="nc" id="L526">	return resultStatus;</span>
+  }
+
+  // TODO: usar el metodo setXml para limpiar la sesion ya que el actual no
+  // funciona
+  public static void limpiarVariableSession(WebAppAccess webAppAccess) {
+<span class="nc" id="L532">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L533">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L534">	IXml datosSessionTemp = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L535">	    Constantes.VAR_DATOS_SESION_TEMP);</span>
+<span class="nc" id="L536">	datosSession = datosSessionTemp.cloneElement();</span>
+<span class="nc" id="L537">	log.info(&quot;Datos Session&quot; + datosSession);</span>
+	// log.info(webAppAccess.getVariables().getXml(
+	// Constantes.VAR_DATOS_SESION));
+<span class="nc" id="L540">  }</span>
+
+  public static IXml obtenerBodyDatosDeLinea(WebAppAccess webAppAccess,
+	  IXml datosDeLinea) {
+<span class="nc" id="L544">	IXml resultDatosDeLinea = null;</span>
+<span class="nc" id="L545">	resultDatosDeLinea = datosDeLinea</span>
+<span class="nc" id="L546">	    .findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L547">	    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L548">	    .findElement(Constantes.RESPONSE_DATOS_LINEA).cloneElement();</span>
+
+<span class="nc" id="L550">	return resultDatosDeLinea;</span>
+  }
+
+  public static String desencriptar(String codigoEncriptado,
+	  byte[] llaveDescencriptar) {
+<span class="fc" id="L555">	log.info(&quot;[---------------- Inicio de desencriptamiento   ----------------]&quot;);</span>
+<span class="fc" id="L556">	String codigoDesencriptado = null;</span>
+	try {
+	  // codigoEncriptado=URLDecoder.decode(codigoEncriptado,&quot;UTF-8&quot;);
+	  // log.info(&quot;urldecoded: &quot;+codigoEncriptado);
+<span class="fc" id="L560">	  DESedeKeySpec keySpe = new DESedeKeySpec(llaveDescencriptar);</span>
+<span class="fc" id="L561">	  codigoDesencriptado = TripleDESEncryption.decrypt(codigoEncriptado,</span>
+<span class="fc" id="L562">		  keySpe);</span>
+<span class="fc" id="L563">	  log.info(&quot;Codigo encriptado: &quot; + codigoDesencriptado);</span>
+
+<span class="fc" id="L565">	} catch (Exception e) {</span>
+<span class="fc" id="L566">	  log.info(&quot;No se pudo desencriptar &quot;, e);</span>
+	}
+<span class="fc" id="L568">	log.info(&quot;LLAVE DE DESENCRIPTACION.................&quot; + llaveDescencriptar</span>
+<span class="fc" id="L569">	    + &quot;...................\n&quot;);</span>
+<span class="fc" id="L570">	log.info(&quot;CODIGO A  DESENCRIPTAR ..................&quot; + codigoEncriptado</span>
+<span class="fc" id="L571">	    + &quot;.........\n&quot;);</span>
+<span class="fc" id="L572">	log.info(&quot;CODIGO DESENCRIPTADO.....................&quot; + codigoDesencriptado</span>
+<span class="fc" id="L573">	    + &quot;......\n&quot;);</span>
+<span class="fc" id="L574">	log.info(&quot;[---------------- Fin de desencriptamiento   ----------------]&quot;);</span>
+
+<span class="fc" id="L576">	return codigoDesencriptado;</span>
+
+  }
+
+  public static String desencriptarEncode(String codigoEncriptado,
+	  byte[] llaveDescencriptar) {
+<span class="fc" id="L582">	log.info(&quot;Inicio desencriptarEncode &quot; + codigoEncriptado);</span>
+	try {
+<span class="fc" id="L584">	  codigoEncriptado = URLDecoder.decode(codigoEncriptado, Constantes.UTF_8);</span>
+<span class="pc" id="L585">	} catch (UnsupportedEncodingException e) {</span>
+<span class="nc" id="L586">	  log.error(&quot;Error applying urldecode: &quot;, e);</span>
+<span class="nc" id="L587">	  return null;</span>
+<span class="fc" id="L588">	} catch (Exception e) {</span>
+<span class="fc" id="L589">	  log.error(&quot;Error general urldecode: &quot;, e);</span>
+<span class="fc" id="L590">	  return null;</span>
+	}
+<span class="fc" id="L592">	log.info(&quot;fin desencriptarEncode &quot; + codigoEncriptado);</span>
+<span class="fc" id="L593">	return desencriptar(codigoEncriptado, llaveDescencriptar);</span>
+  }
+
+  public static String encriptar(String codigoEncriptar,
+	  byte[] llaveDescencriptar) {
+<span class="fc" id="L598">	String codigoEncriptado = null;</span>
+	try {
+
+<span class="fc" id="L601">	  DESedeKeySpec keySpe = new DESedeKeySpec(llaveDescencriptar);</span>
+<span class="fc" id="L602">	  codigoEncriptado = TripleDESEncryption.encrypt(codigoEncriptar, keySpe);</span>
+<span class="fc" id="L603">	  codigoEncriptado = URLEncoder.encode(codigoEncriptado, Constantes.UTF_8);</span>
+<span class="fc" id="L604">	  log.info(&quot;Codigo encriptado: &quot; + codigoEncriptado);</span>
+<span class="fc" id="L605">	} catch (Exception e) {</span>
+<span class="fc" id="L606">	  log.info(&quot;No se pudo encriptar&quot; + e);</span>
+<span class="fc" id="L607">	  throw new RuntimeException(&quot;No se pudo encriptar&quot;, e);</span>
+	}
+<span class="fc" id="L609">	log.info(&quot;LLAVE DE ENCRIPTACION.................&quot; + llaveDescencriptar</span>
+<span class="fc" id="L610">	    + &quot;...................\n&quot;);</span>
+<span class="fc" id="L611">	log.info(&quot;CODIGO ENCRIPTADO........................&quot; + codigoEncriptado</span>
+<span class="fc" id="L612">	    + &quot;.........\n&quot;);</span>
+<span class="fc" id="L613">	log.info(&quot;[---------------- Fin de encriptamiento   ----------------]&quot;);</span>
+
+<span class="fc" id="L615">	return codigoEncriptado;</span>
+  }
+
+  public static String leerBase64(String textoOscuro) {
+<span class="nc" id="L619">	String textoClaro = Constantes.VALOR_VACIO;</span>
+	try {
+<span class="nc" id="L621">	  textoClaro = Base64.decode(textoOscuro);</span>
+<span class="nc" id="L622">	} catch (Exception e) {</span>
+<span class="nc" id="L623">	  log.error(&quot;Error convirtiendo base64: &quot; + textoOscuro, e);</span>
+	}
+<span class="nc" id="L625">	return textoClaro;</span>
+
+  }
+
+  public static String decrypt(CryptRequestBean cryptRequest) {
+<span class="fc" id="L630">	return desencriptar(cryptRequest.getTextoOscuro(), cryptRequest.getKey()</span>
+<span class="fc" id="L631">	    .getBytes());</span>
+  }
+
+  public static String getValueOrDefaultString(String value) {
+<span class="nc bnc" id="L635" title="All 4 branches missed.">	return (value != null &amp;&amp; !value.isEmpty()) ? value : Constantes.VALOR_VACIO;</span>
+  }
+
+  public static String getValueOrEmptyString(String value) {
+<span class="fc bfc" id="L639" title="All 2 branches covered.">	return value != null ? value : Constantes.VALOR_VACIO;</span>
+  }
+
+  public static IXml setearErrorControladoEstadoLineaMigrada(
+	  WebAppAccess webAppAccess) {
+<span class="nc" id="L644">	log.info(&quot;1 inicio setearErrorControladoEstadoLineaMigrada&quot;);</span>
+<span class="nc" id="L645">	IXml xmlResult = null;</span>
+<span class="nc" id="L646">	MessageResponse messageResponse = new MessageResponse();</span>
+<span class="nc" id="L647">	BodyResponse bodyResponse = new BodyResponse();</span>
+<span class="nc" id="L648">	BodyDefaultResponse bodyDefaultResponse = new BodyDefaultResponse();</span>
+<span class="nc" id="L649">	BodyValueResponse bodyValueResponse = new BodyValueResponse();</span>
+	try {
+<span class="nc" id="L651">	  Integer idRespuesta = Integer</span>
+<span class="nc" id="L652">		  .parseInt(Constantes.CODIGO_RESPUESTA_ESTADO_MIGRANDO);</span>
+<span class="nc" id="L653">	  String mensaje = Constantes.MENSAJE_RESPUESTA_ESTADO_MIGRANDO;</span>
+<span class="nc" id="L654">	  bodyValueResponse.setMensaje(mensaje);</span>
+<span class="nc" id="L655">	  bodyValueResponse.setIdRespuesta(idRespuesta);</span>
+<span class="nc" id="L656">	  bodyDefaultResponse.setBodyValueResponse(bodyValueResponse);</span>
+<span class="nc" id="L657">	  bodyResponse.setBodyDefaultResponse(bodyDefaultResponse);</span>
+<span class="nc" id="L658">	  messageResponse.setBodyResponse(bodyResponse);</span>
+<span class="nc" id="L659">	  String input = &quot;&quot;;</span>
+<span class="nc" id="L660">	  input = mapper.writeValueAsString(messageResponse);</span>
+<span class="nc" id="L661">	  xmlResult = JSONUtil.json2Xml(input);</span>
+<span class="nc" id="L662">	} catch (JsonGenerationException e) {</span>
+<span class="nc" id="L663">	  e.printStackTrace();</span>
+<span class="nc" id="L664">	} catch (JsonMappingException e) {</span>
+<span class="nc" id="L665">	  e.printStackTrace();</span>
+<span class="nc" id="L666">	} catch (IOException e) {</span>
+<span class="nc" id="L667">	  e.printStackTrace();</span>
+	}
+
+<span class="nc" id="L670">	return xmlResult;</span>
+  }
+
+  public static String desencriptarAES128(String encryptTostr,
+	  PincodeKeys keys, String logPrefix) {
+<span class="fc" id="L675">	log.info(logPrefix</span>
+<span class="fc" id="L676">	    + &quot;[---------------- Inicio de desencriptamiento   ----------------]&quot;);</span>
+<span class="fc" id="L677">	String secretKey = keys.getKey();</span>
+<span class="fc" id="L678">	String secretSalt = keys.getSalt();</span>
+<span class="fc" id="L679">	String valueDesencrypt = &quot;&quot;;</span>
+<span class="fc" id="L680">	String saltValue = &quot;&quot;;</span>
+	try {
+<span class="fc" id="L682">	  saltValue = stringToHex(secretSalt);</span>
+<span class="fc" id="L683">	  valueDesencrypt = AES128</span>
+<span class="fc" id="L684">		  .decryptAES128(encryptTostr, secretKey, saltValue);</span>
+<span class="fc" id="L685">	  log.info(logPrefix + &quot; Texto desencriptado: ***************&quot;);</span>
+
+<span class="pc" id="L687">	} catch (Exception e) {</span>
+<span class="nc" id="L688">	  log.info(logPrefix + &quot; No se pudo desencriptar &quot; + e);</span>
+	}
+
+<span class="fc" id="L691">	return valueDesencrypt;</span>
+  }
+
+  public static String encriptarAES128(String strToEncrypt, PincodeKeys keys,
+	  String logPrefix) {
+<span class="fc" id="L696">	log.info(logPrefix</span>
+<span class="fc" id="L697">	    + &quot;[---------------- Inicio del encriptamiento   ----------------]&quot;);</span>
+<span class="fc" id="L698">	String secretKey = keys.getKey();</span>
+<span class="fc" id="L699">	String secretSalt = keys.getSalt();</span>
+<span class="fc" id="L700">	String valueEncrypt = &quot;&quot;;</span>
+<span class="fc" id="L701">	String saltValue = &quot;&quot;;</span>
+	try {
+
+<span class="fc" id="L704">	  saltValue = stringToHex(secretSalt);</span>
+<span class="fc" id="L705">	  valueEncrypt = AES128.encryptAES128(strToEncrypt, secretKey, saltValue);</span>
+<span class="fc" id="L706">	  log.info(logPrefix + &quot;Texto encriptado: &quot; + valueEncrypt);</span>
+<span class="pc" id="L707">	} catch (Exception e) {</span>
+<span class="nc" id="L708">	  log.info(logPrefix + &quot;No se pudo encriptar&quot; + e);</span>
+<span class="nc" id="L709">	  throw new RuntimeException(&quot;No se pudo encriptar&quot;, e);</span>
+	}
+
+<span class="fc" id="L712">	return valueEncrypt;</span>
+  }
+
+  public static String stringToHex(String cadena) {
+<span class="fc" id="L716">	char[] chars = cadena.toCharArray();</span>
+<span class="fc" id="L717">	StringBuilder strBuffer = new StringBuilder();</span>
+<span class="fc bfc" id="L718" title="All 2 branches covered.">	for (int i = 0; i &lt; chars.length; i++) {</span>
+<span class="fc" id="L719">	  strBuffer.append(Integer.toHexString((int) chars[i]));</span>
+	}
+<span class="fc" id="L721">	return strBuffer.toString();</span>
+  }
+
+  public static boolean isEmailValid(String email) {
+<span class="fc bfc" id="L725" title="All 4 branches covered.">	return email != null &amp;&amp; !email.trim().isEmpty()</span>
+<span class="fc bfc" id="L726" title="All 2 branches covered.">	    &amp;&amp; email.matches(Constantes.REGEX_EMAIL);</span>
+  }
+
+  public static boolean isValid(String value) {
+<span class="pc bpc" id="L730" title="1 of 6 branches missed.">	return value != null &amp;&amp; !value.equalsIgnoreCase(&quot;&quot;) &amp;&amp; !value.isEmpty();</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

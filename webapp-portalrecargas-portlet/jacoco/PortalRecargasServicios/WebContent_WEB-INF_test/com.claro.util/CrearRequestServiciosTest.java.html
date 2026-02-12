@@ -1,0 +1,1092 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>CrearRequestServiciosTest.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/test</a> &gt; <a href="index.source.html" class="el_package">com.claro.util</a> &gt; <span class="el_source">CrearRequestServiciosTest.java</span></div><h1>CrearRequestServiciosTest.java</h1><pre class="source lang-java linenums">package com.claro.util;
+
+import static org.junit.Assert.assertEquals;
+import static org.mockito.Mockito.when;
+
+import org.apache.log4j.Logger;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.Mockito;
+import org.mockito.Spy;
+import org.mockito.junit.MockitoJUnitRunner;
+
+import com.bowstreet.util.IXml;
+import com.bowstreet.webapp.Variables;
+import com.bowstreet.webapp.WebAppAccess;
+import com.claro.domain.BodyIdentificadorUsuario;
+import com.claro.domain.BodyRequest;
+import com.claro.domain.ParamComprasyPagos;
+import com.claro.util.Constantes;
+import com.claro.util.CrearRequestServicios;
+import com.claro.util.UtilsTest;
+
+@RunWith(MockitoJUnitRunner.class)
+<span class="fc" id="L25">public class CrearRequestServiciosTest {</span>
+<span class="fc" id="L26">  Logger log = Logger.getLogger(UtilsTest.class);</span>
+
+  @Spy
+  IXml datosSesion;
+  @Spy
+  IXml element;
+  @Spy
+  IXml elementCanal;
+  @Spy
+  IXml elementFlagRecarga;
+  @Spy
+  IXml elementLineaBeneficiaria;
+  @Spy
+  IXml elementLineaPagadora;
+  @Spy
+  IXml elementPrepagoCode;
+  @Spy
+  IXml elementTMCode;
+  @Spy
+  IXml elementTipoLinea;
+  @Spy
+  IXml elementOrigen;
+  @Spy
+  IXml elementCodCliente;
+  @Spy
+  IXml elementIdAplicacionSolicitante;
+  @Spy
+  IXml elementContractNumber;
+  @Spy
+  IXml elementEmailNotificacion;
+  @Spy
+  IXml elementCodPlanTarifario;
+  @Spy
+  IXml elementCodPlanComercial;
+  @Spy
+  IXml elementIdProductoServicio;
+  @Spy
+  IXml elementPivotLinetype;
+  @Spy
+  IXml elementCsIdPub;
+  @Spy
+  IXml elementIdSesion;
+  @Spy
+  IXml elementCustCode;
+
+  @Spy
+  IXml elementNombres;
+  @Spy
+  IXml elementApellidos;
+  @Spy
+  IXml elementRazonSocial;
+  @Spy
+  IXml elementDireccion;
+  @Spy
+  IXml elementCiudad;
+
+  @Spy
+  IXml elementNumDoc;
+  @Spy
+  IXml elementTipoDoc;
+  @Spy
+  IXml elementEmailUsuarioClaro;
+
+  @Spy
+  IXml elementCodigoPlanTarifario;
+  @Spy
+  IXml elementCodigoPlanComercial;
+
+  @Spy
+  IXml elementIdProducto;
+  @Spy
+  IXml elementNumLinea;
+  @Spy
+  IXml elementIdCuenta;
+  @Spy
+  IXml elementIdRecibo;
+  @Spy
+  IXml elementTipoCliente;
+  @Spy
+  IXml elementTipoPermiso;
+
+  CrearRequestServicios crearRequestServicios;
+
+  @Before
+  public void begin() {
+<span class="fc" id="L111">	crearRequestServicios = new CrearRequestServicios();</span>
+<span class="fc" id="L112">  }</span>
+
+  @Test
+  public void setLineaOriginalRetornaLineaPagadoraIgualBeneficiariaCuandoDatosSesionOriginalEsNull() {
+<span class="fc" id="L116">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L117">	String beneficiarioPrepagoCode = &quot;BeneficiarioPrepagoCode&quot;;</span>
+<span class="fc" id="L118">	String beneficiarioTMCode = &quot;BeneficiarioTMCode&quot;;</span>
+<span class="fc" id="L119">	bodyRequest.setPrepagoCode(beneficiarioPrepagoCode);</span>
+<span class="fc" id="L120">	bodyRequest.setTmCode(beneficiarioTMCode);</span>
+
+<span class="fc" id="L122">	String lineaBeneficiaria = &quot;51l974794467&quot;;</span>
+<span class="fc" id="L123">	when(datosSesion.findElement(Constantes.SES_CANAL))</span>
+<span class="fc" id="L124">	    .thenReturn(elementCanal);</span>
+<span class="fc" id="L125">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL)).thenReturn(</span>
+<span class="fc" id="L126">	    elementLineaPagadora);</span>
+<span class="fc" id="L127">	when(elementCanal.getText()).thenReturn(Constantes.MICLAROAPP_CANAL,</span>
+<span class="fc" id="L128">	    Constantes.MICLAROWEB_CANAL);</span>
+<span class="fc" id="L129">	when(elementLineaPagadora.getText()).thenReturn(null);</span>
+<span class="fc" id="L130">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_PREPAGO))</span>
+<span class="fc" id="L131">	    .thenReturn(elementPrepagoCode);</span>
+<span class="fc" id="L132">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_TMCODE))</span>
+<span class="fc" id="L133">	    .thenReturn(elementTMCode);</span>
+<span class="fc" id="L134">	String originalPrepagoCode = &quot;OriginalPrepagoCode&quot;;</span>
+<span class="fc" id="L135">	String originalTMCode = &quot;OriginalTMCode&quot;;</span>
+<span class="fc" id="L136">	when(elementPrepagoCode.getText()).thenReturn(originalPrepagoCode);</span>
+<span class="fc" id="L137">	when(elementTMCode.getText()).thenReturn(originalTMCode);</span>
+
+<span class="fc" id="L139">	assertEquals(lineaBeneficiaria, crearRequestServicios.setLineaOriginal(</span>
+<span class="fc" id="L140">	    bodyRequest, datosSesion, lineaBeneficiaria));</span>
+<span class="fc" id="L141">	assertEquals(lineaBeneficiaria, bodyRequest.getProductoServicioPagador());</span>
+<span class="fc" id="L142">	assertEquals(beneficiarioPrepagoCode, bodyRequest.getPrepagoCodePagador());</span>
+<span class="fc" id="L143">	assertEquals(beneficiarioTMCode, bodyRequest.getTmCodePagador());</span>
+<span class="fc" id="L144">  }</span>
+
+  @Test
+  public void setLineaOriginalRetornaLineaPagadoraConformeAlCanalDesdeDatosSesion() {
+<span class="fc" id="L148">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L149">	String beneficiarioPrepagoCode = &quot;BeneficiarioPrepagoCode&quot;;</span>
+<span class="fc" id="L150">	String beneficiarioTMCode = &quot;BeneficiarioTMCode&quot;;</span>
+<span class="fc" id="L151">	bodyRequest.setPrepagoCode(beneficiarioPrepagoCode);</span>
+<span class="fc" id="L152">	bodyRequest.setTmCode(beneficiarioTMCode);</span>
+
+<span class="fc" id="L154">	String lineaBeneficiaria = &quot;51l974794467&quot;;</span>
+<span class="fc" id="L155">	String lineaPagadora = &quot;51973584793&quot;;</span>
+<span class="fc" id="L156">	when(datosSesion.findElement(Constantes.SES_CANAL))</span>
+<span class="fc" id="L157">	    .thenReturn(elementCanal);</span>
+<span class="fc" id="L158">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL)).thenReturn(</span>
+<span class="fc" id="L159">	    elementLineaPagadora);</span>
+
+<span class="fc" id="L161">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_PREPAGO))</span>
+<span class="fc" id="L162">	    .thenReturn(elementPrepagoCode);</span>
+<span class="fc" id="L163">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_TMCODE))</span>
+<span class="fc" id="L164">	    .thenReturn(elementTMCode);</span>
+
+<span class="fc" id="L166">	when(elementCanal.getText()).thenReturn(Constantes.MICLAROAPP_CANAL,</span>
+<span class="fc" id="L167">	    Constantes.MICLAROWEB_CANAL);</span>
+<span class="fc" id="L168">	when(elementLineaPagadora.getText()).thenReturn(lineaPagadora);</span>
+
+<span class="fc" id="L170">	String originalPrepagoCode = &quot;OriginalPrepagoCode&quot;;</span>
+<span class="fc" id="L171">	String originalTMCode = &quot;OriginalTMCode&quot;;</span>
+<span class="fc" id="L172">	when(elementPrepagoCode.getText()).thenReturn(originalPrepagoCode);</span>
+<span class="fc" id="L173">	when(elementTMCode.getText()).thenReturn(originalTMCode);</span>
+
+	// miclaroapp
+<span class="fc" id="L176">	assertEquals(lineaPagadora, crearRequestServicios.setLineaOriginal(</span>
+<span class="fc" id="L177">	    bodyRequest, datosSesion, lineaBeneficiaria));</span>
+<span class="fc" id="L178">	assertEquals(lineaPagadora, bodyRequest.getProductoServicioPagador());</span>
+<span class="fc" id="L179">	assertEquals(originalPrepagoCode, bodyRequest.getPrepagoCodePagador());</span>
+<span class="fc" id="L180">	assertEquals(originalTMCode, bodyRequest.getTmCodePagador());</span>
+
+	// miclaroweb
+<span class="fc" id="L183">	assertEquals(lineaBeneficiaria, crearRequestServicios.setLineaOriginal(</span>
+<span class="fc" id="L184">	    bodyRequest, datosSesion, lineaBeneficiaria));</span>
+<span class="fc" id="L185">	assertEquals(lineaBeneficiaria, bodyRequest.getProductoServicioPagador());</span>
+<span class="fc" id="L186">	assertEquals(beneficiarioPrepagoCode, bodyRequest.getPrepagoCodePagador());</span>
+<span class="fc" id="L187">	assertEquals(beneficiarioTMCode, bodyRequest.getTmCodePagador());</span>
+<span class="fc" id="L188">  }</span>
+
+  @Test
+  public void setLineaOriginalEnErrorRetornaEnCasoDeErrorLaLineaBeneficiaria() {
+<span class="fc" id="L192">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L193">	String beneficiarioPrepagoCode = &quot;BeneficiarioPrepagoCode&quot;;</span>
+<span class="fc" id="L194">	String beneficiarioTMCode = &quot;BeneficiarioTMCode&quot;;</span>
+<span class="fc" id="L195">	bodyRequest.setPrepagoCode(beneficiarioPrepagoCode);</span>
+<span class="fc" id="L196">	bodyRequest.setTmCode(beneficiarioTMCode);</span>
+
+<span class="fc" id="L198">	when(datosSesion.findElement(Mockito.anyString())).thenReturn(null);</span>
+<span class="fc" id="L199">	String lineaBeneficiaria = &quot;5132434&quot;;</span>
+<span class="fc" id="L200">	assertEquals(lineaBeneficiaria, crearRequestServicios.setLineaOriginal(</span>
+<span class="fc" id="L201">	    bodyRequest, datosSesion, lineaBeneficiaria));</span>
+<span class="fc" id="L202">	assertEquals(lineaBeneficiaria, bodyRequest.getProductoServicioPagador());</span>
+<span class="fc" id="L203">	assertEquals(beneficiarioPrepagoCode, bodyRequest.getPrepagoCodePagador());</span>
+<span class="fc" id="L204">	assertEquals(beneficiarioTMCode, bodyRequest.getTmCodePagador());</span>
+<span class="fc" id="L205">  }</span>
+
+  @Test
+  public void setLineaOriginalRetornaLineaPagadoraIgualBeneficiariaCuandoDatosSesionOriginalEsEmptyString() {
+<span class="fc" id="L209">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L210">	String beneficiarioPrepagoCode = &quot;BeneficiarioPrepagoCode&quot;;</span>
+<span class="fc" id="L211">	String beneficiarioTMCode = &quot;BeneficiarioTMCode&quot;;</span>
+<span class="fc" id="L212">	bodyRequest.setPrepagoCode(beneficiarioPrepagoCode);</span>
+<span class="fc" id="L213">	bodyRequest.setTmCode(beneficiarioTMCode);</span>
+
+<span class="fc" id="L215">	String lineaBeneficiaria = &quot;51l974794467&quot;;</span>
+<span class="fc" id="L216">	when(datosSesion.findElement(Constantes.SES_CANAL))</span>
+<span class="fc" id="L217">	    .thenReturn(elementCanal);</span>
+<span class="fc" id="L218">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL)).thenReturn(</span>
+<span class="fc" id="L219">	    elementLineaPagadora);</span>
+<span class="fc" id="L220">	when(elementCanal.getText()).thenReturn(Constantes.MICLAROAPP_CANAL,</span>
+<span class="fc" id="L221">	    Constantes.MICLAROWEB_CANAL);</span>
+<span class="fc" id="L222">	when(elementLineaPagadora.getText()).thenReturn(Constantes.VALOR_VACIO);</span>
+<span class="fc" id="L223">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_PREPAGO))</span>
+<span class="fc" id="L224">	    .thenReturn(elementPrepagoCode);</span>
+<span class="fc" id="L225">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_TMCODE))</span>
+<span class="fc" id="L226">	    .thenReturn(elementTMCode);</span>
+<span class="fc" id="L227">	String originalPrepagoCode = &quot;OriginalPrepagoCode&quot;;</span>
+<span class="fc" id="L228">	String originalTMCode = &quot;OriginalTMCode&quot;;</span>
+<span class="fc" id="L229">	when(elementPrepagoCode.getText()).thenReturn(originalPrepagoCode);</span>
+<span class="fc" id="L230">	when(elementTMCode.getText()).thenReturn(originalTMCode);</span>
+
+<span class="fc" id="L232">	assertEquals(lineaBeneficiaria, crearRequestServicios.setLineaOriginal(</span>
+<span class="fc" id="L233">	    bodyRequest, datosSesion, lineaBeneficiaria));</span>
+<span class="fc" id="L234">	assertEquals(lineaBeneficiaria, bodyRequest.getProductoServicioPagador());</span>
+<span class="fc" id="L235">	assertEquals(beneficiarioPrepagoCode, bodyRequest.getPrepagoCodePagador());</span>
+<span class="fc" id="L236">	assertEquals(beneficiarioTMCode, bodyRequest.getTmCodePagador());</span>
+<span class="fc" id="L237">  }</span>
+
+  @Test
+  public void bodyPagarProductoWhenTipoLineaSesionEs1() {
+<span class="fc" id="L241">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L242">	String beneficiarioPrepagoCode = &quot;BeneficiarioPrepagoCode&quot;;</span>
+<span class="fc" id="L243">	String beneficiarioTMCode = &quot;BeneficiarioTMCode&quot;;</span>
+<span class="fc" id="L244">	bodyRequest.setPrepagoCode(beneficiarioPrepagoCode);</span>
+<span class="fc" id="L245">	bodyRequest.setTmCode(beneficiarioTMCode);</span>
+
+<span class="fc" id="L247">	Variables variables = Mockito.mock(Variables.class);</span>
+<span class="fc" id="L248">	when(variables.getXml(Constantes.VAR_DATOS_SESION)).thenReturn(datosSesion);</span>
+
+<span class="fc" id="L250">	String tipoLineaSes = &quot;1&quot;;</span>
+<span class="fc" id="L251">	String originalPrepagoCode = &quot;OriginalPrepagoCode&quot;;</span>
+<span class="fc" id="L252">	String originalTMCode = &quot;OriginalTMCode&quot;;</span>
+<span class="fc" id="L253">	String lineaPagadora = &quot;51997352963&quot;;</span>
+<span class="fc" id="L254">	String origen = &quot;BSCS&quot;;</span>
+<span class="fc" id="L255">	String codCliente = &quot;codClienteSesion&quot;;</span>
+<span class="fc" id="L256">	String contractNumber = &quot;0292&quot;;</span>
+<span class="fc" id="L257">	String emailNotificacion = &quot;yurajurqu@gmail.com&quot;;</span>
+<span class="fc" id="L258">	String codPlanTarifario = &quot;Claro60_7&quot;;</span>
+<span class="fc" id="L259">	String codPlanComercial = &quot;18&quot;;</span>
+<span class="fc" id="L260">	String idPoductoServicio = &quot;51966789703&quot;;</span>
+<span class="fc" id="L261">	String pivotLinetype = &quot;1&quot;;</span>
+<span class="fc" id="L262">	String csIdPub = &quot;csidpub&quot;;</span>
+<span class="fc" id="L263">	String idSesion = &quot;idSesion&quot;;</span>
+
+<span class="fc" id="L265">	when(datosSesion.findElement(Constantes.SES_CANAL))</span>
+<span class="fc" id="L266">	    .thenReturn(elementCanal);</span>
+<span class="fc" id="L267">	when(datosSesion.findElement(Constantes.SES_TIPO_LINEA)).thenReturn(</span>
+<span class="fc" id="L268">	    elementTipoLinea);</span>
+<span class="fc" id="L269">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL)).thenReturn(</span>
+<span class="fc" id="L270">	    elementLineaPagadora);</span>
+<span class="fc" id="L271">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_PREPAGO))</span>
+<span class="fc" id="L272">	    .thenReturn(elementPrepagoCode);</span>
+<span class="fc" id="L273">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_TMCODE))</span>
+<span class="fc" id="L274">	    .thenReturn(elementTMCode);</span>
+<span class="fc" id="L275">	when(datosSesion.findElement(Constantes.SES_ORIGEN)).thenReturn(</span>
+<span class="fc" id="L276">	    elementOrigen);</span>
+<span class="fc" id="L277">	when(datosSesion.findElement(Constantes.SES_COD_CLIENTE)).thenReturn(</span>
+<span class="fc" id="L278">	    elementCodCliente);</span>
+<span class="fc" id="L279">	when(datosSesion.findElement(Constantes.SES_CONTRACT_NUMBER)).thenReturn(</span>
+<span class="fc" id="L280">	    elementContractNumber);</span>
+<span class="fc" id="L281">	when(datosSesion.findElement(Constantes.SES_EMAIL_NOTIFICACION))</span>
+<span class="fc" id="L282">	    .thenReturn(elementEmailNotificacion);</span>
+<span class="fc" id="L283">	when(datosSesion.findElement(Constantes.SES_COD_PLAN_TARIFARIO))</span>
+<span class="fc" id="L284">	    .thenReturn(elementCodPlanTarifario);</span>
+<span class="fc" id="L285">	when(datosSesion.findElement(Constantes.SES_COD_PLAN_COMERCIAL))</span>
+<span class="fc" id="L286">	    .thenReturn(elementCodPlanComercial);</span>
+<span class="fc" id="L287">	when(datosSesion.findElement(Constantes.SES_ID_PRODUCTO_SERVICIO))</span>
+<span class="fc" id="L288">	    .thenReturn(elementIdProductoServicio);</span>
+<span class="fc" id="L289">	when(datosSesion.findElement(Constantes.QUERY_PIVOT_LINETYPE)).thenReturn(</span>
+<span class="fc" id="L290">	    elementPivotLinetype);</span>
+<span class="fc" id="L291">	when(datosSesion.findElement(Constantes.SES_CSIDPUB)).thenReturn(</span>
+<span class="fc" id="L292">	    elementCsIdPub);</span>
+<span class="fc" id="L293">	when(datosSesion.findElement(Constantes.SES_ID_TRANSACCION_UNICO))</span>
+<span class="fc" id="L294">	    .thenReturn(elementIdSesion);</span>
+<span class="fc" id="L295">	when(elementCanal.getText()).thenReturn(Constantes.MICLAROAPP_CANAL,</span>
+<span class="fc" id="L296">	    Constantes.MICLAROWEB_CANAL);</span>
+<span class="fc" id="L297">	when(elementLineaPagadora.getText()).thenReturn(lineaPagadora);</span>
+<span class="fc" id="L298">	when(elementPrepagoCode.getText()).thenReturn(originalPrepagoCode);</span>
+<span class="fc" id="L299">	when(elementTMCode.getText()).thenReturn(originalTMCode);</span>
+<span class="fc" id="L300">	when(elementTipoLinea.getText()).thenReturn(tipoLineaSes);</span>
+<span class="fc" id="L301">	when(elementOrigen.getText()).thenReturn(origen);</span>
+<span class="fc" id="L302">	when(elementCodCliente.getText()).thenReturn(codCliente);</span>
+<span class="fc" id="L303">	when(elementContractNumber.getText()).thenReturn(contractNumber);</span>
+<span class="fc" id="L304">	when(elementEmailNotificacion.getText()).thenReturn(emailNotificacion);</span>
+<span class="fc" id="L305">	when(elementCodPlanTarifario.getText()).thenReturn(codPlanTarifario);</span>
+<span class="fc" id="L306">	when(elementCodPlanComercial.getText()).thenReturn(codPlanComercial);</span>
+<span class="fc" id="L307">	when(elementIdProductoServicio.getText()).thenReturn(idPoductoServicio);</span>
+<span class="fc" id="L308">	when(elementPivotLinetype.getText()).thenReturn(pivotLinetype);</span>
+<span class="fc" id="L309">	when(elementCsIdPub.getText()).thenReturn(csIdPub);</span>
+<span class="fc" id="L310">	when(elementIdSesion.getText()).thenReturn(idSesion);</span>
+
+<span class="fc" id="L312">	WebAppAccess webAppAccess = Mockito.mock(WebAppAccess.class);</span>
+<span class="fc" id="L313">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+<span class="fc" id="L314">	String marketActivity = &quot;MARKET_ACTIVITY&quot;;</span>
+<span class="fc" id="L315">	String codTipoLineaParam = &quot;codTipoLineaParamComprasYPagos&quot;;</span>
+<span class="fc" id="L316">	String idCategoriaDeCompra = &quot;idCategoriaDeCompra&quot;;</span>
+<span class="fc" id="L317">	String claroPuntosCliente = &quot;claroPuntosCliente&quot;;</span>
+<span class="fc" id="L318">	String idProductoDeCompra = &quot;idProductoDeCompra&quot;;</span>
+<span class="fc" id="L319">	String idMetodoPago = &quot;idMetodoPago&quot;;</span>
+<span class="fc" id="L320">	String notificacionURLImage = &quot;notificacionURLImage&quot;;</span>
+<span class="fc" id="L321">	String fechaSorteoCanje = &quot;fechaSorteoCanje&quot;;</span>
+<span class="fc" id="L322">	String asuntoCorreoCanje = &quot;asuntoCorreoCanje&quot;;</span>
+<span class="fc" id="L323">	String textoNotificacionCorreoCanje = &quot;textoNotificacionCorreoCanje&quot;;</span>
+<span class="fc" id="L324">	String linkCondicionesSorteo = &quot;linkCondicionesSorteo&quot;;</span>
+<span class="fc" id="L325">	String flagFavorito = &quot;flagFavorito&quot;;</span>
+<span class="fc" id="L326">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="fc" id="L327">	paramComprasyPagos.setMarketActivity(marketActivity);</span>
+<span class="fc" id="L328">	paramComprasyPagos.setCodTipoLinea(codTipoLineaParam);</span>
+<span class="fc" id="L329">	paramComprasyPagos.setIdCategoriaDeCompra(idCategoriaDeCompra);</span>
+<span class="fc" id="L330">	paramComprasyPagos.setClaroPuntosCliente(claroPuntosCliente);</span>
+<span class="fc" id="L331">	paramComprasyPagos.setIdProductoDeCompra(idProductoDeCompra);</span>
+<span class="fc" id="L332">	paramComprasyPagos.setIdMetodoPago(idMetodoPago);</span>
+
+<span class="fc" id="L334">	paramComprasyPagos.setNotificacionURLImage(notificacionURLImage);</span>
+<span class="fc" id="L335">	paramComprasyPagos.setFechaSorteoCanje(fechaSorteoCanje);</span>
+<span class="fc" id="L336">	paramComprasyPagos.setAsuntoCorreoCanje(asuntoCorreoCanje);</span>
+<span class="fc" id="L337">	paramComprasyPagos</span>
+<span class="fc" id="L338">	    .setTextoNotificacionCorreoCanje(textoNotificacionCorreoCanje);</span>
+<span class="fc" id="L339">	paramComprasyPagos.setLinkCondicionesSorteo(linkCondicionesSorteo);</span>
+<span class="fc" id="L340">	paramComprasyPagos.setFlagFavorito(flagFavorito);</span>
+
+<span class="fc" id="L342">	BodyRequest result = crearRequestServicios.bodyPagarProducto(webAppAccess,</span>
+<span class="fc" id="L343">	    bodyRequest, paramComprasyPagos);</span>
+
+<span class="fc" id="L345">	assertEquals(codTipoLineaParam, result.getTipoLinea());</span>
+<span class="fc" id="L346">	assertEquals(idCategoriaDeCompra, result.getIdCategoriaDeCompra());</span>
+<span class="fc" id="L347">	assertEquals(claroPuntosCliente, result.getClaroPuntosCliente());</span>
+<span class="fc" id="L348">	assertEquals(idProductoDeCompra, result.getIdProductoDeCompra());</span>
+<span class="fc" id="L349">	assertEquals(idMetodoPago, result.getIdMetodoPago());</span>
+<span class="fc" id="L350">	assertEquals(origen, result.getOrigen());</span>
+<span class="fc" id="L351">	assertEquals(codCliente, result.getCodCliente());</span>
+<span class="fc" id="L352">	assertEquals(Constantes.VALOR_ID_APLICACION_SOLICITANTE,</span>
+<span class="fc" id="L353">	    result.getIdAplicacionSolicitante());</span>
+<span class="fc" id="L354">	assertEquals(contractNumber, result.getIdContrato());</span>
+<span class="fc" id="L355">	assertEquals(Constantes.VALOR_TIPO_LINEA_PREPAGO, result.getCustCode());</span>
+<span class="fc" id="L356">	assertEquals(emailNotificacion, result.getEmailNotificacion());</span>
+<span class="fc" id="L357">	assertEquals(codPlanTarifario, result.getTmCode());</span>
+<span class="fc" id="L358">	assertEquals(codPlanComercial, result.getPrepagoCode());</span>
+<span class="fc" id="L359">	assertEquals(Constantes.VALOR_ID_APLICACION_SOLICITANTE,</span>
+<span class="fc" id="L360">	    result.getCodigoCanal());</span>
+<span class="fc" id="L361">	assertEquals(idPoductoServicio, result.getProductoServicioBeneficiario());</span>
+<span class="fc" id="L362">	assertEquals(lineaPagadora, result.getProductoServicioPagador());</span>
+<span class="fc" id="L363">	assertEquals(originalPrepagoCode, result.getPrepagoCodePagador());</span>
+<span class="fc" id="L364">	assertEquals(originalTMCode, result.getTmCodePagador());</span>
+<span class="fc" id="L365">	assertEquals(notificacionURLImage, result.getNotificacionURLImage());</span>
+<span class="fc" id="L366">	assertEquals(fechaSorteoCanje, result.getFechaSorteoCanje());</span>
+<span class="fc" id="L367">	assertEquals(asuntoCorreoCanje, result.getAsuntoCorreoCanje());</span>
+<span class="fc" id="L368">	assertEquals(textoNotificacionCorreoCanje,</span>
+<span class="fc" id="L369">	    result.getTextoNotificacionCorreoCanje());</span>
+<span class="fc" id="L370">	assertEquals(linkCondicionesSorteo, result.getLinkCondicionesSorteo());</span>
+<span class="fc" id="L371">	assertEquals(flagFavorito, result.getFlagFavorito());</span>
+<span class="fc" id="L372">	assertEquals(pivotLinetype, result.getflagPivot());</span>
+<span class="fc" id="L373">	assertEquals(csIdPub, result.getCsIdPub());</span>
+<span class="fc" id="L374">	assertEquals(idSesion, result.getIdSesion());</span>
+<span class="fc" id="L375">	assertEquals(marketActivity, result.getMarketActivity());</span>
+
+<span class="fc" id="L377">  }</span>
+
+  @Test
+  public void bodyPagarProductoWhenTipoLineaSesionNoEs1() {
+<span class="fc" id="L381">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L382">	String beneficiarioPrepagoCode = &quot;BeneficiarioPrepagoCode&quot;;</span>
+<span class="fc" id="L383">	String beneficiarioTMCode = &quot;BeneficiarioTMCode&quot;;</span>
+<span class="fc" id="L384">	bodyRequest.setPrepagoCode(beneficiarioPrepagoCode);</span>
+<span class="fc" id="L385">	bodyRequest.setTmCode(beneficiarioTMCode);</span>
+
+<span class="fc" id="L387">	Variables variables = Mockito.mock(Variables.class);</span>
+<span class="fc" id="L388">	when(variables.getXml(Constantes.VAR_DATOS_SESION)).thenReturn(datosSesion);</span>
+
+<span class="fc" id="L390">	String tipoLineaSes = &quot;2&quot;;</span>
+<span class="fc" id="L391">	String originalPrepagoCode = &quot;OriginalPrepagoCode&quot;;</span>
+<span class="fc" id="L392">	String originalTMCode = &quot;OriginalTMCode&quot;;</span>
+<span class="fc" id="L393">	String lineaPagadora = &quot;51997352963&quot;;</span>
+<span class="fc" id="L394">	String origen = &quot;BSCS&quot;;</span>
+<span class="fc" id="L395">	String codCliente = &quot;codClienteSesion&quot;;</span>
+<span class="fc" id="L396">	String contractNumber = &quot;0292&quot;;</span>
+<span class="fc" id="L397">	String emailNotificacion = &quot;yurajurqu@gmail.com&quot;;</span>
+<span class="fc" id="L398">	String codPlanTarifario = &quot;Claro60_7&quot;;</span>
+<span class="fc" id="L399">	String codPlanComercial = &quot;18&quot;;</span>
+<span class="fc" id="L400">	String idPoductoServicio = &quot;51966789703&quot;;</span>
+<span class="fc" id="L401">	String pivotLinetype = &quot;1&quot;;</span>
+<span class="fc" id="L402">	String csIdPub = &quot;csidpub&quot;;</span>
+<span class="fc" id="L403">	String idSesion = &quot;idSesion&quot;;</span>
+<span class="fc" id="L404">	String custCode = &quot;custCode&quot;;</span>
+
+<span class="fc" id="L406">	when(datosSesion.findElement(Constantes.SES_CANAL))</span>
+<span class="fc" id="L407">	    .thenReturn(elementCanal);</span>
+<span class="fc" id="L408">	when(datosSesion.findElement(Constantes.SES_TIPO_LINEA)).thenReturn(</span>
+<span class="fc" id="L409">	    elementTipoLinea);</span>
+<span class="fc" id="L410">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL)).thenReturn(</span>
+<span class="fc" id="L411">	    elementLineaPagadora);</span>
+<span class="fc" id="L412">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_PREPAGO))</span>
+<span class="fc" id="L413">	    .thenReturn(elementPrepagoCode);</span>
+<span class="fc" id="L414">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_TMCODE))</span>
+<span class="fc" id="L415">	    .thenReturn(elementTMCode);</span>
+<span class="fc" id="L416">	when(datosSesion.findElement(Constantes.SES_ORIGEN)).thenReturn(</span>
+<span class="fc" id="L417">	    elementOrigen);</span>
+<span class="fc" id="L418">	when(datosSesion.findElement(Constantes.SES_COD_CLIENTE)).thenReturn(</span>
+<span class="fc" id="L419">	    elementCodCliente);</span>
+<span class="fc" id="L420">	when(datosSesion.findElement(Constantes.SES_CONTRACT_NUMBER)).thenReturn(</span>
+<span class="fc" id="L421">	    elementContractNumber);</span>
+<span class="fc" id="L422">	when(datosSesion.findElement(Constantes.SES_EMAIL_NOTIFICACION))</span>
+<span class="fc" id="L423">	    .thenReturn(elementEmailNotificacion);</span>
+<span class="fc" id="L424">	when(datosSesion.findElement(Constantes.SES_COD_PLAN_TARIFARIO))</span>
+<span class="fc" id="L425">	    .thenReturn(elementCodPlanTarifario);</span>
+<span class="fc" id="L426">	when(datosSesion.findElement(Constantes.SES_COD_PLAN_COMERCIAL))</span>
+<span class="fc" id="L427">	    .thenReturn(elementCodPlanComercial);</span>
+<span class="fc" id="L428">	when(datosSesion.findElement(Constantes.SES_ID_PRODUCTO_SERVICIO))</span>
+<span class="fc" id="L429">	    .thenReturn(elementIdProductoServicio);</span>
+<span class="fc" id="L430">	when(datosSesion.findElement(Constantes.QUERY_PIVOT_LINETYPE)).thenReturn(</span>
+<span class="fc" id="L431">	    elementPivotLinetype);</span>
+<span class="fc" id="L432">	when(datosSesion.findElement(Constantes.SES_CSIDPUB)).thenReturn(</span>
+<span class="fc" id="L433">	    elementCsIdPub);</span>
+<span class="fc" id="L434">	when(datosSesion.findElement(Constantes.SES_ID_TRANSACCION_UNICO))</span>
+<span class="fc" id="L435">	    .thenReturn(elementIdSesion);</span>
+<span class="fc" id="L436">	when(datosSesion.findElement(Constantes.SES_CUST_CODE)).thenReturn(</span>
+<span class="fc" id="L437">	    elementCustCode);</span>
+
+<span class="fc" id="L439">	when(elementCanal.getText()).thenReturn(Constantes.MICLAROAPP_CANAL,</span>
+<span class="fc" id="L440">	    Constantes.MICLAROWEB_CANAL);</span>
+<span class="fc" id="L441">	when(elementLineaPagadora.getText()).thenReturn(lineaPagadora);</span>
+<span class="fc" id="L442">	when(elementPrepagoCode.getText()).thenReturn(originalPrepagoCode);</span>
+<span class="fc" id="L443">	when(elementTMCode.getText()).thenReturn(originalTMCode);</span>
+<span class="fc" id="L444">	when(elementTipoLinea.getText()).thenReturn(tipoLineaSes);</span>
+<span class="fc" id="L445">	when(elementOrigen.getText()).thenReturn(origen);</span>
+<span class="fc" id="L446">	when(elementCodCliente.getText()).thenReturn(codCliente);</span>
+<span class="fc" id="L447">	when(elementContractNumber.getText()).thenReturn(contractNumber);</span>
+<span class="fc" id="L448">	when(elementEmailNotificacion.getText()).thenReturn(emailNotificacion);</span>
+<span class="fc" id="L449">	when(elementCodPlanTarifario.getText()).thenReturn(codPlanTarifario);</span>
+<span class="fc" id="L450">	when(elementCodPlanComercial.getText()).thenReturn(codPlanComercial);</span>
+<span class="fc" id="L451">	when(elementIdProductoServicio.getText()).thenReturn(idPoductoServicio);</span>
+<span class="fc" id="L452">	when(elementPivotLinetype.getText()).thenReturn(pivotLinetype);</span>
+<span class="fc" id="L453">	when(elementCsIdPub.getText()).thenReturn(csIdPub);</span>
+<span class="fc" id="L454">	when(elementIdSesion.getText()).thenReturn(idSesion);</span>
+<span class="fc" id="L455">	when(elementCustCode.getText()).thenReturn(custCode);</span>
+
+<span class="fc" id="L457">	WebAppAccess webAppAccess = Mockito.mock(WebAppAccess.class);</span>
+<span class="fc" id="L458">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+<span class="fc" id="L459">	String marketActivity = &quot;MARKET_ACTIVITY&quot;;</span>
+<span class="fc" id="L460">	String codTipoLineaParam = &quot;codTipoLineaParamComprasYPagos&quot;;</span>
+<span class="fc" id="L461">	String idCategoriaDeCompra = &quot;idCategoriaDeCompra&quot;;</span>
+<span class="fc" id="L462">	String claroPuntosCliente = &quot;claroPuntosCliente&quot;;</span>
+<span class="fc" id="L463">	String idProductoDeCompra = &quot;idProductoDeCompra&quot;;</span>
+<span class="fc" id="L464">	String idMetodoPago = &quot;idMetodoPago&quot;;</span>
+<span class="fc" id="L465">	String notificacionURLImage = &quot;notificacionURLImage&quot;;</span>
+<span class="fc" id="L466">	String fechaSorteoCanje = &quot;fechaSorteoCanje&quot;;</span>
+<span class="fc" id="L467">	String asuntoCorreoCanje = &quot;asuntoCorreoCanje&quot;;</span>
+<span class="fc" id="L468">	String textoNotificacionCorreoCanje = &quot;textoNotificacionCorreoCanje&quot;;</span>
+<span class="fc" id="L469">	String linkCondicionesSorteo = &quot;linkCondicionesSorteo&quot;;</span>
+<span class="fc" id="L470">	String flagFavorito = &quot;flagFavorito&quot;;</span>
+<span class="fc" id="L471">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="fc" id="L472">	paramComprasyPagos.setMarketActivity(marketActivity);</span>
+<span class="fc" id="L473">	paramComprasyPagos.setCodTipoLinea(codTipoLineaParam);</span>
+<span class="fc" id="L474">	paramComprasyPagos.setIdCategoriaDeCompra(idCategoriaDeCompra);</span>
+<span class="fc" id="L475">	paramComprasyPagos.setClaroPuntosCliente(claroPuntosCliente);</span>
+<span class="fc" id="L476">	paramComprasyPagos.setIdProductoDeCompra(idProductoDeCompra);</span>
+<span class="fc" id="L477">	paramComprasyPagos.setIdMetodoPago(idMetodoPago);</span>
+
+<span class="fc" id="L479">	paramComprasyPagos.setNotificacionURLImage(notificacionURLImage);</span>
+<span class="fc" id="L480">	paramComprasyPagos.setFechaSorteoCanje(fechaSorteoCanje);</span>
+<span class="fc" id="L481">	paramComprasyPagos.setAsuntoCorreoCanje(asuntoCorreoCanje);</span>
+<span class="fc" id="L482">	paramComprasyPagos</span>
+<span class="fc" id="L483">	    .setTextoNotificacionCorreoCanje(textoNotificacionCorreoCanje);</span>
+<span class="fc" id="L484">	paramComprasyPagos.setLinkCondicionesSorteo(linkCondicionesSorteo);</span>
+<span class="fc" id="L485">	paramComprasyPagos.setFlagFavorito(flagFavorito);</span>
+
+<span class="fc" id="L487">	BodyRequest result = crearRequestServicios.bodyPagarProducto(webAppAccess,</span>
+<span class="fc" id="L488">	    bodyRequest, paramComprasyPagos);</span>
+
+<span class="fc" id="L490">	assertEquals(codTipoLineaParam, result.getTipoLinea());</span>
+<span class="fc" id="L491">	assertEquals(idCategoriaDeCompra, result.getIdCategoriaDeCompra());</span>
+<span class="fc" id="L492">	assertEquals(claroPuntosCliente, result.getClaroPuntosCliente());</span>
+<span class="fc" id="L493">	assertEquals(idProductoDeCompra, result.getIdProductoDeCompra());</span>
+<span class="fc" id="L494">	assertEquals(idMetodoPago, result.getIdMetodoPago());</span>
+<span class="fc" id="L495">	assertEquals(origen, result.getOrigen());</span>
+<span class="fc" id="L496">	assertEquals(codCliente, result.getCodCliente());</span>
+<span class="fc" id="L497">	assertEquals(Constantes.VALOR_ID_APLICACION_SOLICITANTE,</span>
+<span class="fc" id="L498">	    result.getIdAplicacionSolicitante());</span>
+<span class="fc" id="L499">	assertEquals(contractNumber, result.getIdContrato());</span>
+<span class="fc" id="L500">	assertEquals(custCode, result.getCustCode());</span>
+<span class="fc" id="L501">	assertEquals(emailNotificacion, result.getEmailNotificacion());</span>
+<span class="fc" id="L502">	assertEquals(codPlanTarifario, result.getTmCode());</span>
+<span class="fc" id="L503">	assertEquals(codPlanComercial, result.getPrepagoCode());</span>
+<span class="fc" id="L504">	assertEquals(Constantes.VALOR_ID_APLICACION_SOLICITANTE,</span>
+<span class="fc" id="L505">	    result.getCodigoCanal());</span>
+<span class="fc" id="L506">	assertEquals(idPoductoServicio, result.getProductoServicioBeneficiario());</span>
+<span class="fc" id="L507">	assertEquals(lineaPagadora, result.getProductoServicioPagador());</span>
+<span class="fc" id="L508">	assertEquals(originalPrepagoCode, result.getPrepagoCodePagador());</span>
+<span class="fc" id="L509">	assertEquals(originalTMCode, result.getTmCodePagador());</span>
+<span class="fc" id="L510">	assertEquals(notificacionURLImage, result.getNotificacionURLImage());</span>
+<span class="fc" id="L511">	assertEquals(fechaSorteoCanje, result.getFechaSorteoCanje());</span>
+<span class="fc" id="L512">	assertEquals(asuntoCorreoCanje, result.getAsuntoCorreoCanje());</span>
+<span class="fc" id="L513">	assertEquals(textoNotificacionCorreoCanje,</span>
+<span class="fc" id="L514">	    result.getTextoNotificacionCorreoCanje());</span>
+<span class="fc" id="L515">	assertEquals(linkCondicionesSorteo, result.getLinkCondicionesSorteo());</span>
+<span class="fc" id="L516">	assertEquals(flagFavorito, result.getFlagFavorito());</span>
+<span class="fc" id="L517">	assertEquals(pivotLinetype, result.getflagPivot());</span>
+<span class="fc" id="L518">	assertEquals(csIdPub, result.getCsIdPub());</span>
+<span class="fc" id="L519">	assertEquals(idSesion, result.getIdSesion());</span>
+<span class="fc" id="L520">	assertEquals(marketActivity, result.getMarketActivity());</span>
+
+<span class="fc" id="L522">  }</span>
+
+  @Test
+  public void bodyPagarDocumento() {
+<span class="fc" id="L526">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L527">	String beneficiarioPrepagoCode = &quot;BeneficiarioPrepagoCode&quot;;</span>
+<span class="fc" id="L528">	String beneficiarioTMCode = &quot;BeneficiarioTMCode&quot;;</span>
+<span class="fc" id="L529">	bodyRequest.setPrepagoCode(beneficiarioPrepagoCode);</span>
+<span class="fc" id="L530">	bodyRequest.setTmCode(beneficiarioTMCode);</span>
+
+<span class="fc" id="L532">	Variables variables = Mockito.mock(Variables.class);</span>
+<span class="fc" id="L533">	when(variables.getXml(Constantes.VAR_DATOS_SESION)).thenReturn(datosSesion);</span>
+
+<span class="fc" id="L535">	String tipoLineaSes = &quot;2&quot;;</span>
+<span class="fc" id="L536">	String originalPrepagoCode = &quot;OriginalPrepagoCode&quot;;</span>
+<span class="fc" id="L537">	String originalTMCode = &quot;OriginalTMCode&quot;;</span>
+<span class="fc" id="L538">	String lineaPagadora = &quot;51997352963&quot;;</span>
+<span class="fc" id="L539">	String origen = &quot;BSCS&quot;;</span>
+<span class="fc" id="L540">	String codCliente = &quot;codClienteSesion&quot;;</span>
+<span class="fc" id="L541">	String contractNumber = &quot;0292&quot;;</span>
+<span class="fc" id="L542">	String emailNotificacion = &quot;yurajurqu@gmail.com&quot;;</span>
+<span class="fc" id="L543">	String codPlanTarifario = &quot;Claro60_7&quot;;</span>
+<span class="fc" id="L544">	String codPlanComercial = &quot;18&quot;;</span>
+<span class="fc" id="L545">	String idPoductoServicio = &quot;51966789703&quot;;</span>
+<span class="fc" id="L546">	String pivotLinetype = &quot;1&quot;;</span>
+<span class="fc" id="L547">	String csIdPub = &quot;csidpub&quot;;</span>
+<span class="fc" id="L548">	String idSesion = &quot;idSesion&quot;;</span>
+<span class="fc" id="L549">	String custCode = &quot;custCode&quot;;</span>
+
+<span class="fc" id="L551">	when(datosSesion.findElement(Constantes.SES_CANAL))</span>
+<span class="fc" id="L552">	    .thenReturn(elementCanal);</span>
+<span class="fc" id="L553">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL)).thenReturn(</span>
+<span class="fc" id="L554">	    elementLineaPagadora);</span>
+<span class="fc" id="L555">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_PREPAGO))</span>
+<span class="fc" id="L556">	    .thenReturn(elementPrepagoCode);</span>
+<span class="fc" id="L557">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_TMCODE))</span>
+<span class="fc" id="L558">	    .thenReturn(elementTMCode);</span>
+<span class="fc" id="L559">	when(datosSesion.findElement(Constantes.SES_COD_CLIENTE)).thenReturn(</span>
+<span class="fc" id="L560">	    elementCodCliente);</span>
+<span class="fc" id="L561">	when(datosSesion.findElement(Constantes.SES_EMAIL_NOTIFICACION))</span>
+<span class="fc" id="L562">	    .thenReturn(elementEmailNotificacion);</span>
+<span class="fc" id="L563">	when(datosSesion.findElement(Constantes.SES_COD_PLAN_TARIFARIO))</span>
+<span class="fc" id="L564">	    .thenReturn(elementCodPlanTarifario);</span>
+<span class="fc" id="L565">	when(datosSesion.findElement(Constantes.SES_COD_PLAN_COMERCIAL))</span>
+<span class="fc" id="L566">	    .thenReturn(elementCodPlanComercial);</span>
+<span class="fc" id="L567">	when(datosSesion.findElement(Constantes.SES_ID_PRODUCTO_SERVICIO))</span>
+<span class="fc" id="L568">	    .thenReturn(elementIdProductoServicio);</span>
+<span class="fc" id="L569">	when(datosSesion.findElement(Constantes.QUERY_PIVOT_LINETYPE)).thenReturn(</span>
+<span class="fc" id="L570">	    elementPivotLinetype);</span>
+<span class="fc" id="L571">	when(datosSesion.findElement(Constantes.SES_CSIDPUB)).thenReturn(</span>
+<span class="fc" id="L572">	    elementCsIdPub);</span>
+<span class="fc" id="L573">	when(datosSesion.findElement(Constantes.SES_ID_TRANSACCION_UNICO))</span>
+<span class="fc" id="L574">	    .thenReturn(elementIdSesion);</span>
+<span class="fc" id="L575">	when(datosSesion.findElement(Constantes.SES_NOMBRES)).thenReturn(</span>
+<span class="fc" id="L576">	    elementNombres);</span>
+<span class="fc" id="L577">	when(datosSesion.findElement(Constantes.SES_APELLIDOS)).thenReturn(</span>
+<span class="fc" id="L578">	    elementApellidos);</span>
+<span class="fc" id="L579">	when(datosSesion.findElement(Constantes.SES_RAZON_SOCIAL)).thenReturn(</span>
+<span class="fc" id="L580">	    elementRazonSocial);</span>
+<span class="fc" id="L581">	when(datosSesion.findElement(Constantes.SES_DIRECCION)).thenReturn(</span>
+<span class="fc" id="L582">	    elementDireccion);</span>
+<span class="fc" id="L583">	when(datosSesion.findElement(Constantes.SES_CIUDAD)).thenReturn(</span>
+<span class="fc" id="L584">	    elementCiudad);</span>
+
+<span class="fc" id="L586">	when(elementCanal.getText()).thenReturn(Constantes.MICLAROAPP_CANAL,</span>
+<span class="fc" id="L587">	    Constantes.MICLAROWEB_CANAL);</span>
+<span class="fc" id="L588">	when(elementLineaPagadora.getText()).thenReturn(lineaPagadora);</span>
+<span class="fc" id="L589">	when(elementPrepagoCode.getText()).thenReturn(originalPrepagoCode);</span>
+<span class="fc" id="L590">	when(elementTMCode.getText()).thenReturn(originalTMCode);</span>
+<span class="fc" id="L591">	when(elementCodCliente.getText()).thenReturn(codCliente);</span>
+<span class="fc" id="L592">	when(elementEmailNotificacion.getText()).thenReturn(emailNotificacion);</span>
+<span class="fc" id="L593">	when(elementCodPlanTarifario.getText()).thenReturn(codPlanTarifario);</span>
+<span class="fc" id="L594">	when(elementCodPlanComercial.getText()).thenReturn(codPlanComercial);</span>
+<span class="fc" id="L595">	when(elementIdProductoServicio.getText()).thenReturn(idPoductoServicio);</span>
+<span class="fc" id="L596">	when(elementPivotLinetype.getText()).thenReturn(pivotLinetype);</span>
+<span class="fc" id="L597">	when(elementCsIdPub.getText()).thenReturn(csIdPub);</span>
+<span class="fc" id="L598">	when(elementIdSesion.getText()).thenReturn(idSesion);</span>
+
+<span class="fc" id="L600">	String nombres = &quot;nombres&quot;;</span>
+<span class="fc" id="L601">	String apellidos = &quot;apellidos&quot;;</span>
+<span class="fc" id="L602">	when(elementNombres.getText()).thenReturn(nombres);</span>
+<span class="fc" id="L603">	when(elementApellidos.getText()).thenReturn(apellidos);</span>
+<span class="fc" id="L604">	String razonSocial = &quot;razonSocial&quot;;</span>
+<span class="fc" id="L605">	when(elementRazonSocial.getText()).thenReturn(razonSocial);</span>
+<span class="fc" id="L606">	String direccion = &quot;direccion&quot;;</span>
+<span class="fc" id="L607">	when(elementDireccion.getText()).thenReturn(direccion);</span>
+<span class="fc" id="L608">	String ciudad = &quot;ciudad&quot;;</span>
+<span class="fc" id="L609">	when(elementCiudad.getText()).thenReturn(ciudad);</span>
+
+<span class="fc" id="L611">	WebAppAccess webAppAccess = Mockito.mock(WebAppAccess.class);</span>
+<span class="fc" id="L612">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+<span class="fc" id="L613">	String marketActivity = &quot;MARKET_ACTIVITY&quot;;</span>
+<span class="fc" id="L614">	String codTipoLineaParam = &quot;codTipoLineaParamComprasYPagos&quot;;</span>
+<span class="fc" id="L615">	String idCategoriaDeCompra = &quot;idCategoriaDeCompra&quot;;</span>
+<span class="fc" id="L616">	String claroPuntosCliente = &quot;claroPuntosCliente&quot;;</span>
+<span class="fc" id="L617">	String idProductoDeCompra = &quot;idProductoDeCompra&quot;;</span>
+<span class="fc" id="L618">	String idMetodoPago = &quot;idMetodoPago&quot;;</span>
+<span class="fc" id="L619">	String notificacionURLImage = &quot;notificacionURLImage&quot;;</span>
+<span class="fc" id="L620">	String fechaSorteoCanje = &quot;fechaSorteoCanje&quot;;</span>
+<span class="fc" id="L621">	String asuntoCorreoCanje = &quot;asuntoCorreoCanje&quot;;</span>
+<span class="fc" id="L622">	String textoNotificacionCorreoCanje = &quot;textoNotificacionCorreoCanje&quot;;</span>
+<span class="fc" id="L623">	String linkCondicionesSorteo = &quot;linkCondicionesSorteo&quot;;</span>
+<span class="fc" id="L624">	String flagFavorito = &quot;flagFavorito&quot;;</span>
+<span class="fc" id="L625">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="fc" id="L626">	paramComprasyPagos.setMarketActivity(marketActivity);</span>
+<span class="fc" id="L627">	paramComprasyPagos.setCodTipoLinea(codTipoLineaParam);</span>
+<span class="fc" id="L628">	paramComprasyPagos.setIdCategoriaDeCompra(idCategoriaDeCompra);</span>
+<span class="fc" id="L629">	paramComprasyPagos.setClaroPuntosCliente(claroPuntosCliente);</span>
+<span class="fc" id="L630">	paramComprasyPagos.setIdProductoDeCompra(idProductoDeCompra);</span>
+<span class="fc" id="L631">	paramComprasyPagos.setIdMetodoPago(idMetodoPago);</span>
+<span class="fc" id="L632">	String numeroOrden = &quot;numeroOrden&quot;;</span>
+<span class="fc" id="L633">	paramComprasyPagos.setNumeroOrden(numeroOrden);</span>
+<span class="fc" id="L634">	String objeto = &quot;objeto&quot;;</span>
+<span class="fc" id="L635">	paramComprasyPagos.setObjeto(objeto);</span>
+
+<span class="fc" id="L637">	paramComprasyPagos.setNotificacionURLImage(notificacionURLImage);</span>
+<span class="fc" id="L638">	paramComprasyPagos.setFechaSorteoCanje(fechaSorteoCanje);</span>
+<span class="fc" id="L639">	paramComprasyPagos.setAsuntoCorreoCanje(asuntoCorreoCanje);</span>
+<span class="fc" id="L640">	paramComprasyPagos</span>
+<span class="fc" id="L641">	    .setTextoNotificacionCorreoCanje(textoNotificacionCorreoCanje);</span>
+<span class="fc" id="L642">	paramComprasyPagos.setLinkCondicionesSorteo(linkCondicionesSorteo);</span>
+<span class="fc" id="L643">	paramComprasyPagos.setFlagFavorito(flagFavorito);</span>
+<span class="fc" id="L644">	String isPaymentEngine = &quot;1&quot;;</span>
+<span class="fc" id="L645">	paramComprasyPagos.setIsPaymentEngine(isPaymentEngine);</span>
+
+<span class="fc" id="L647">	BodyRequest result = crearRequestServicios.bodyPagarDocumento(webAppAccess,</span>
+<span class="fc" id="L648">	    paramComprasyPagos);</span>
+
+<span class="fc" id="L650">	assertEquals(numeroOrden, result.getNumeroOrden());</span>
+<span class="fc" id="L651">	assertEquals(objeto, result.getObjeto());</span>
+<span class="fc" id="L652">	assertEquals(emailNotificacion, result.getEmailNotificacion());</span>
+<span class="fc" id="L653">	assertEquals(codPlanTarifario, result.getTmCode());</span>
+<span class="fc" id="L654">	assertEquals(codPlanComercial, result.getPrepagoCode());</span>
+<span class="fc" id="L655">	assertEquals(Constantes.VALOR_ID_APLICACION_SOLICITANTE,</span>
+<span class="fc" id="L656">	    result.getCodigoCanal());</span>
+<span class="fc" id="L657">	assertEquals(idCategoriaDeCompra, result.getIdCategoriaDeCompra());</span>
+<span class="fc" id="L658">	assertEquals(idMetodoPago, result.getIdMetodoPago());</span>
+<span class="fc" id="L659">	assertEquals(idProductoDeCompra, result.getIdProductoDeCompra());</span>
+<span class="fc" id="L660">	assertEquals(idPoductoServicio, result.getProductoServicioBeneficiario());</span>
+<span class="fc" id="L661">	assertEquals(lineaPagadora, result.getProductoServicioPagador());</span>
+<span class="fc" id="L662">	assertEquals(originalPrepagoCode, result.getPrepagoCodePagador());</span>
+<span class="fc" id="L663">	assertEquals(originalTMCode, result.getTmCodePagador());</span>
+<span class="fc" id="L664">	assertEquals(nombres, result.getNombres());</span>
+<span class="fc" id="L665">	assertEquals(apellidos, result.getApellidos());</span>
+<span class="fc" id="L666">	assertEquals(razonSocial, result.getRazonSocial());</span>
+<span class="fc" id="L667">	assertEquals(direccion, result.getDireccion());</span>
+<span class="fc" id="L668">	assertEquals(ciudad, result.getCiudad());</span>
+<span class="fc" id="L669">	assertEquals(flagFavorito, result.getFlagFavorito());</span>
+<span class="fc" id="L670">	assertEquals(isPaymentEngine, result.getIsPaymentEngine());</span>
+<span class="fc" id="L671">	assertEquals(pivotLinetype, result.getflagPivot());</span>
+<span class="fc" id="L672">	assertEquals(codCliente, result.getCodCliente());</span>
+<span class="fc" id="L673">	assertEquals(csIdPub, result.getCsIdPub());</span>
+<span class="fc" id="L674">	assertEquals(idSesion, result.getIdSesion());</span>
+<span class="fc" id="L675">	assertEquals(marketActivity, result.getMarketActivity());</span>
+
+<span class="fc" id="L677">  }</span>
+
+  @Test
+  public void bodyPagarDocumentoWhenEmailDatoSesionIsNull() {
+<span class="fc" id="L681">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L682">	String beneficiarioPrepagoCode = &quot;BeneficiarioPrepagoCode&quot;;</span>
+<span class="fc" id="L683">	String beneficiarioTMCode = &quot;BeneficiarioTMCode&quot;;</span>
+<span class="fc" id="L684">	bodyRequest.setPrepagoCode(beneficiarioPrepagoCode);</span>
+<span class="fc" id="L685">	bodyRequest.setTmCode(beneficiarioTMCode);</span>
+
+<span class="fc" id="L687">	Variables variables = Mockito.mock(Variables.class);</span>
+<span class="fc" id="L688">	when(variables.getXml(Constantes.VAR_DATOS_SESION)).thenReturn(datosSesion);</span>
+
+<span class="fc" id="L690">	String tipoLineaSes = &quot;2&quot;;</span>
+<span class="fc" id="L691">	String originalPrepagoCode = &quot;OriginalPrepagoCode&quot;;</span>
+<span class="fc" id="L692">	String originalTMCode = &quot;OriginalTMCode&quot;;</span>
+<span class="fc" id="L693">	String lineaPagadora = &quot;51997352963&quot;;</span>
+<span class="fc" id="L694">	String origen = &quot;BSCS&quot;;</span>
+<span class="fc" id="L695">	String codCliente = &quot;codClienteSesion&quot;;</span>
+<span class="fc" id="L696">	String contractNumber = &quot;0292&quot;;</span>
+<span class="fc" id="L697">	String emailNotificacion = &quot;yurajurqu@gmail.com&quot;;</span>
+<span class="fc" id="L698">	String codPlanTarifario = &quot;Claro60_7&quot;;</span>
+<span class="fc" id="L699">	String codPlanComercial = &quot;18&quot;;</span>
+<span class="fc" id="L700">	String idPoductoServicio = &quot;51966789703&quot;;</span>
+<span class="fc" id="L701">	String pivotLinetype = &quot;1&quot;;</span>
+<span class="fc" id="L702">	String csIdPub = &quot;csidpub&quot;;</span>
+<span class="fc" id="L703">	String idSesion = &quot;idSesion&quot;;</span>
+<span class="fc" id="L704">	String custCode = &quot;custCode&quot;;</span>
+
+<span class="fc" id="L706">	when(datosSesion.findElement(Constantes.SES_CANAL))</span>
+<span class="fc" id="L707">	    .thenReturn(elementCanal);</span>
+<span class="fc" id="L708">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL)).thenReturn(</span>
+<span class="fc" id="L709">	    elementLineaPagadora);</span>
+<span class="fc" id="L710">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_PREPAGO))</span>
+<span class="fc" id="L711">	    .thenReturn(elementPrepagoCode);</span>
+<span class="fc" id="L712">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_TMCODE))</span>
+<span class="fc" id="L713">	    .thenReturn(elementTMCode);</span>
+<span class="fc" id="L714">	when(datosSesion.findElement(Constantes.SES_COD_CLIENTE)).thenReturn(</span>
+<span class="fc" id="L715">	    elementCodCliente);</span>
+<span class="fc" id="L716">	when(datosSesion.findElement(Constantes.SES_EMAIL_NOTIFICACION))</span>
+<span class="fc" id="L717">	    .thenReturn(elementEmailNotificacion);</span>
+<span class="fc" id="L718">	when(datosSesion.findElement(Constantes.SES_COD_PLAN_TARIFARIO))</span>
+<span class="fc" id="L719">	    .thenReturn(elementCodPlanTarifario);</span>
+<span class="fc" id="L720">	when(datosSesion.findElement(Constantes.SES_COD_PLAN_COMERCIAL))</span>
+<span class="fc" id="L721">	    .thenReturn(elementCodPlanComercial);</span>
+<span class="fc" id="L722">	when(datosSesion.findElement(Constantes.SES_ID_PRODUCTO_SERVICIO))</span>
+<span class="fc" id="L723">	    .thenReturn(elementIdProductoServicio);</span>
+<span class="fc" id="L724">	when(datosSesion.findElement(Constantes.QUERY_PIVOT_LINETYPE)).thenReturn(</span>
+<span class="fc" id="L725">	    elementPivotLinetype);</span>
+<span class="fc" id="L726">	when(datosSesion.findElement(Constantes.SES_CSIDPUB)).thenReturn(</span>
+<span class="fc" id="L727">	    elementCsIdPub);</span>
+<span class="fc" id="L728">	when(datosSesion.findElement(Constantes.SES_ID_TRANSACCION_UNICO))</span>
+<span class="fc" id="L729">	    .thenReturn(elementIdSesion);</span>
+<span class="fc" id="L730">	when(datosSesion.findElement(Constantes.SES_NOMBRES)).thenReturn(</span>
+<span class="fc" id="L731">	    elementNombres);</span>
+<span class="fc" id="L732">	when(datosSesion.findElement(Constantes.SES_APELLIDOS)).thenReturn(</span>
+<span class="fc" id="L733">	    elementApellidos);</span>
+<span class="fc" id="L734">	when(datosSesion.findElement(Constantes.SES_RAZON_SOCIAL)).thenReturn(</span>
+<span class="fc" id="L735">	    elementRazonSocial);</span>
+<span class="fc" id="L736">	when(datosSesion.findElement(Constantes.SES_DIRECCION)).thenReturn(</span>
+<span class="fc" id="L737">	    elementDireccion);</span>
+<span class="fc" id="L738">	when(datosSesion.findElement(Constantes.SES_CIUDAD)).thenReturn(</span>
+<span class="fc" id="L739">	    elementCiudad);</span>
+
+<span class="fc" id="L741">	when(elementCanal.getText()).thenReturn(Constantes.MICLAROAPP_CANAL,</span>
+<span class="fc" id="L742">	    Constantes.MICLAROWEB_CANAL);</span>
+<span class="fc" id="L743">	when(elementLineaPagadora.getText()).thenReturn(lineaPagadora);</span>
+<span class="fc" id="L744">	when(elementPrepagoCode.getText()).thenReturn(originalPrepagoCode);</span>
+<span class="fc" id="L745">	when(elementTMCode.getText()).thenReturn(originalTMCode);</span>
+<span class="fc" id="L746">	when(elementCodCliente.getText()).thenReturn(codCliente);</span>
+<span class="fc" id="L747">	when(elementEmailNotificacion.getText()).thenReturn(null);</span>
+<span class="fc" id="L748">	when(elementCodPlanTarifario.getText()).thenReturn(codPlanTarifario);</span>
+<span class="fc" id="L749">	when(elementCodPlanComercial.getText()).thenReturn(codPlanComercial);</span>
+<span class="fc" id="L750">	when(elementIdProductoServicio.getText()).thenReturn(idPoductoServicio);</span>
+<span class="fc" id="L751">	when(elementPivotLinetype.getText()).thenReturn(pivotLinetype);</span>
+<span class="fc" id="L752">	when(elementCsIdPub.getText()).thenReturn(csIdPub);</span>
+<span class="fc" id="L753">	when(elementIdSesion.getText()).thenReturn(idSesion);</span>
+
+<span class="fc" id="L755">	String nombres = &quot;nombres&quot;;</span>
+<span class="fc" id="L756">	String apellidos = &quot;apellidos&quot;;</span>
+<span class="fc" id="L757">	when(elementNombres.getText()).thenReturn(nombres);</span>
+<span class="fc" id="L758">	when(elementApellidos.getText()).thenReturn(apellidos);</span>
+<span class="fc" id="L759">	String razonSocial = &quot;razonSocial&quot;;</span>
+<span class="fc" id="L760">	when(elementRazonSocial.getText()).thenReturn(razonSocial);</span>
+<span class="fc" id="L761">	String direccion = &quot;direccion&quot;;</span>
+<span class="fc" id="L762">	when(elementDireccion.getText()).thenReturn(direccion);</span>
+<span class="fc" id="L763">	String ciudad = &quot;ciudad&quot;;</span>
+<span class="fc" id="L764">	when(elementCiudad.getText()).thenReturn(ciudad);</span>
+
+<span class="fc" id="L766">	WebAppAccess webAppAccess = Mockito.mock(WebAppAccess.class);</span>
+<span class="fc" id="L767">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+<span class="fc" id="L768">	String marketActivity = &quot;MARKET_ACTIVITY&quot;;</span>
+<span class="fc" id="L769">	String codTipoLineaParam = &quot;codTipoLineaParamComprasYPagos&quot;;</span>
+<span class="fc" id="L770">	String idCategoriaDeCompra = &quot;idCategoriaDeCompra&quot;;</span>
+<span class="fc" id="L771">	String claroPuntosCliente = &quot;claroPuntosCliente&quot;;</span>
+<span class="fc" id="L772">	String idProductoDeCompra = &quot;idProductoDeCompra&quot;;</span>
+<span class="fc" id="L773">	String idMetodoPago = &quot;idMetodoPago&quot;;</span>
+<span class="fc" id="L774">	String notificacionURLImage = &quot;notificacionURLImage&quot;;</span>
+<span class="fc" id="L775">	String fechaSorteoCanje = &quot;fechaSorteoCanje&quot;;</span>
+<span class="fc" id="L776">	String asuntoCorreoCanje = &quot;asuntoCorreoCanje&quot;;</span>
+<span class="fc" id="L777">	String textoNotificacionCorreoCanje = &quot;textoNotificacionCorreoCanje&quot;;</span>
+<span class="fc" id="L778">	String linkCondicionesSorteo = &quot;linkCondicionesSorteo&quot;;</span>
+<span class="fc" id="L779">	String flagFavorito = &quot;flagFavorito&quot;;</span>
+<span class="fc" id="L780">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="fc" id="L781">	paramComprasyPagos.setMarketActivity(marketActivity);</span>
+<span class="fc" id="L782">	paramComprasyPagos.setCodTipoLinea(codTipoLineaParam);</span>
+<span class="fc" id="L783">	paramComprasyPagos.setIdCategoriaDeCompra(idCategoriaDeCompra);</span>
+<span class="fc" id="L784">	paramComprasyPagos.setClaroPuntosCliente(claroPuntosCliente);</span>
+<span class="fc" id="L785">	paramComprasyPagos.setIdProductoDeCompra(idProductoDeCompra);</span>
+<span class="fc" id="L786">	paramComprasyPagos.setIdMetodoPago(idMetodoPago);</span>
+<span class="fc" id="L787">	String emailNotificacionAngular = &quot;emailNotificacionAngular&quot;;</span>
+<span class="fc" id="L788">	paramComprasyPagos.setEmailNotificacion(emailNotificacionAngular);</span>
+<span class="fc" id="L789">	String numeroOrden = &quot;numeroOrden&quot;;</span>
+<span class="fc" id="L790">	paramComprasyPagos.setNumeroOrden(numeroOrden);</span>
+<span class="fc" id="L791">	String objeto = &quot;objeto&quot;;</span>
+<span class="fc" id="L792">	paramComprasyPagos.setObjeto(objeto);</span>
+
+<span class="fc" id="L794">	paramComprasyPagos.setNotificacionURLImage(notificacionURLImage);</span>
+<span class="fc" id="L795">	paramComprasyPagos.setFechaSorteoCanje(fechaSorteoCanje);</span>
+<span class="fc" id="L796">	paramComprasyPagos.setAsuntoCorreoCanje(asuntoCorreoCanje);</span>
+<span class="fc" id="L797">	paramComprasyPagos</span>
+<span class="fc" id="L798">	    .setTextoNotificacionCorreoCanje(textoNotificacionCorreoCanje);</span>
+<span class="fc" id="L799">	paramComprasyPagos.setLinkCondicionesSorteo(linkCondicionesSorteo);</span>
+<span class="fc" id="L800">	paramComprasyPagos.setFlagFavorito(flagFavorito);</span>
+<span class="fc" id="L801">	String isPaymentEngine = &quot;1&quot;;</span>
+<span class="fc" id="L802">	paramComprasyPagos.setIsPaymentEngine(isPaymentEngine);</span>
+
+<span class="fc" id="L804">	BodyRequest result = crearRequestServicios.bodyPagarDocumento(webAppAccess,</span>
+<span class="fc" id="L805">	    paramComprasyPagos);</span>
+
+<span class="fc" id="L807">	assertEquals(numeroOrden, result.getNumeroOrden());</span>
+<span class="fc" id="L808">	assertEquals(objeto, result.getObjeto());</span>
+<span class="fc" id="L809">	assertEquals(emailNotificacionAngular, result.getEmailNotificacion());</span>
+<span class="fc" id="L810">	assertEquals(codPlanTarifario, result.getTmCode());</span>
+<span class="fc" id="L811">	assertEquals(codPlanComercial, result.getPrepagoCode());</span>
+<span class="fc" id="L812">	assertEquals(Constantes.VALOR_ID_APLICACION_SOLICITANTE,</span>
+<span class="fc" id="L813">	    result.getCodigoCanal());</span>
+<span class="fc" id="L814">	assertEquals(idCategoriaDeCompra, result.getIdCategoriaDeCompra());</span>
+<span class="fc" id="L815">	assertEquals(idMetodoPago, result.getIdMetodoPago());</span>
+<span class="fc" id="L816">	assertEquals(idProductoDeCompra, result.getIdProductoDeCompra());</span>
+<span class="fc" id="L817">	assertEquals(idPoductoServicio, result.getProductoServicioBeneficiario());</span>
+<span class="fc" id="L818">	assertEquals(lineaPagadora, result.getProductoServicioPagador());</span>
+<span class="fc" id="L819">	assertEquals(originalPrepagoCode, result.getPrepagoCodePagador());</span>
+<span class="fc" id="L820">	assertEquals(originalTMCode, result.getTmCodePagador());</span>
+<span class="fc" id="L821">	assertEquals(nombres, result.getNombres());</span>
+<span class="fc" id="L822">	assertEquals(apellidos, result.getApellidos());</span>
+<span class="fc" id="L823">	assertEquals(razonSocial, result.getRazonSocial());</span>
+<span class="fc" id="L824">	assertEquals(direccion, result.getDireccion());</span>
+<span class="fc" id="L825">	assertEquals(ciudad, result.getCiudad());</span>
+<span class="fc" id="L826">	assertEquals(flagFavorito, result.getFlagFavorito());</span>
+<span class="fc" id="L827">	assertEquals(isPaymentEngine, result.getIsPaymentEngine());</span>
+<span class="fc" id="L828">	assertEquals(pivotLinetype, result.getflagPivot());</span>
+<span class="fc" id="L829">	assertEquals(codCliente, result.getCodCliente());</span>
+<span class="fc" id="L830">	assertEquals(csIdPub, result.getCsIdPub());</span>
+<span class="fc" id="L831">	assertEquals(idSesion, result.getIdSesion());</span>
+<span class="fc" id="L832">	assertEquals(marketActivity, result.getMarketActivity());</span>
+
+<span class="fc" id="L834">  }</span>
+
+  @Test
+  public void requestIdentificadorUsuario() {
+
+<span class="fc" id="L839">	Variables variables = Mockito.mock(Variables.class);</span>
+<span class="fc" id="L840">	when(variables.getXml(Constantes.VAR_DATOS_SESION)).thenReturn(datosSesion);</span>
+<span class="fc" id="L841">	WebAppAccess webAppAccess = Mockito.mock(WebAppAccess.class);</span>
+<span class="fc" id="L842">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+
+<span class="fc" id="L844">	String emailUsuarioClaro = &quot;1&quot;;</span>
+<span class="fc" id="L845">	String numDoc = &quot;002&quot;;</span>
+<span class="fc" id="L846">	String tipoDoc = &quot;00000000&quot;;</span>
+
+<span class="fc" id="L848">	when(datosSesion.findElement(Constantes.SES_EMAIL_CLARO)).thenReturn(</span>
+<span class="fc" id="L849">	    elementEmailUsuarioClaro);</span>
+<span class="fc" id="L850">	when(datosSesion.findElement(Constantes.SES_TIPO_DOC)).thenReturn(</span>
+<span class="fc" id="L851">	    elementTipoDoc);</span>
+<span class="fc" id="L852">	when(datosSesion.findElement(Constantes.SES_NUM_DOCUMENTO)).thenReturn(</span>
+<span class="fc" id="L853">	    elementNumDoc);</span>
+
+<span class="fc" id="L855">	when(elementEmailUsuarioClaro.getText()).thenReturn(emailUsuarioClaro);</span>
+<span class="fc" id="L856">	when(elementNumDoc.getText()).thenReturn(numDoc);</span>
+<span class="fc" id="L857">	when(elementTipoDoc.getText()).thenReturn(tipoDoc);</span>
+
+<span class="fc" id="L859">	BodyIdentificadorUsuario result = crearRequestServicios</span>
+<span class="fc" id="L860">	    .requestIdentificadorUsuario(webAppAccess);</span>
+
+<span class="fc" id="L862">	assertEquals(emailUsuarioClaro, result.getEmail());</span>
+<span class="fc" id="L863">	assertEquals(numDoc, result.getNumeroDocumento());</span>
+<span class="fc" id="L864">	assertEquals(tipoDoc, result.getTipoDocumento());</span>
+<span class="fc" id="L865">  }</span>
+
+  @Test
+  public void bodyRequestCategoriaTest() {
+
+<span class="fc" id="L870">	Variables variables = Mockito.mock(Variables.class);</span>
+<span class="fc" id="L871">	when(variables.getXml(Constantes.VAR_DATOS_SESION)).thenReturn(datosSesion);</span>
+<span class="fc" id="L872">	WebAppAccess webAppAccess = Mockito.mock(WebAppAccess.class);</span>
+<span class="fc" id="L873">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+
+<span class="fc" id="L875">	String tipoLinea = &quot;1&quot;;</span>
+<span class="fc" id="L876">	String codigoPlanTarifario = &quot;Claro60_5&quot;;</span>
+<span class="fc" id="L877">	String codigoPlanComercial = &quot;317&quot;;</span>
+
+<span class="fc" id="L879">	when(datosSesion.findElement(Constantes.SES_TIPO_LINEA)).thenReturn(</span>
+<span class="fc" id="L880">	    elementTipoLinea);</span>
+<span class="fc" id="L881">	when(datosSesion.findElement(Constantes.SES_COD_PLAN_TARIFARIO))</span>
+<span class="fc" id="L882">	    .thenReturn(elementCodigoPlanTarifario);</span>
+<span class="fc" id="L883">	when(datosSesion.findElement(Constantes.SES_COD_PLAN_COMERCIAL))</span>
+<span class="fc" id="L884">	    .thenReturn(elementCodigoPlanComercial);</span>
+
+<span class="fc" id="L886">	when(elementTipoLinea.getText()).thenReturn(tipoLinea);</span>
+<span class="fc" id="L887">	when(elementCodigoPlanTarifario.getText()).thenReturn(codigoPlanTarifario);</span>
+<span class="fc" id="L888">	when(elementCodigoPlanComercial.getText()).thenReturn(codigoPlanComercial);</span>
+
+<span class="fc" id="L890">	BodyRequest result = crearRequestServicios</span>
+<span class="fc" id="L891">	    .bodyRequestCategoria(webAppAccess);</span>
+
+<span class="fc" id="L893">	assertEquals(tipoLinea, result.getTipoLinea());</span>
+<span class="fc" id="L894">  }</span>
+
+  @Test
+  public void bodyRequestCategoriasXproductoTest() {
+<span class="fc" id="L898">	Variables variables = Mockito.mock(Variables.class);</span>
+<span class="fc" id="L899">	when(variables.getXml(Constantes.VAR_DATOS_SESION)).thenReturn(datosSesion);</span>
+<span class="fc" id="L900">	WebAppAccess webAppAccess = Mockito.mock(WebAppAccess.class);</span>
+<span class="fc" id="L901">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+
+<span class="fc" id="L903">	when(datosSesion.findElement(Constantes.SES_CANAL))</span>
+<span class="fc" id="L904">	    .thenReturn(elementCanal);</span>
+<span class="fc" id="L905">	when(elementCanal.getText()).thenReturn(Constantes.MICLAROAPP_CANAL,</span>
+<span class="fc" id="L906">	    Constantes.MICLAROWEB_CANAL);</span>
+
+<span class="fc" id="L908">	when(datosSesion.findElement(Constantes.SES_ID_PRODUCTO)).thenReturn(</span>
+<span class="fc" id="L909">	    elementIdProducto);</span>
+<span class="fc" id="L910">	when(elementIdProducto.getText()).thenReturn(&quot;0&quot;);</span>
+
+<span class="fc" id="L912">	BodyRequest rpta = crearRequestServicios.bodyRequestCategoriasXproducto(</span>
+<span class="fc" id="L913">	    webAppAccess, &quot;probando&quot;);</span>
+
+<span class="fc" id="L915">	assertEquals(&quot;0&quot;, rpta.getIdProducto());</span>
+<span class="fc" id="L916">  }</span>
+
+  @Test
+  public void bodyRequestProductosTest() {
+<span class="fc" id="L920">	Variables variables = Mockito.mock(Variables.class);</span>
+<span class="fc" id="L921">	when(variables.getXml(Constantes.VAR_DATOS_SESION)).thenReturn(datosSesion);</span>
+<span class="fc" id="L922">	WebAppAccess webAppAccess = Mockito.mock(WebAppAccess.class);</span>
+<span class="fc" id="L923">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+
+<span class="fc" id="L925">	String numLinea = &quot;51934710644&quot;;</span>
+<span class="fc" id="L926">	String codigoPlanTarifario = &quot;Claro60_5&quot;;</span>
+<span class="fc" id="L927">	String codigoPlanComercial = &quot;317&quot;;</span>
+<span class="fc" id="L928">	String contractNumber = &quot;0292&quot;;</span>
+
+<span class="fc" id="L930">	when(datosSesion.findElement(Constantes.SES_COD_PLAN_TARIFARIO))</span>
+<span class="fc" id="L931">	    .thenReturn(elementCodigoPlanTarifario);</span>
+<span class="fc" id="L932">	when(elementCodigoPlanTarifario.getText()).thenReturn(codigoPlanTarifario);</span>
+
+<span class="fc" id="L934">	when(datosSesion.findElement(Constantes.SES_COD_PLAN_COMERCIAL))</span>
+<span class="fc" id="L935">	    .thenReturn(elementCodigoPlanComercial);</span>
+<span class="fc" id="L936">	when(elementCodigoPlanComercial.getText()).thenReturn(codigoPlanComercial);</span>
+
+<span class="fc" id="L938">	when(datosSesion.findElement(Constantes.SES_CONTRACT_NUMBER)).thenReturn(</span>
+<span class="fc" id="L939">	    elementContractNumber);</span>
+<span class="fc" id="L940">	when(elementContractNumber.getText()).thenReturn(contractNumber);</span>
+
+<span class="fc" id="L942">	when(datosSesion.findElement(Constantes.SES_NUM_LINEA)).thenReturn(</span>
+<span class="fc" id="L943">	    elementNumLinea);</span>
+<span class="fc" id="L944">	when(elementNumLinea.getText()).thenReturn(numLinea);</span>
+
+<span class="fc" id="L946">	ParamComprasyPagos comprasyPagos = new ParamComprasyPagos();</span>
+<span class="fc" id="L947">	comprasyPagos.setIdCategoria(&quot;89&quot;);</span>
+<span class="fc" id="L948">	comprasyPagos.setCodigoCategoria(&quot;99&quot;);</span>
+<span class="fc" id="L949">	BodyRequest rpta = crearRequestServicios.bodyRequestProductos(webAppAccess,</span>
+<span class="fc" id="L950">	    comprasyPagos);</span>
+
+<span class="fc" id="L952">	assertEquals(numLinea, rpta.getNumeroLinea());</span>
+<span class="fc" id="L953">  }</span>
+
+  @Test
+  public void bodyRequestMetodosPagoTest() {
+<span class="fc" id="L957">	Variables variables = Mockito.mock(Variables.class);</span>
+<span class="fc" id="L958">	when(variables.getXml(Constantes.VAR_DATOS_SESION)).thenReturn(datosSesion);</span>
+<span class="fc" id="L959">	WebAppAccess webAppAccess = Mockito.mock(WebAppAccess.class);</span>
+<span class="fc" id="L960">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+
+<span class="fc" id="L962">	String numDoc = &quot;002&quot;;</span>
+<span class="fc" id="L963">	String tipoDoc = &quot;00000000&quot;;</span>
+<span class="fc" id="L964">	String tipoLineaSes = &quot;1&quot;;</span>
+<span class="fc" id="L965">	String idPoductoServicio = &quot;51966789703&quot;;</span>
+
+<span class="fc" id="L967">	when(datosSesion.findElement(Constantes.SES_TIPO_DOC)).thenReturn(</span>
+<span class="fc" id="L968">	    elementTipoDoc);</span>
+<span class="fc" id="L969">	when(elementTipoDoc.getText()).thenReturn(tipoDoc);</span>
+
+<span class="fc" id="L971">	when(datosSesion.findElement(Constantes.SES_TIPO_LINEA)).thenReturn(</span>
+<span class="fc" id="L972">	    elementTipoLinea);</span>
+<span class="fc" id="L973">	when(elementTipoLinea.getText()).thenReturn(tipoLineaSes);</span>
+
+<span class="fc" id="L975">	when(datosSesion.findElement(Constantes.SES_ID_PRODUCTO_SERVICIO))</span>
+<span class="fc" id="L976">	    .thenReturn(elementIdProductoServicio);</span>
+<span class="fc" id="L977">	when(elementIdProductoServicio.getText()).thenReturn(idPoductoServicio);</span>
+
+<span class="fc" id="L979">	when(datosSesion.findElement(Constantes.SES_NUM_DOCUMENTO)).thenReturn(</span>
+<span class="fc" id="L980">	    elementNumDoc);</span>
+<span class="fc" id="L981">	when(elementNumDoc.getText()).thenReturn(numDoc);</span>
+
+<span class="fc" id="L983">	when(datosSesion.findElement(Constantes.SES_CANAL))</span>
+<span class="fc" id="L984">	    .thenReturn(elementCanal);</span>
+<span class="fc" id="L985">	when(elementCanal.getText()).thenReturn(Constantes.MICLAROAPP_CANAL,</span>
+<span class="fc" id="L986">	    Constantes.MICLAROWEB_CANAL);</span>
+
+<span class="fc" id="L988">	ParamComprasyPagos comprasyPagos = new ParamComprasyPagos();</span>
+<span class="fc" id="L989">	comprasyPagos.setIdProductoDeCompra(&quot;151&quot;);</span>
+<span class="fc" id="L990">	comprasyPagos.setCodTipoLinea(&quot;1&quot;);</span>
+
+<span class="fc" id="L992">	crearRequestServicios.bodyRequestMetodosPago(webAppAccess, comprasyPagos);</span>
+<span class="fc" id="L993">  }</span>
+
+  public void bodyRequestBaseTest() {
+<span class="fc" id="L996">	Variables variables = Mockito.mock(Variables.class);</span>
+<span class="fc" id="L997">	when(variables.getXml(Constantes.VAR_DATOS_SESION)).thenReturn(datosSesion);</span>
+<span class="fc" id="L998">	WebAppAccess webAppAccess = Mockito.mock(WebAppAccess.class);</span>
+<span class="fc" id="L999">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+
+<span class="fc" id="L1001">	String idPoductoServicio = &quot;51966789703&quot;;</span>
+<span class="fc" id="L1002">	String tipoLineaSes = &quot;2&quot;;</span>
+<span class="fc" id="L1003">	String tipoPermiso = &quot;4&quot;;</span>
+<span class="fc" id="L1004">	String tipoCliente = &quot;1&quot;;</span>
+<span class="fc" id="L1005">	String idRecibo = &quot;1&quot;;</span>
+<span class="fc" id="L1006">	String idCuenta = &quot;1&quot;;</span>
+
+	// idCuenta - elementIdCuenta
+<span class="fc" id="L1009">	when(datosSesion.findElement(Constantes.SES_ID_CUENTA)).thenReturn(</span>
+<span class="fc" id="L1010">	    elementIdCuenta);</span>
+<span class="fc" id="L1011">	when(elementIdCuenta.getText()).thenReturn(idCuenta);</span>
+
+	// idRecibo - elementIdRecibo
+<span class="fc" id="L1014">	when(datosSesion.findElement(Constantes.SES_ID_RECIBO)).thenReturn(</span>
+<span class="fc" id="L1015">	    elementIdRecibo);</span>
+<span class="fc" id="L1016">	when(elementIdRecibo.getText()).thenReturn(idRecibo);</span>
+
+	// idProductoServicio
+<span class="fc" id="L1019">	when(datosSesion.findElement(Constantes.SES_ID_PRODUCTO_SERVICIO))</span>
+<span class="fc" id="L1020">	    .thenReturn(elementIdProductoServicio);</span>
+<span class="fc" id="L1021">	when(elementIdProductoServicio.getText()).thenReturn(idPoductoServicio);</span>
+
+	// tipoCliente - elementTipoCliente
+<span class="fc" id="L1024">	when(datosSesion.findElement(Constantes.SES_TIPO_CLIENTE)).thenReturn(</span>
+<span class="fc" id="L1025">	    elementTipoCliente);</span>
+<span class="fc" id="L1026">	when(elementTipoCliente.getText()).thenReturn(tipoCliente);</span>
+
+	// tipoLinea
+<span class="fc" id="L1029">	when(datosSesion.findElement(Constantes.SES_TIPO_LINEA)).thenReturn(</span>
+<span class="fc" id="L1030">	    elementTipoLinea);</span>
+<span class="fc" id="L1031">	when(elementTipoLinea.getText()).thenReturn(tipoLineaSes);</span>
+
+	// tipoPermiso - elementTipoPermiso
+<span class="fc" id="L1034">	when(datosSesion.findElement(Constantes.SES_TIPO_PERMISO)).thenReturn(</span>
+<span class="fc" id="L1035">	    elementTipoPermiso);</span>
+<span class="fc" id="L1036">	when(elementTipoPermiso.getText()).thenReturn(tipoPermiso);</span>
+
+<span class="fc" id="L1038">	BodyRequest rpta = crearRequestServicios.bodyRequestBase(webAppAccess);</span>
+
+<span class="fc" id="L1040">	assertEquals(idPoductoServicio, rpta.getIdProductoServicio());</span>
+<span class="fc" id="L1041">  }</span>
+
+  @Test
+  public void bodyRequestBaseAlternoTest() {
+<span class="fc" id="L1045">	Variables variables = Mockito.mock(Variables.class);</span>
+<span class="fc" id="L1046">	when(variables.getXml(Constantes.VAR_DATOS_SESION)).thenReturn(datosSesion);</span>
+<span class="fc" id="L1047">	WebAppAccess webAppAccess = Mockito.mock(WebAppAccess.class);</span>
+<span class="fc" id="L1048">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+
+<span class="fc" id="L1050">	String idPoductoServicio = &quot;51966789703&quot;;</span>
+<span class="fc" id="L1051">	String tipoLineaSes = &quot;2&quot;;</span>
+<span class="fc" id="L1052">	String tipoPermiso = &quot;4&quot;;</span>
+<span class="fc" id="L1053">	String tipoCliente = &quot;1&quot;;</span>
+<span class="fc" id="L1054">	String idRecibo = &quot;1&quot;;</span>
+<span class="fc" id="L1055">	String idCuenta = &quot;1&quot;;</span>
+
+<span class="fc" id="L1057">	when(datosSesion.findElement(Constantes.SES_ID_CUENTA)).thenReturn(</span>
+<span class="fc" id="L1058">	    elementIdCuenta);</span>
+<span class="fc" id="L1059">	when(elementIdCuenta.getText()).thenReturn(idCuenta);</span>
+
+<span class="fc" id="L1061">	when(datosSesion.findElement(Constantes.SES_ID_RECIBO)).thenReturn(</span>
+<span class="fc" id="L1062">	    elementIdRecibo);</span>
+<span class="fc" id="L1063">	when(elementIdRecibo.getText()).thenReturn(idRecibo);</span>
+
+<span class="fc" id="L1065">	when(datosSesion.findElement(Constantes.SES_ID_PRODUCTO_SERVICIO))</span>
+<span class="fc" id="L1066">	    .thenReturn(elementIdProductoServicio);</span>
+<span class="fc" id="L1067">	when(elementIdProductoServicio.getText()).thenReturn(idPoductoServicio);</span>
+
+<span class="fc" id="L1069">	when(datosSesion.findElement(Constantes.SES_TIPO_CLIENTE)).thenReturn(</span>
+<span class="fc" id="L1070">	    elementTipoCliente);</span>
+<span class="fc" id="L1071">	when(elementTipoCliente.getText()).thenReturn(tipoCliente);</span>
+
+<span class="fc" id="L1073">	when(datosSesion.findElement(Constantes.SES_TIPO_PERMISO)).thenReturn(</span>
+<span class="fc" id="L1074">	    elementTipoPermiso);</span>
+<span class="fc" id="L1075">	when(elementTipoPermiso.getText()).thenReturn(tipoPermiso);</span>
+
+<span class="fc" id="L1077">	crearRequestServicios.bodyRequestBaseAlterno(webAppAccess);</span>
+
+<span class="fc" id="L1079">  }</span>
+
+  @Test
+  public void bodyRequestRoamingTest() {
+<span class="fc" id="L1083">	Variables variables = Mockito.mock(Variables.class);</span>
+<span class="fc" id="L1084">	when(variables.getXml(Constantes.VAR_DATOS_SESION)).thenReturn(datosSesion);</span>
+<span class="fc" id="L1085">	WebAppAccess webAppAccess = Mockito.mock(WebAppAccess.class);</span>
+<span class="fc" id="L1086">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+
+<span class="fc" id="L1088">	bodyRequestBaseTest();</span>
+<span class="fc" id="L1089">	crearRequestServicios.bodyRequestRoaming(webAppAccess);</span>
+<span class="fc" id="L1090">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

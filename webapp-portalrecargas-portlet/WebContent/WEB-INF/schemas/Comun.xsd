@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.example.org/Comun" xmlns:tns="http://www.example.org/Comun" elementFormDefault="qualified">
+
+	<xsd:element name="inputRestRequest">
+		<xsd:complexType>
+			<xsd:sequence>
+				<xsd:element name="requestJson" type="xsd:string"/>
+			</xsd:sequence>
+		</xsd:complexType>
+	</xsd:element>
+
+	<xsd:complexType name="comunResponseType">
+		<xsd:sequence>
+			<xsd:element name="respuesta" type="xsd:string" />
+		</xsd:sequence>
+	</xsd:complexType>
+
+</schema>

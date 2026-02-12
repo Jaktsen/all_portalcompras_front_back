@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>ComprasRoot2Test.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/test</a> &gt; <a href="index.source.html" class="el_package">com.claro.services</a> &gt; <span class="el_source">ComprasRoot2Test.java</span></div><h1>ComprasRoot2Test.java</h1><pre class="source lang-java linenums">package com.claro.services;
+
+import static org.junit.Assert.*;
+
+import javax.naming.NamingException;
+import javax.portlet.PortletRequest;
+import javax.servlet.http.HttpServletRequest;
+
+import org.apache.log4j.BasicConfigurator;
+import org.apache.log4j.Logger;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.MockitoJUnitRunner;
+
+import com.bowstreet.webapp.WebAppAccess;
+import com.claro.domain.MiClaroAppDataBean;
+
+import static org.mockito.Mockito.when;
+
+@RunWith(MockitoJUnitRunner.class)
+<span class="fc" id="L24">public class ComprasRoot2Test {</span>
+<span class="fc" id="L25">  Logger log = Logger.getLogger(ComprasRoot2Test.class);</span>
+
+  @InjectMocks
+  ComprasRoot comprasRoot;
+
+  @Mock
+  WebAppAccess webAppAccess;
+
+  @Mock
+  HttpServletRequest httpServletRequest;
+
+  @Mock
+  PortletRequest portletReq;
+
+  @Test
+  public void demo() {
+<span class="fc" id="L41">	assertNotNull(comprasRoot);</span>
+	// comprasRoot.setMiclaroAppCryptKey(&quot;Ll@v3D3Encr1ptac1onPortalCompr@sCl@ro&quot;);
+<span class="fc" id="L43">	String testEncryptionKey = &quot;Ll@v3D3Encr1ptac1onPortalCompr@sCl@ro&quot;;</span>
+<span class="fc" id="L44">	MiClaroAppDataBean parsedData = comprasRoot.parseData(</span>
+<span class="fc" id="L45">	    &quot;H0jlkLXHyWXLAfrQIfjqsQ==&quot;, &quot;3&quot;, testEncryptionKey);</span>
+<span class="fc" id="L46">	assertEquals(&quot;51974794467&quot;, parsedData.getIdentifier());</span>
+<span class="fc" id="L47">  }</span>
+  // @Test
+  // public void demo2() throws NamingException{
+  // comprasRoot.afterCompras(webAppAccess);
+  // when(webAppAccess.getHttpServletRequest()).thenReturn(httpServletRequest);
+  // when(httpServletRequest.getAttribute(Constants.PORTLET_REQUEST)).thenReturn(portletReq);
+  //
+  // }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

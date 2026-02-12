@@ -1,0 +1,45 @@
+<ProfileSet name="ComprasyPagosps" useQualifiedProfileNames="true"><Description>Conjunto de perfiles generado para el modelo ComprasyPagos</Description>
+<LastModifiedBy>Fernando</LastModifiedBy>
+<ProfileSelectionClass>Explicit Handler</ProfileSelectionClass>
+<Models />
+<ProfileDef><Entries><Entry name="Row18_input1" isRuntime="false"><UI type="TextInput"><Prompt>Row18_input1</Prompt>
+<ExtraData></ExtraData>
+</UI>
+</Entry>
+<Entry name="Row251_input1" isRuntime="false"><UI type="TextInput"><Prompt>Row251_input1</Prompt>
+<ExtraData></ExtraData>
+</UI>
+</Entry>
+<Entry name="Row25_input0" isRuntime="false"><UI type="TextInput"><Prompt>Row25_input0</Prompt>
+<ExtraData></ExtraData>
+</UI>
+</Entry>
+<Entry name="Row25_input1" isRuntime="false"><UI type="TextInput"><Prompt>Row25_input1</Prompt>
+<ExtraData></ExtraData>
+</UI>
+</Entry>
+<Entry name="Row25_status" isRuntime="false"><UI type="TextInput"><Prompt>Row25_status</Prompt>
+<ExtraData></ExtraData>
+</UI>
+</Entry>
+<Entry name="ServiceConsumer2_ProviderModel" isRuntime="false"><UI type="TextInput"><Prompt>ServiceConsumer2_ProviderModel</Prompt>
+<ExtraData></ExtraData>
+</UI>
+</Entry>
+</Entries>
+</ProfileDef>
+<Profiles><Profile name="Default" last_modified="1648586419431" isContainer="true"><Values><Value name="Row18_input1">true</Value>
+<Value name="Row251_input1">No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Value>
+<Value name="Row25_input0">false</Value>
+<Value name="Row25_input1">true</Value>
+<Value name="Row25_status">true</Value>
+<Value name="ServiceConsumer2_ProviderModel">services/SP_ComprasyPagos</Value>
+</Values>
+<Roles />
+</Profile>
+</Profiles>
+</ProfileSet>

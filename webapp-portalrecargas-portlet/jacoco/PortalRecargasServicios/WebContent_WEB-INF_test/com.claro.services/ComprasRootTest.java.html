@@ -1,0 +1,497 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>ComprasRootTest.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/test</a> &gt; <a href="index.source.html" class="el_package">com.claro.services</a> &gt; <span class="el_source">ComprasRootTest.java</span></div><h1>ComprasRootTest.java</h1><pre class="source lang-java linenums">package com.claro.services;
+
+import static org.junit.Assert.*;
+import static org.mockito.Mockito.when;
+
+import java.io.IOException;
+import java.net.URLDecoder;
+import java.util.Collections;
+import java.util.Enumeration;
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.naming.NamingException;
+import javax.portlet.PortletConfig;
+import javax.portlet.PortletContext;
+import javax.portlet.PortletRequest;
+import javax.portlet.RenderRequest;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletRequestWrapper;
+import javax.servlet.http.HttpServletResponse;
+
+import org.apache.http.HttpException;
+import org.apache.http.HttpRequest;
+import org.apache.http.HttpResponse;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.localserver.LocalTestServer;
+import org.apache.http.protocol.HttpContext;
+import org.apache.http.protocol.HttpRequestHandler;
+import org.apache.log4j.BasicConfigurator;
+import org.apache.log4j.Logger;
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.Spy;
+import org.mockito.invocation.InvocationOnMock;
+import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.stubbing.Answer;
+
+import sun.misc.BASE64Encoder;
+
+import com.bowstreet.ibmportal.PortalUtil;
+import com.bowstreet.util.IXml;
+import com.bowstreet.webapp.Variables;
+import com.bowstreet.webapp.WebAppAccess;
+import com.claro.domain.CryptMethods;
+import com.claro.domain.MiClaroAppDataBean;
+import com.claro.domain.MiClaroAppLineTypes;
+import com.claro.util.Constantes;
+import com.claro.util.MockJsonResponsesUtil;
+import com.claro.util.Utilitarios;
+import com.claro.util.UtilitariosTest;
+import com.claro.util.VariablesWas;
+import com.ibm.portal.portlet.Constants;
+
+@RunWith(MockitoJUnitRunner.class)
+<span class="fc" id="L60">public class ComprasRootTest {</span>
+<span class="fc" id="L61">  Logger log = Logger.getLogger(ComprasRootTest.class);</span>
+
+  @Mock
+  HttpServletRequest httpRequest;
+
+  @Mock
+  PortletRequest portletRequest;
+
+  @Mock
+  WebAppAccess webAppAccess;
+
+  @Mock
+  Variables variables;
+
+  @Spy
+  IXml datosSesionElement;
+
+  @Spy
+  IXml lineaActualElement;
+
+<span class="fc" id="L81">  ComprasRoot comprasRoot = null;</span>
+
+  @Before
+  public void setUp() throws Exception {
+<span class="fc" id="L85">	comprasRoot = new ComprasRoot();</span>
+<span class="fc" id="L86">  }</span>
+
+  @Test
+  public void testMCWMasivoMovilAutenticado() {
+<span class="fc" id="L90">	String fakeKeyOK = &quot;123456789abcdefghi000000000&quot;;</span>
+<span class="fc" id="L91">	comprasRoot.setMiClaroAppEncryptionMethod(CryptMethods.DES);</span>
+<span class="fc" id="L92">	String textoOscuro = Utilitarios.encriptar(&quot;M|51974794467|1&quot;,</span>
+<span class="fc" id="L93">	    fakeKeyOK.getBytes());</span>
+<span class="fc" id="L94">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L95">	MiClaroAppDataBean data = comprasRoot.parseData(textoOscuro,</span>
+<span class="fc" id="L96">	    Constantes.MICLAROWEB_CANAL, fakeKeyOK);</span>
+<span class="fc" id="L97">	assertNotNull(data);</span>
+<span class="fc" id="L98">	assertEquals(&quot;0&quot;, data.getAdmin());</span>
+<span class="fc" id="L99">	assertTrue(data.isLogin());</span>
+<span class="fc" id="L100">	assertEquals(&quot;51974794467&quot;, data.getIdentifier());</span>
+<span class="fc" id="L101">	assertEquals(MiClaroAppLineTypes.M, data.getLineType());</span>
+<span class="fc" id="L102">  }</span>
+
+  @Test
+  public void testMCWMasivoMovilFormatoIncorrecto() {
+<span class="fc" id="L106">	String fakeKeyOK = &quot;123456789abcdefghi000000000&quot;;</span>
+<span class="fc" id="L107">	comprasRoot.setMiClaroAppEncryptionMethod(CryptMethods.DES);</span>
+<span class="fc" id="L108">	String textoOscuro = Utilitarios.encriptar(&quot;M|51974794|1&quot;,</span>
+<span class="fc" id="L109">	    fakeKeyOK.getBytes());</span>
+<span class="fc" id="L110">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L111">	MiClaroAppDataBean data = comprasRoot.parseData(textoOscuro,</span>
+<span class="fc" id="L112">	    Constantes.MICLAROWEB_CANAL, fakeKeyOK);</span>
+<span class="fc" id="L113">	assertNull(data);</span>
+<span class="fc" id="L114">  }</span>
+
+  @Test
+  public void testMCWMasivoMovilEmpty() {
+<span class="fc" id="L118">	String fakeKeyOK = &quot;123456789abcdefghi000000000&quot;;</span>
+<span class="fc" id="L119">	comprasRoot.setMiClaroAppEncryptionMethod(CryptMethods.DES);</span>
+<span class="fc" id="L120">	String textoOscuro = Utilitarios.encriptar(&quot;M||1&quot;, fakeKeyOK.getBytes());</span>
+<span class="fc" id="L121">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L122">	MiClaroAppDataBean data = comprasRoot.parseData(textoOscuro,</span>
+<span class="fc" id="L123">	    Constantes.MICLAROWEB_CANAL, fakeKeyOK);</span>
+<span class="fc" id="L124">	assertNull(data);</span>
+<span class="fc" id="L125">  }</span>
+
+  @Test
+  public void testMCWMasivoFijoNoAutenticado() {
+<span class="fc" id="L129">	String fakeKeyOK = &quot;123456789abcdefghi000000000&quot;;</span>
+<span class="fc" id="L130">	comprasRoot.setMiClaroAppEncryptionMethod(CryptMethods.DES);</span>
+<span class="fc" id="L131">	String textoOscuro = Utilitarios.encriptar(&quot;F|5187444679|1&quot;,</span>
+<span class="fc" id="L132">	    fakeKeyOK.getBytes());</span>
+<span class="fc" id="L133">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L134">	MiClaroAppDataBean data = comprasRoot.parseData(textoOscuro,</span>
+<span class="fc" id="L135">	    Constantes.MICLAROWEB_CANAL, fakeKeyOK);</span>
+<span class="fc" id="L136">	assertNotNull(data);</span>
+<span class="fc" id="L137">	assertEquals(&quot;0&quot;, data.getAdmin());</span>
+<span class="fc" id="L138">	assertTrue(data.isLogin());</span>
+<span class="fc" id="L139">	assertEquals(&quot;5187444679&quot;, data.getIdentifier());</span>
+<span class="fc" id="L140">	assertEquals(MiClaroAppLineTypes.F, data.getLineType());</span>
+<span class="fc" id="L141">  }</span>
+
+  @Test
+  public void testMCWCorporativoMovilAutenticadoYAdmin() {
+<span class="fc" id="L145">	String fakeKeyOK = &quot;123456789abcdefghi000000000&quot;;</span>
+<span class="fc" id="L146">	comprasRoot.setMiClaroAppEncryptionMethod(CryptMethods.DES);</span>
+<span class="fc" id="L147">	String textoOscuro = Utilitarios.encriptar(&quot;M|51974794467|1|1&quot;,</span>
+<span class="fc" id="L148">	    fakeKeyOK.getBytes());</span>
+<span class="fc" id="L149">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L150">	MiClaroAppDataBean data = comprasRoot.parseData(textoOscuro,</span>
+<span class="fc" id="L151">	    Constantes.MICLARO_CORPORATIVO_CANAL, fakeKeyOK);</span>
+<span class="fc" id="L152">	assertNotNull(data);</span>
+<span class="fc" id="L153">	assertEquals(&quot;1&quot;, data.getAdmin());</span>
+<span class="fc" id="L154">	assertTrue(data.isLogin());</span>
+<span class="fc" id="L155">	assertEquals(&quot;51974794467&quot;, data.getIdentifier());</span>
+<span class="fc" id="L156">	assertEquals(MiClaroAppLineTypes.M, data.getLineType());</span>
+<span class="fc" id="L157">  }</span>
+
+  @Test
+  public void leerData3DES() {
+<span class="fc" id="L161">	String fakeKeyOK = &quot;123456789abcdefghi000000000&quot;;</span>
+<span class="fc" id="L162">	comprasRoot.setMiClaroAppEncryptionMethod(CryptMethods.DES);</span>
+
+<span class="fc" id="L164">	String textoOscuro = Utilitarios.encriptar(&quot;M|51974794467|1&quot;,</span>
+<span class="fc" id="L165">	    fakeKeyOK.getBytes());</span>
+<span class="fc" id="L166">	log.info(&quot;texto oscuro: &quot; + textoOscuro);</span>
+<span class="fc" id="L167">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L168">	MiClaroAppDataBean data = comprasRoot</span>
+<span class="fc" id="L169">	    .parseData(textoOscuro, &quot;3&quot;, fakeKeyOK);</span>
+<span class="fc" id="L170">	assertEquals(data.getIdentifier(), &quot;51974794467&quot;);</span>
+<span class="fc" id="L171">	assertEquals(MiClaroAppLineTypes.M, data.getLineType());</span>
+<span class="fc" id="L172">	assertEquals(true, data.isLogin());</span>
+
+	// identifier vacío
+<span class="fc" id="L175">	textoOscuro = Utilitarios.encriptar(&quot;F||1&quot;, fakeKeyOK.getBytes());</span>
+<span class="fc" id="L176">	log.info(&quot;texto oscuro: &quot; + textoOscuro);</span>
+<span class="fc" id="L177">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L178">	data = comprasRoot.parseData(textoOscuro, &quot;3&quot;, fakeKeyOK);</span>
+<span class="fc" id="L179">	log.info(data);</span>
+<span class="fc" id="L180">	assertNull(data);</span>
+
+<span class="fc" id="L182">	textoOscuro = Utilitarios</span>
+<span class="fc" id="L183">	    .encriptar(&quot;M|51974794467|0&quot;, fakeKeyOK.getBytes());</span>
+<span class="fc" id="L184">	log.info(&quot;texto oscuro: &quot; + textoOscuro);</span>
+<span class="fc" id="L185">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L186">	data = comprasRoot.parseData(textoOscuro, &quot;3&quot;, fakeKeyOK);</span>
+<span class="fc" id="L187">	assertEquals(data.getIdentifier(), &quot;51974794467&quot;);</span>
+<span class="fc" id="L188">	assertEquals(MiClaroAppLineTypes.M, data.getLineType());</span>
+<span class="fc" id="L189">	assertEquals(false, data.isLogin());</span>
+
+<span class="fc" id="L191">	textoOscuro = Utilitarios</span>
+<span class="fc" id="L192">	    .encriptar(&quot;F|51974794467|0&quot;, fakeKeyOK.getBytes());</span>
+<span class="fc" id="L193">	log.info(&quot;texto oscuro: &quot; + textoOscuro);</span>
+<span class="fc" id="L194">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L195">	data = comprasRoot.parseData(textoOscuro, &quot;3&quot;, fakeKeyOK);</span>
+<span class="fc" id="L196">	assertEquals(data.getIdentifier(), &quot;51974794467&quot;);</span>
+<span class="fc" id="L197">	assertEquals(MiClaroAppLineTypes.F, data.getLineType());</span>
+<span class="fc" id="L198">	assertEquals(false, data.isLogin());</span>
+
+<span class="fc" id="L200">	textoOscuro = Utilitarios.encriptar(&quot;F|51974794467|sdf|0&quot;,</span>
+<span class="fc" id="L201">	    fakeKeyOK.getBytes());</span>
+<span class="fc" id="L202">	log.info(&quot;texto oscuro: &quot; + textoOscuro);</span>
+<span class="fc" id="L203">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L204">	data = comprasRoot.parseData(textoOscuro, &quot;3&quot;, fakeKeyOK);</span>
+<span class="fc" id="L205">	assertNull(data);</span>
+
+<span class="fc" id="L207">	textoOscuro = Utilitarios.encriptar(&quot;F519747944670&quot;, fakeKeyOK.getBytes());</span>
+<span class="fc" id="L208">	log.info(&quot;texto oscuro: &quot; + textoOscuro);</span>
+<span class="fc" id="L209">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L210">	data = comprasRoot.parseData(textoOscuro, &quot;3&quot;, fakeKeyOK);</span>
+<span class="fc" id="L211">	assertNull(data);</span>
+
+	// identifier no tiene 11 digitos
+<span class="fc" id="L214">	textoOscuro = Utilitarios.encriptar(&quot;F|4301072|1&quot;, fakeKeyOK.getBytes());</span>
+<span class="fc" id="L215">	log.info(&quot;texto oscuro: &quot; + textoOscuro);</span>
+<span class="fc" id="L216">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L217">	data = comprasRoot.parseData(textoOscuro, &quot;3&quot;, fakeKeyOK);</span>
+<span class="fc" id="L218">	assertNull(data);</span>
+
+	// unsupported line type
+<span class="fc" id="L221">	textoOscuro = Utilitarios</span>
+<span class="fc" id="L222">	    .encriptar(&quot;H|51974794467|1&quot;, fakeKeyOK.getBytes());</span>
+<span class="fc" id="L223">	log.info(&quot;texto oscuro: &quot; + textoOscuro);</span>
+<span class="fc" id="L224">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L225">	data = comprasRoot.parseData(textoOscuro, &quot;3&quot;, fakeKeyOK);</span>
+<span class="fc" id="L226">	assertNull(data);</span>
+	// unsupported login type
+<span class="fc" id="L228">	textoOscuro = Utilitarios.encriptar(&quot;F|51974794467|yu&quot;,</span>
+<span class="fc" id="L229">	    fakeKeyOK.getBytes());</span>
+<span class="fc" id="L230">	log.info(&quot;texto oscuro: &quot; + textoOscuro);</span>
+<span class="fc" id="L231">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L232">	data = comprasRoot.parseData(textoOscuro, &quot;3&quot;, fakeKeyOK);</span>
+<span class="fc" id="L233">	assertNull(data);</span>
+
+<span class="fc" id="L235">	textoOscuro = Utilitarios.encriptar(&quot;F|519747944670&quot;, fakeKeyOK.getBytes());</span>
+<span class="fc" id="L236">	log.info(&quot;texto oscuro: &quot; + textoOscuro);</span>
+<span class="fc" id="L237">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L238">	data = comprasRoot.parseData(textoOscuro, &quot;3&quot;, fakeKeyOK);</span>
+<span class="fc" id="L239">	assertNull(data);</span>
+
+	// desencriptacion retorna nulo debido a que se usa una llave incorrecta
+<span class="fc" id="L242">	textoOscuro = Utilitarios.encriptar(&quot;F|519747944670|1&quot;,</span>
+<span class="fc" id="L243">	    fakeKeyOK.getBytes());</span>
+<span class="fc" id="L244">	log.info(&quot;texto oscuro: &quot; + textoOscuro);</span>
+<span class="fc" id="L245">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+	// cuidado con este codigo
+	// comprasRoot.setMiclaroAppCryptKey(&quot;123&quot;,&quot;3&quot;,fakeKeyOK);
+	// cuidado con este codigo
+<span class="fc" id="L249">	data = comprasRoot.parseData(textoOscuro, &quot;3&quot;, fakeKeyOK);</span>
+	// assertNull(data);
+<span class="fc" id="L251">  }</span>
+
+  @Test(expected = RuntimeException.class)
+  public void leerDataWrongKeySize() {
+<span class="fc" id="L255">	String fakeKeyOK = &quot;123456789&quot;;</span>
+<span class="fc" id="L256">	comprasRoot.setMiClaroAppEncryptionMethod(CryptMethods.DES);</span>
+
+<span class="nc" id="L258">	Utilitarios.encriptar(&quot;M|51974794467|1&quot;, fakeKeyOK.getBytes());</span>
+
+<span class="nc" id="L260">  }</span>
+
+  @Test
+  public void testMCWCorporativoNonAdminWillReturnNullObject() {
+<span class="fc" id="L264">	String fakeKeyOK = &quot;123456789abcdefghi000000000&quot;;</span>
+<span class="fc" id="L265">	comprasRoot.setMiClaroAppEncryptionMethod(CryptMethods.DES);</span>
+<span class="fc" id="L266">	String textoOscuro = Utilitarios.encriptar(&quot;M|51974794467|1|0&quot;,</span>
+<span class="fc" id="L267">	    fakeKeyOK.getBytes());</span>
+<span class="fc" id="L268">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L269">	MiClaroAppDataBean data = comprasRoot.parseData(textoOscuro,</span>
+<span class="fc" id="L270">	    Constantes.MICLARO_CORPORATIVO_CANAL, fakeKeyOK);</span>
+<span class="fc" id="L271">	assertNotNull(data);</span>
+<span class="fc" id="L272">	assertEquals(data.getIdentifier(), &quot;51974794467&quot;);</span>
+<span class="fc" id="L273">	assertEquals(MiClaroAppLineTypes.M, data.getLineType());</span>
+<span class="fc" id="L274">	assertEquals(true, data.isLogin());</span>
+<span class="fc" id="L275">	assertEquals(&quot;0&quot;, data.getAdmin());</span>
+<span class="fc" id="L276">  }</span>
+
+  @Test
+  public void testMCWCorporativoAdminFlagFormatoNoValidoWillReturnNullObject() {
+<span class="fc" id="L280">	String fakeKeyOK = &quot;123456789abcdefghi000000000&quot;;</span>
+<span class="fc" id="L281">	comprasRoot.setMiClaroAppEncryptionMethod(CryptMethods.DES);</span>
+<span class="fc" id="L282">	String textoOscuro = Utilitarios.encriptar(&quot;M|51974794467|1|9&quot;,</span>
+<span class="fc" id="L283">	    fakeKeyOK.getBytes());</span>
+<span class="fc" id="L284">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L285">	MiClaroAppDataBean data = comprasRoot.parseData(textoOscuro,</span>
+<span class="fc" id="L286">	    Constantes.MICLARO_CORPORATIVO_CANAL, fakeKeyOK);</span>
+<span class="fc" id="L287">	assertNull(data);</span>
+<span class="fc" id="L288">  }</span>
+
+  @Test
+  public void testErrorDesencriptacionWhenDataIsGibberishWillReturnNullObject() {
+<span class="fc" id="L292">	String fakeKeyOK = &quot;12345600&quot;;</span>
+<span class="fc" id="L293">	comprasRoot.setMiClaroAppEncryptionMethod(CryptMethods.DES);</span>
+<span class="fc" id="L294">	MiClaroAppDataBean data = comprasRoot.parseData(&quot;das32324234&quot;,</span>
+<span class="fc" id="L295">	    Constantes.MICLARO_CORPORATIVO_CANAL, fakeKeyOK);</span>
+<span class="fc" id="L296">	assertNull(data);</span>
+<span class="fc" id="L297">  }</span>
+
+  @Test
+  public void testErrorDesencriptacionWhenDataIsEmptyStringWillReturnNullObject() {
+<span class="fc" id="L301">	String fakeKeyOK = &quot;123456789abcdefghi000000000&quot;;</span>
+<span class="fc" id="L302">	comprasRoot.setMiClaroAppEncryptionMethod(CryptMethods.DES);</span>
+<span class="fc" id="L303">	String textoOscuro = Utilitarios.encriptar(&quot;  &quot;, fakeKeyOK.getBytes());</span>
+<span class="fc" id="L304">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L305">	MiClaroAppDataBean data = comprasRoot.parseData(textoOscuro,</span>
+<span class="fc" id="L306">	    Constantes.MICLARO_CORPORATIVO_CANAL, fakeKeyOK);</span>
+<span class="fc" id="L307">	assertNull(data);</span>
+<span class="fc" id="L308">  }</span>
+
+  @Test
+  public void testErrorLoginIsNull() {
+<span class="fc" id="L312">	String fakeKeyOK = &quot;123456789abcdefghi000000000&quot;;</span>
+<span class="fc" id="L313">	comprasRoot.setMiClaroAppEncryptionMethod(CryptMethods.DES);</span>
+<span class="fc" id="L314">	String textoOscuro = Utilitarios.encriptar(&quot;1|51888888888|  &quot;,</span>
+<span class="fc" id="L315">	    fakeKeyOK.getBytes());</span>
+<span class="fc" id="L316">	textoOscuro = URLDecoder.decode(textoOscuro);</span>
+<span class="fc" id="L317">	MiClaroAppDataBean data = comprasRoot.parseData(textoOscuro,</span>
+<span class="fc" id="L318">	    Constantes.MICLAROWEB_CANAL, fakeKeyOK);</span>
+<span class="fc" id="L319">	assertNull(data);</span>
+<span class="fc" id="L320">  }</span>
+
+  @Test
+  public void testRedirectURLGivenDevAndHeader1Set() {
+<span class="fc" id="L324">	String msisdnHeader = &quot;51942680930&quot;;</span>
+<span class="fc" id="L325">	String numero = msisdnHeader.substring(2, msisdnHeader.length());</span>
+<span class="fc" id="L326">	int flagRoot = 1;</span>
+<span class="fc" id="L327">	String msisdnHeader2 = &quot;&quot;;</span>
+<span class="fc" id="L328">	String admin = &quot;1&quot;;</span>
+<span class="fc" id="L329">	String serverName = &quot;serverName&quot;;</span>
+<span class="fc" id="L330">	String canal = &quot;1&quot;;</span>
+<span class="fc" id="L331">	String flagRecarga = &quot;0&quot;;</span>
+<span class="fc" id="L332">	boolean isDevEnabled = true;</span>
+<span class="fc" id="L333">	String url = comprasRoot.getRedirectURL(msisdnHeader, msisdnHeader2, admin,</span>
+<span class="fc" id="L334">	    flagRoot, serverName, canal, flagRecarga, isDevEnabled, &quot;0&quot;, &quot;0&quot;);</span>
+<span class="fc" id="L335">	log.info(&quot;url redirect: &quot; + url);</span>
+<span class="fc" id="L336">	assertNotNull(url);</span>
+<span class="fc" id="L337">	assertEquals(String.format(Constantes.REDIRECT_URL_AUTHENTICATED_DEV</span>
+<span class="fc" id="L338">	    + Constantes.REDIRECT_DETAIL_LOCATION_URL, numero, flagRoot, canal,</span>
+<span class="fc" id="L339">	    flagRecarga, admin, &quot;0&quot;, &quot;0&quot;), url);</span>
+<span class="fc" id="L340">  }</span>
+
+  @Test
+  public void testRedirectURLGivenProdAndHeader2Set() {
+<span class="fc" id="L344">	String msisdnHeader = &quot;&quot;;</span>
+<span class="fc" id="L345">	int flagRoot = 1;</span>
+<span class="fc" id="L346">	String msisdnHeader2 = &quot;51942680930&quot;;</span>
+<span class="fc" id="L347">	String numero = msisdnHeader2.substring(2, msisdnHeader2.length());</span>
+<span class="fc" id="L348">	String admin = &quot;0&quot;;</span>
+<span class="fc" id="L349">	String serverName = &quot;serverName&quot;;</span>
+<span class="fc" id="L350">	String canal = &quot;8&quot;;</span>
+<span class="fc" id="L351">	String flagRecarga = &quot;1&quot;;</span>
+<span class="fc" id="L352">	boolean isDevEnabled = false;</span>
+<span class="fc" id="L353">	String url = comprasRoot.getRedirectURL(msisdnHeader, msisdnHeader2, admin,</span>
+<span class="fc" id="L354">	    flagRoot, serverName, canal, flagRecarga, isDevEnabled, &quot;0&quot;, &quot;0&quot;);</span>
+<span class="fc" id="L355">	log.info(url);</span>
+<span class="fc" id="L356">	assertNotNull(url);</span>
+<span class="fc" id="L357">	assertEquals(String.format(Constantes.REDIRECT_URL_AUTHENTICATED_PROD</span>
+<span class="fc" id="L358">	    + Constantes.REDIRECT_DETAIL_LOCATION_URL, serverName, numero,</span>
+<span class="fc" id="L359">	    flagRoot, canal, flagRecarga, admin, &quot;0&quot;, &quot;0&quot;), url);</span>
+<span class="fc" id="L360">  }</span>
+
+  @Test
+  public void testRedirectURLGivenProdAndNoHeaderSet() {
+<span class="fc" id="L364">	String msisdnHeader = &quot;&quot;;</span>
+<span class="fc" id="L365">	int flagRoot = 1;</span>
+<span class="fc" id="L366">	String msisdnHeader2 = &quot;&quot;;</span>
+<span class="fc" id="L367">	String numero = &quot;&quot;;</span>
+<span class="fc" id="L368">	String admin = &quot;0&quot;;</span>
+<span class="fc" id="L369">	String serverName = &quot;serverName&quot;;</span>
+<span class="fc" id="L370">	String canal = &quot;8&quot;;</span>
+<span class="fc" id="L371">	String flagRecarga = &quot;1&quot;;</span>
+<span class="fc" id="L372">	boolean isDevEnabled = false;</span>
+<span class="fc" id="L373">	String url = comprasRoot.getRedirectURL(msisdnHeader, msisdnHeader2, admin,</span>
+<span class="fc" id="L374">	    flagRoot, serverName, canal, flagRecarga, isDevEnabled, &quot;0&quot;, &quot;0&quot;);</span>
+<span class="fc" id="L375">	log.info(url);</span>
+<span class="fc" id="L376">	assertNotNull(url);</span>
+<span class="fc" id="L377">	assertEquals(String.format(Constantes.REDIRECT_URL_AUTHENTICATED_PROD</span>
+<span class="fc" id="L378">	    + Constantes.REDIRECT_DETAIL_LOCATION_URL, serverName, numero,</span>
+<span class="fc" id="L379">	    flagRoot, canal, flagRecarga, admin, &quot;0&quot;, &quot;0&quot;), url);</span>
+<span class="fc" id="L380">  }</span>
+
+  @Test
+  public void testRedirectURLGivenDevAndHeader2AndChannel2() {
+<span class="fc" id="L384">	String msisdnHeader = &quot;&quot;;</span>
+<span class="fc" id="L385">	int flagRoot = 1;</span>
+<span class="fc" id="L386">	String msisdnHeader2 = &quot;942680930&quot;;</span>
+<span class="fc" id="L387">	String numero = msisdnHeader2.substring(2, msisdnHeader2.length());</span>
+<span class="fc" id="L388">	String admin = &quot;0&quot;;</span>
+<span class="fc" id="L389">	String serverName = &quot;serverName&quot;;</span>
+<span class="fc" id="L390">	String canal = &quot;2&quot;;</span>
+<span class="fc" id="L391">	String flagRecarga = &quot;1&quot;;</span>
+<span class="fc" id="L392">	boolean isDevEnabled = true;</span>
+<span class="fc" id="L393">	String url = comprasRoot.getRedirectURL(msisdnHeader, msisdnHeader2, admin,</span>
+<span class="fc" id="L394">	    flagRoot, serverName, canal, flagRecarga, isDevEnabled, &quot;0&quot;, &quot;0&quot;);</span>
+<span class="fc" id="L395">	log.info(url);</span>
+<span class="fc" id="L396">	assertNotNull(url);</span>
+<span class="fc" id="L397">	assertEquals(String.format(Constantes.REDIRECT_URL_AUTHENTICATED_DEV</span>
+<span class="fc" id="L398">	    + Constantes.REDIRECT_DETAIL_LOCATION_URL, numero, flagRoot, canal,</span>
+<span class="fc" id="L399">	    flagRecarga, admin, &quot;0&quot;, &quot;0&quot;), url);</span>
+<span class="fc" id="L400">  }</span>
+
+  @Test
+  public void testRedirectURLGivenDevAndHeader1AndChannel4() {
+<span class="fc" id="L404">	String msisdnHeader = &quot;942680930&quot;;</span>
+<span class="fc" id="L405">	String numero = msisdnHeader.substring(2, msisdnHeader.length());</span>
+<span class="fc" id="L406">	int flagRoot = 1;</span>
+<span class="fc" id="L407">	String msisdnHeader2 = &quot;&quot;;</span>
+<span class="fc" id="L408">	String admin = &quot;0&quot;;</span>
+<span class="fc" id="L409">	String serverName = &quot;serverName&quot;;</span>
+<span class="fc" id="L410">	String canal = &quot;4&quot;;</span>
+<span class="fc" id="L411">	String flagRecarga = &quot;1&quot;;</span>
+<span class="fc" id="L412">	boolean isDevEnabled = true;</span>
+<span class="fc" id="L413">	String url = comprasRoot.getRedirectURL(msisdnHeader, msisdnHeader2, admin,</span>
+<span class="fc" id="L414">	    flagRoot, serverName, canal, flagRecarga, isDevEnabled, &quot;0&quot;, &quot;0&quot;);</span>
+<span class="fc" id="L415">	log.info(url);</span>
+<span class="fc" id="L416">	assertNotNull(url);</span>
+<span class="fc" id="L417">	assertEquals(String.format(Constantes.REDIRECT_URL_AUTHENTICATED_ALT_DEV</span>
+<span class="fc" id="L418">	    + Constantes.REDIRECT_DETAIL_LOCATION_URL, numero, flagRoot, canal,</span>
+<span class="fc" id="L419">	    flagRecarga, admin, &quot;0&quot;, &quot;0&quot;), url);</span>
+<span class="fc" id="L420">  }</span>
+
+  @Test
+  public void testRedirectURLGivenDevAndHeader1AndChannelCorporativo() {
+<span class="fc" id="L424">	String msisdnHeader = &quot;942680930&quot;;</span>
+<span class="fc" id="L425">	String numero = msisdnHeader.substring(2, msisdnHeader.length());</span>
+<span class="fc" id="L426">	int flagRoot = 1;</span>
+<span class="fc" id="L427">	String msisdnHeader2 = &quot;&quot;;</span>
+<span class="fc" id="L428">	String admin = &quot;0&quot;;</span>
+<span class="fc" id="L429">	String serverName = &quot;serverName&quot;;</span>
+<span class="fc" id="L430">	String canal = &quot;9&quot;;</span>
+<span class="fc" id="L431">	String flagRecarga = &quot;1&quot;;</span>
+<span class="fc" id="L432">	boolean isDevEnabled = true;</span>
+<span class="fc" id="L433">	String url = comprasRoot.getRedirectURL(msisdnHeader, msisdnHeader2, admin,</span>
+<span class="fc" id="L434">	    flagRoot, serverName, canal, flagRecarga, isDevEnabled, &quot;0&quot;, &quot;0&quot;);</span>
+<span class="fc" id="L435">	log.info(url);</span>
+<span class="fc" id="L436">	assertNotNull(url);</span>
+<span class="fc" id="L437">	assertEquals(String.format(Constantes.REDIRECT_URL_AUTHENTICATED_CORPO_DEV</span>
+<span class="fc" id="L438">	    + Constantes.REDIRECT_DETAIL_LOCATION_URL, numero, flagRoot, canal,</span>
+<span class="fc" id="L439">	    flagRecarga, admin, &quot;0&quot;, &quot;0&quot;), url);</span>
+<span class="fc" id="L440">  }</span>
+
+  @Test
+  public void testRedirectURLGivenProdAndHeaderNull() {
+<span class="fc" id="L444">	String msisdnHeader = null;</span>
+<span class="fc" id="L445">	int flagRoot = 1;</span>
+<span class="fc" id="L446">	String numero = &quot;&quot;;</span>
+<span class="fc" id="L447">	String msisdnHeader2 = null;</span>
+<span class="fc" id="L448">	String admin = &quot;0&quot;;</span>
+<span class="fc" id="L449">	String serverName = &quot;serverName&quot;;</span>
+<span class="fc" id="L450">	String canal = &quot;9&quot;;</span>
+<span class="fc" id="L451">	String flagRecarga = &quot;1&quot;;</span>
+<span class="fc" id="L452">	boolean isDevEnabled = false;</span>
+<span class="fc" id="L453">	String url = comprasRoot.getRedirectURL(msisdnHeader, msisdnHeader2, admin,</span>
+<span class="fc" id="L454">	    flagRoot, serverName, canal, flagRecarga, isDevEnabled, &quot;0&quot;, &quot;0&quot;);</span>
+<span class="fc" id="L455">	log.info(url);</span>
+<span class="fc" id="L456">	assertNotNull(url);</span>
+<span class="fc" id="L457">	assertEquals(String.format(Constantes.REDIRECT_URL_AUTHENTICATED_PROD</span>
+<span class="fc" id="L458">	    + Constantes.REDIRECT_DETAIL_LOCATION_URL, serverName, numero,</span>
+<span class="fc" id="L459">	    flagRoot, canal, flagRecarga, admin, &quot;0&quot;, &quot;0&quot;), url);</span>
+<span class="fc" id="L460">  }</span>
+
+  @Test
+  public void getEncryptionKeyTest() {
+<span class="fc" id="L464">	String canal = &quot;3&quot;;</span>
+<span class="fc" id="L465">	Map&lt;String, String&gt; encryptionKeys = new HashMap&lt;String, String&gt;();</span>
+
+<span class="pc bpc" id="L467" title="1 of 2 branches missed.">	if (encryptionKeys.size() == 0) {</span>
+<span class="fc" id="L468">	  encryptionKeys.put(Constantes.MICLARO_CORPORATIVO_CANAL,</span>
+<span class="fc" id="L469">		  VariablesWas.getConstanteEncryptionKeyMCWCorporativo());</span>
+<span class="fc" id="L470">	  encryptionKeys.put(Constantes.MICLAROWEB_CANAL,</span>
+<span class="fc" id="L471">		  VariablesWas.getConstanteEncryptionKeyMCWMasivo());</span>
+<span class="fc" id="L472">	  encryptionKeys.put(Constantes.MICLAROAPP_CANAL,</span>
+<span class="fc" id="L473">		  VariablesWas.getConstanteEncryptionKeyMiClaroApp());</span>
+
+	}
+
+<span class="fc" id="L477">	String encripted = comprasRoot.getEncryptionKey(canal);</span>
+<span class="fc" id="L478">	log.info(&quot;Encriptado: &quot; + encripted);</span>
+<span class="fc" id="L479">  }</span>
+
+  /* @Test
+  public void afterCompras() {
+	HttpServletRequest request = Mockito.mock(HttpServletRequest.class);
+	when(request.getHeader(&quot;x-up-calling-line-id&quot;)).thenReturn(&quot;51952337751&quot;);
+	when(webAppAccess.getHttpServletRequest()).thenReturn(request);
+
+	log.info(&quot;headersq: &quot; + request.toString());
+
+	try {
+	  comprasRoot.afterCompras(webAppAccess);
+	} catch (NamingException e) {
+	  log.error(e.getMessage(), e);
+	}
+  }*/
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

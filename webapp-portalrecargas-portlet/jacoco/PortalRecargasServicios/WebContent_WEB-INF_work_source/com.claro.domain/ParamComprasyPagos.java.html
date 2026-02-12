@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>ParamComprasyPagos.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.domain</a> &gt; <span class="el_source">ParamComprasyPagos.java</span></div><h1>ParamComprasyPagos.java</h1><pre class="source lang-java linenums">package com.claro.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize.Inclusion;
+
+@JsonSerialize(include = Inclusion.NON_NULL)
+<span class="fc" id="L7">public class ParamComprasyPagos {</span>
+
+  private String idProductoDeCompra;
+  private String idCategoriaDeCompra;
+  private String idMetodoPago;
+  private String idCategoria;
+  private String codigoCategoria;
+  private String claroPuntosCliente;
+  private String importePago;
+  private String precioPuntos;
+  private String precioMoneda;
+  private String numeroOrden;
+  private String objeto;
+  private String tipoValidacion;
+  private String vigenciaProducto;
+  private String codTipoLinea;
+  private String emailBeneficiario;
+  private String nombreBeneficiario;
+  private String mensaje;
+  private String nombreComprador;
+  private String flagCopiaComprador;
+  private String notificacionURLImage;
+  private String asuntoCorreoCanje;
+  private String textoNotificacionCorreoCanje;
+  private String fechaSorteoCanje;
+  private String linkCondicionesSorteo;
+  private String emailNotificacion;
+  private String isPaymentEngine;
+  private String accion;
+  private String idProducto;
+  private String flagFavorito;
+  private String userAgent;
+  private String admin;
+  private String canalTemporal;
+  private String marketActivity;
+
+  private String idContrato;
+  private String coIdPub;
+  private String csId;
+  private String contractIdPub;
+
+  public String getIdContrato() {
+<span class="fc" id="L49">	return idContrato;</span>
+  }
+
+  public void setIdContrato(String idContrato) {
+<span class="nc" id="L53">	this.idContrato = idContrato;</span>
+<span class="nc" id="L54">  }</span>
+
+  public String getCoIdPub() {
+<span class="fc" id="L57">	return coIdPub;</span>
+  }
+
+  public void setCoIdPub(String coIdPub) {
+<span class="nc" id="L61">	this.coIdPub = coIdPub;</span>
+<span class="nc" id="L62">  }</span>
+
+  public String getCsId() {
+<span class="fc" id="L65">	return csId;</span>
+  }
+
+  public void setCsId(String csId) {
+<span class="nc" id="L69">	this.csId = csId;</span>
+<span class="nc" id="L70">  }</span>
+
+  public String getContractIdPub() {
+<span class="fc" id="L73">	return contractIdPub;</span>
+  }
+
+  public void setContractIdPub(String contractIdPub) {
+<span class="nc" id="L77">	this.contractIdPub = contractIdPub;</span>
+<span class="nc" id="L78">  }</span>
+
+  public String getAccion() {
+<span class="nc" id="L81">	return accion;</span>
+  }
+
+  public void setAccion(String accion) {
+<span class="nc" id="L85">	this.accion = accion;</span>
+<span class="nc" id="L86">  }</span>
+
+  public String getIdProducto() {
+<span class="nc" id="L89">	return idProducto;</span>
+  }
+
+  public void setIdProducto(String idProducto) {
+<span class="nc" id="L93">	this.idProducto = idProducto;</span>
+<span class="nc" id="L94">  }</span>
+
+  public String getIsPaymentEngine() {
+<span class="fc" id="L97">	return isPaymentEngine;</span>
+  }
+
+  public void setIsPaymentEngine(String isPaymentEngine) {
+<span class="fc" id="L101">	this.isPaymentEngine = isPaymentEngine;</span>
+<span class="fc" id="L102">  }</span>
+
+  public String getEmailNotificacion() {
+<span class="fc" id="L105">	return emailNotificacion;</span>
+  }
+
+  public void setEmailNotificacion(String emailNotificacion) {
+<span class="fc" id="L109">	this.emailNotificacion = emailNotificacion;</span>
+<span class="fc" id="L110">  }</span>
+
+  public String getEmailBeneficiario() {
+<span class="nc" id="L113">	return emailBeneficiario;</span>
+  }
+
+  public void setEmailBeneficiario(String emailBeneficiario) {
+<span class="nc" id="L117">	this.emailBeneficiario = emailBeneficiario;</span>
+<span class="nc" id="L118">  }</span>
+
+  public String getNombreBeneficiario() {
+<span class="nc" id="L121">	return nombreBeneficiario;</span>
+  }
+
+  public void setNombreBeneficiario(String nombreBeneficiario) {
+<span class="nc" id="L125">	this.nombreBeneficiario = nombreBeneficiario;</span>
+<span class="nc" id="L126">  }</span>
+
+  public String getMensaje() {
+<span class="nc" id="L129">	return mensaje;</span>
+  }
+
+  public void setMensaje(String mensaje) {
+<span class="nc" id="L133">	this.mensaje = mensaje;</span>
+<span class="nc" id="L134">  }</span>
+
+  public String getNombreComprador() {
+<span class="nc" id="L137">	return nombreComprador;</span>
+  }
+
+  public void setNombreComprador(String nombreComprador) {
+<span class="nc" id="L141">	this.nombreComprador = nombreComprador;</span>
+<span class="nc" id="L142">  }</span>
+
+  public String getFlagCopiaComprador() {
+<span class="nc" id="L145">	return flagCopiaComprador;</span>
+  }
+
+  public void setFlagCopiaComprador(String flagCopiaComprador) {
+<span class="nc" id="L149">	this.flagCopiaComprador = flagCopiaComprador;</span>
+<span class="nc" id="L150">  }</span>
+
+  public String getCodTipoLinea() {
+<span class="fc" id="L153">	return codTipoLinea;</span>
+  }
+
+  public void setCodTipoLinea(String codTipoLinea) {
+<span class="fc" id="L157">	this.codTipoLinea = codTipoLinea;</span>
+<span class="fc" id="L158">  }</span>
+
+  public String getTipoValidacion() {
+<span class="nc" id="L161">	return tipoValidacion;</span>
+  }
+
+  public void setTipoValidacion(String tipoValidacion) {
+<span class="nc" id="L165">	this.tipoValidacion = tipoValidacion;</span>
+<span class="nc" id="L166">  }</span>
+
+  public String getVigenciaProducto() {
+<span class="nc" id="L169">	return vigenciaProducto;</span>
+  }
+
+  public void setVigenciaProducto(String vigenciaProducto) {
+<span class="nc" id="L173">	this.vigenciaProducto = vigenciaProducto;</span>
+<span class="nc" id="L174">  }</span>
+
+  public String getNumeroOrden() {
+<span class="fc" id="L177">	return numeroOrden;</span>
+  }
+
+  public void setNumeroOrden(String numeroOrden) {
+<span class="fc" id="L181">	this.numeroOrden = numeroOrden;</span>
+<span class="fc" id="L182">  }</span>
+
+  public String getObjeto() {
+<span class="fc" id="L185">	return objeto;</span>
+  }
+
+  public void setObjeto(String objeto) {
+<span class="fc" id="L189">	this.objeto = objeto;</span>
+<span class="fc" id="L190">  }</span>
+
+  public String getPrecioPuntos() {
+<span class="nc" id="L193">	return precioPuntos;</span>
+  }
+
+  public void setPrecioPuntos(String precioPuntos) {
+<span class="nc" id="L197">	this.precioPuntos = precioPuntos;</span>
+<span class="nc" id="L198">  }</span>
+
+  public String getPrecioMoneda() {
+<span class="nc" id="L201">	return precioMoneda;</span>
+  }
+
+  public void setPrecioMoneda(String precioMoneda) {
+<span class="nc" id="L205">	this.precioMoneda = precioMoneda;</span>
+<span class="nc" id="L206">  }</span>
+
+  public String getImportePago() {
+<span class="nc" id="L209">	return importePago;</span>
+  }
+
+  public void setImportePago(String importePago) {
+<span class="nc" id="L213">	this.importePago = importePago;</span>
+<span class="nc" id="L214">  }</span>
+
+  public String getIdProductoDeCompra() {
+<span class="fc" id="L217">	return idProductoDeCompra;</span>
+  }
+
+  public void setIdProductoDeCompra(String idProductoDeCompra) {
+<span class="fc" id="L221">	this.idProductoDeCompra = idProductoDeCompra;</span>
+<span class="fc" id="L222">  }</span>
+
+  public String getIdCategoriaDeCompra() {
+<span class="fc" id="L225">	return idCategoriaDeCompra;</span>
+  }
+
+  public void setIdCategoriaDeCompra(String idCategoriaDeCompra) {
+<span class="fc" id="L229">	this.idCategoriaDeCompra = idCategoriaDeCompra;</span>
+<span class="fc" id="L230">  }</span>
+
+  public String getIdMetodoPago() {
+<span class="fc" id="L233">	return idMetodoPago;</span>
+  }
+
+  public void setIdMetodoPago(String idMetodoPago) {
+<span class="fc" id="L237">	this.idMetodoPago = idMetodoPago;</span>
+<span class="fc" id="L238">  }</span>
+
+  public String getIdCategoria() {
+<span class="fc" id="L241">	return idCategoria;</span>
+  }
+
+  public void setIdCategoria(String idCategoria) {
+<span class="fc" id="L245">	this.idCategoria = idCategoria;</span>
+<span class="fc" id="L246">  }</span>
+
+  public String getCodigoCategoria() {
+<span class="fc" id="L249">	return codigoCategoria;</span>
+  }
+
+  public void setCodigoCategoria(String codigoCategoria) {
+<span class="fc" id="L253">	this.codigoCategoria = codigoCategoria;</span>
+<span class="fc" id="L254">  }</span>
+
+  public String getClaroPuntosCliente() {
+<span class="fc" id="L257">	return claroPuntosCliente;</span>
+  }
+
+  public void setClaroPuntosCliente(String claroPuntosCliente) {
+<span class="fc" id="L261">	this.claroPuntosCliente = claroPuntosCliente;</span>
+<span class="fc" id="L262">  }</span>
+
+  public String getNotificacionURLImage() {
+<span class="fc" id="L265">	return notificacionURLImage;</span>
+  }
+
+  public void setNotificacionURLImage(String notificacionURLImage) {
+<span class="fc" id="L269">	this.notificacionURLImage = notificacionURLImage;</span>
+<span class="fc" id="L270">  }</span>
+
+  public String getFechaSorteoCanje() {
+<span class="fc" id="L273">	return fechaSorteoCanje;</span>
+  }
+
+  public void setFechaSorteoCanje(String fechaSorteoCanje) {
+<span class="fc" id="L277">	this.fechaSorteoCanje = fechaSorteoCanje;</span>
+<span class="fc" id="L278">  }</span>
+
+  public String getAsuntoCorreoCanje() {
+<span class="fc" id="L281">	return asuntoCorreoCanje;</span>
+  }
+
+  public void setAsuntoCorreoCanje(String asuntoCorreoCanje) {
+<span class="fc" id="L285">	this.asuntoCorreoCanje = asuntoCorreoCanje;</span>
+<span class="fc" id="L286">  }</span>
+
+  public String getTextoNotificacionCorreoCanje() {
+<span class="fc" id="L289">	return textoNotificacionCorreoCanje;</span>
+  }
+
+  public void setTextoNotificacionCorreoCanje(
+	  String textoNotificacionCorreoCanje) {
+<span class="fc" id="L294">	this.textoNotificacionCorreoCanje = textoNotificacionCorreoCanje;</span>
+<span class="fc" id="L295">  }</span>
+
+  public String getLinkCondicionesSorteo() {
+<span class="fc" id="L298">	return linkCondicionesSorteo;</span>
+  }
+
+  public void setLinkCondicionesSorteo(String linkCondicionesSorteo) {
+<span class="fc" id="L302">	this.linkCondicionesSorteo = linkCondicionesSorteo;</span>
+<span class="fc" id="L303">  }</span>
+
+  public String getFlagFavorito() {
+<span class="fc" id="L306">	return flagFavorito;</span>
+  }
+
+  public void setFlagFavorito(String flagFavorito) {
+<span class="fc" id="L310">	this.flagFavorito = flagFavorito;</span>
+<span class="fc" id="L311">  }</span>
+
+  public String getUserAgent() {
+<span class="nc" id="L314">	return userAgent;</span>
+  }
+
+  public void setUserAgent(String userAgent) {
+<span class="nc" id="L318">	this.userAgent = userAgent;</span>
+<span class="nc" id="L319">  }</span>
+
+  public String getAdmin() {
+<span class="fc" id="L322">	return admin;</span>
+  }
+
+  public void setAdmin(String admin) {
+<span class="nc" id="L326">	this.admin = admin;</span>
+<span class="nc" id="L327">  }</span>
+
+  public String getCanalTemporal() {
+<span class="nc" id="L330">	return canalTemporal;</span>
+  }
+
+  public void setCanalTemporal(String canalTemporal) {
+<span class="nc" id="L334">	this.canalTemporal = canalTemporal;</span>
+<span class="nc" id="L335">  }</span>
+
+  public String getMarketActivity() {
+<span class="fc" id="L338">	return marketActivity;</span>
+  }
+
+  public void setMarketActivity(String marketActivity) {
+<span class="fc" id="L342">	this.marketActivity = marketActivity;</span>
+<span class="fc" id="L343">  }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

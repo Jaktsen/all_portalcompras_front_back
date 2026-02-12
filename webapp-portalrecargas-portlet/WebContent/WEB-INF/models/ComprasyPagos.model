@@ -1,0 +1,984 @@
+<Model id="ComprasyPagos"><BuilderCallList><BuilderCall id="bc2"><BuilderDefID>com.bowstreet.adapters.builders.PortletAdapterBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="PortletDefaultLocale">en</Input>
+<Input name="PortletAdditionalLocales">en</Input>
+<Input name="CustomEditPageType">None</Input>
+<Input name="CustomEditDefaultsPageType">None</Input>
+<Input name="CustomConfigurePageType">None</Input>
+<Input name="Name">pa_ComprasyPagos</Input>
+<Input name="PortletTitle">Compras y Pagos</Input>
+<Input name="PortletShortTitle">Compras y Pagos</Input>
+<Input name="PortletDescription">Portlet par Portal de Recargas</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc4"><BuilderDefID>com.bowstreet.builders.webapp.PageBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="PageData">&lt;html&gt;
+    &lt;body&gt;
+    	&lt;div style="display: none"&gt;
+        	&lt;span name="divJs"&gt;&lt;/span&gt;
+        	        	&lt;span name="divJsMiClaroApp"&gt;&lt;/span&gt;
+        	
+        	&lt;span name="wef_resultadoCompraMP"&gt;&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div style="display: none !important;"&gt;
+        	&lt;input name="wef_esAutenticado" id="wef_esAutenticado" type="hidden"&gt;
+        	&lt;input name="wef_numeroAutenticado" id="wef_numeroAutenticado" type="hidden"&gt;
+        	&lt;input name="wef_canal" id="wef_canal" type="hidden"&gt;
+        	
+        &lt;/div&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</Input>
+<Input name="AbsoluteURLs">false</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="ReplaceExisting">false</Input>
+<Input name="FullyParse">true</Input>
+<Input name="Name">ip_main</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc7"><BuilderDefID>com.bowstreet.builders.webapp.ActionListBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="ReturnType">void</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="Name">main</Input>
+<Input name="Actions"><Actions><Action><ActionType />
+<ActionName>ip_main</ActionName>
+</Action>
+</Actions>
+</Input>
+<Input name="Arguments"><top />
+</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc9"><BuilderDefID>com.bowstreet.builders.webapp.ServiceConsumer2Builder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="UseAllOperations">false</Input>
+<Input name="OverrideInputs">false</Input>
+<Input name="CreateLookupTables">true</Input>
+<Input name="AssociateLookupTables">true</Input>
+<Input name="UseDiscardableInputVariables">false</Input>
+<Input name="UseDiscardableVariables">false</Input>
+<Input name="EnableCaching">true</Input>
+<Input name="InheritProfile">true</Input>
+<Input name="Name">sc_CompasyPagos</Input>
+<Input name="ProviderModel">services/SP_ComprasyPagos</Input>
+<Input name="SelectOperations"><top><OperationSelected><Operation>so_obtenerTipoCliente</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_obtenerCaptcha</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_obtenerCategoria</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_obtenerOfertasxCategoria</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_obtenerMetodosdePago</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_pagarProductoCompra</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_regFinTransaccionPagoTC</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_regInicioTransaccionPagoTC</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_validarProductoCompra</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_obtenerCreditoSaldoProducto</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_enviarTokenxSMS</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_validarTokenIngresado</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_validarUsuarioLDAP</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_enviarNotificaciones</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_validarRoamingActivo</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_obtenerTipoClienteNoAutenticado</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_obetenerSession</Operation>
+<OperationEnabled>false</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_obtenerPaquetesSugeridos</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_confirmarAdelanto</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_onComprasPagosRequest</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_mantenimientoFavoritos</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_registrarLogSP</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_finalizarRecargaTC</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_registrarRecargaTC</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_obtenerCategoriasXproducto</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_validarDegradacion</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+<OperationSelected><Operation>so_obtenerSaldo</Operation>
+<OperationEnabled>true</OperationEnabled>
+<Description>No se ha proporcionado una descripción.
+Parámetros:
+	Nombre:			inputs
+
+	Nombre:			results</Description>
+</OperationSelected>
+</top>
+</Input>
+<Input name="OperationInputs"><OverridenInputs><InputsForOperation><Operation>so_obtenerTipoCliente</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+<Input><Name>inputRestRequest.isUsuario</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_obtenerCaptcha</Operation>
+<Inputs />
+</InputsForOperation>
+<InputsForOperation><Operation>so_obtenerCategoria</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+<Input><Name>inputRestRequest.isUsuario</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_obtenerOfertasxCategoria</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_obtenerMetodosdePago</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_pagarProductoCompra</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_regFinTransaccionPagoTC</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_regInicioTransaccionPagoTC</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_validarProductoCompra</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_obtenerCreditoSaldoProducto</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_enviarTokenxSMS</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_validarTokenIngresado</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_validarUsuarioLDAP</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_enviarNotificaciones</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_validarRoamingActivo</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_obtenerTipoClienteNoAutenticado</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_obtenerPaquetesSugeridos</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_confirmarAdelanto</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_onComprasPagosRequest</Operation>
+<Inputs />
+</InputsForOperation>
+<InputsForOperation><Operation>so_mantenimientoFavoritos</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_registrarLogSP</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_finalizarRecargaTC</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_registrarRecargaTC</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_obtenerCategoriasXproducto</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_validarDegradacion</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+<InputsForOperation><Operation>so_obtenerSaldo</Operation>
+<Inputs><top><Input><Name>inputRestRequest</Name>
+</Input>
+<Input><Name>inputRestRequest.requestJson</Name>
+</Input>
+</top>
+</Inputs>
+</InputsForOperation>
+</OverridenInputs>
+</Input>
+<Input name="ContextVariables"><ContextVariables><ValuesForOperation><Operation>so_obtenerTipoCliente</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_obtenerCaptcha</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_obtenerCategoria</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_obtenerOfertasxCategoria</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_obtenerMetodosdePago</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_pagarProductoCompra</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_regFinTransaccionPagoTC</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_regInicioTransaccionPagoTC</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_validarProductoCompra</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_obtenerCreditoSaldoProducto</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_enviarTokenxSMS</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_validarTokenIngresado</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_validarUsuarioLDAP</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_enviarNotificaciones</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_validarRoamingActivo</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_obtenerTipoClienteNoAutenticado</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_obtenerPaquetesSugeridos</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_confirmarAdelanto</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_onComprasPagosRequest</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_mantenimientoFavoritos</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_registrarLogSP</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_finalizarRecargaTC</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_registrarRecargaTC</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_obtenerCategoriasXproducto</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_validarDegradacion</Operation>
+<Mappings />
+</ValuesForOperation>
+<ValuesForOperation><Operation>so_obtenerSaldo</Operation>
+<Mappings />
+</ValuesForOperation>
+</ContextVariables>
+</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc11"><BuilderDefID>com.bowstreet.builders.webapp.RestServiceEnableBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="ResultType">JSON</Input>
+<Input name="EnableTesting">false</Input>
+<Input name="GenerateMain">true</Input>
+<Input name="ServiceExecutionMode">LocalCall</Input>
+<Input name="KeepSessionData">false</Input>
+<Input name="DataServiceName">sc_CompasyPagos</Input>
+<Input name="Name">sc_CompasyPagos</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc13"><BuilderDefID>com.bowstreet.builders.webapp.ClientJavaScriptBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="PageLocationType">Explicit</Input>
+<Input name="ScriptSourceType">Explicit</Input>
+<Input name="Name">cl_callComprasyPagos</Input>
+<Input name="PageLocation"><SimplePageLocation><Page>ip_main</Page>
+<NameSearch>divJs</NameSearch>
+</SimplePageLocation>
+</Input>
+<Input name="Script"> var urlComprasyPAgos = { obtenerTipoCliente : "${MethodCall/so_obtenerTipoClienteGenerateRestUrl}",
+					obtenerCaptcha:"${MethodCall/so_obtenerCaptchaGenerateRestUrl}",
+					obtenerCategoria:"${MethodCall/so_obtenerCategoriaGenerateRestUrl}",
+					obtenerOfertas:"${MethodCall/so_obtenerOfertasxCategoriaGenerateRestUrl}",
+					obtenerMetodosdePago:"${MethodCall/so_obtenerMetodosdePagoGenerateRestUrl}",
+					pagarProductoCompra:"${MethodCall/so_pagarProductoCompraGenerateRestUrl}",
+					regInicioTransaccionPagoTC:"${MethodCall/so_regInicioTransaccionPagoTCGenerateRestUrl}",
+					regFinTransaccionPagoTC:"${MethodCall/so_regFinTransaccionPagoTCGenerateRestUrl}",
+					validarProductoCompra:"${MethodCall/so_validarProductoCompraGenerateRestUrl}",
+					enviarTokenxSMS:"${MethodCall/so_enviarTokenxSMSGenerateRestUrl}",
+					validarTokenIngresado:"${MethodCall/so_validarTokenIngresadoGenerateRestUrl}",
+					validarUsuarioLDAP:"${MethodCall/so_validarUsuarioLDAPGenerateRestUrl}",
+					enviarNotificaciones:"${MethodCall/so_enviarNotificacionesGenerateRestUrl}",
+					validarRoaming:"${MethodCall/so_validarRoamingActivoGenerateRestUrl}",
+					obtenerPaquetesSugeridos:"${MethodCall/so_obtenerPaquetesSugeridosGenerateRestUrl}",
+					obtenerTipoClienteNoAutenticado:"${MethodCall/so_obtenerTipoClienteNoAutenticadoGenerateRestUrl}",
+					obtenerCreditoSaldoProducto:"${MethodCall/so_obtenerCreditoSaldoProductoGenerateRestUrl}",
+					confirmarAdelanto:"${MethodCall/so_confirmarAdelantoGenerateRestUrl}",
+					mantenimientoFavoritos:"${MethodCall/so_mantenimientoFavoritosGenerateRestUrl}",
+					registrarLogSP:"${MethodCall/so_registrarLogSPGenerateRestUrl}",
+					registrarRecargaTC:"${MethodCall/so_registrarRecargaTCGenerateRestUrl}",
+					finalizarRecargaTC:"${MethodCall/so_finalizarRecargaTCGenerateRestUrl}",
+					obtenerCategoriasXproducto:"${MethodCall/so_obtenerCategoriasXproductoGenerateRestUrl}",
+					validarDegradacion:"${MethodCall/so_validarDegradacionGenerateRestUrl}",
+					obtenerSaldo:"${MethodCall/so_obtenerSaldoGenerateRestUrl}"
+					};</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc15"><BuilderDefID>com.bowstreet.builders.webapp.ImportedModelBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="UseParentProfile">false</Input>
+<Input name="ImportOnce">false</Input>
+<Input name="ProfileHandling">None</Input>
+<Input name="Name">im_variableSesion</Input>
+<Input name="ModelName">VariableSesion</Input>
+<Input name="SetProfiledInputValues">false</Input>
+</Inputs>
+<CacheMap><CacheEntry><CacheKey><![CDATA[$Child$var_datosCompra$<datosCompra>
+	<statusCompraMP></statusCompraMP>
+	<numeroOrden></numeroOrden>
+	<idProductoDeCompra></idProductoDeCompra>
+	<idCategoriaDeCompra></idCategoriaDeCompra>
+	<idMetodoPago></idMetodoPago>
+	<tokenMP></tokenMP>
+	<nombreComprador></nombreComprador>
+	<nombreBeneficiario></nombreBeneficiario>
+	<emailBeneficiario></emailBeneficiario>
+	<mensaje></mensaje>
+	<flagCopiaComprador></flagCopiaComprador>
+	<numerosAutenticados></numerosAutenticados>
+	<pagarDocumentoResponse></pagarDocumentoResponse>
+</datosCompra>]]></CacheKey>
+<CacheValue><datosCompra><statusCompraMP />
+<numeroOrden />
+<idProductoDeCompra />
+<idCategoriaDeCompra />
+<idMetodoPago />
+<tokenMP />
+<nombreComprador />
+<nombreBeneficiario />
+<emailBeneficiario />
+<mensaje />
+<flagCopiaComprador />
+<numerosAutenticados />
+<pagarDocumentoResponse />
+</datosCompra>
+</CacheValue>
+</CacheEntry>
+<CacheEntry><CacheKey><![CDATA[$Child$var_datosSession$<datosLinea>
+	<codCliente></codCliente>
+	<contractNumber></contractNumber>
+	<custCode></custCode>
+	<customerStatus></customerStatus>
+	<descTipoDoc></descTipoDoc>
+	<descripcionPlan></descripcionPlan>
+	<emailUsuarioAnonimo></emailUsuarioAnonimo>
+	<emailUsuarioClaro></emailUsuarioClaro>
+	<idCustomerAccount></idCustomerAccount>
+	<idUsuarioClaro></idUsuarioClaro>
+	<numDocUsuarioClaro></numDocUsuarioClaro>
+	<idProductoServicio></idProductoServicio>
+	<numLinea></numLinea>
+	<origen></origen>
+	<tipoCliente></tipoCliente>
+	<plan></plan>
+	<tipoDoc></tipoDoc>
+	<tipoDocUsuarioClaro></tipoDocUsuarioClaro>
+	<tipoLinea></tipoLinea>
+	<tipoPermiso></tipoPermiso>
+	<autenticado></autenticado>
+	<fuenteIngreso></fuenteIngreso>
+	<idTransaccion></idTransaccion>
+	<idCuenta></idCuenta>
+	<idRecibo></idRecibo>
+	<numDoc></numDoc>
+	<wsIp></wsIp>
+	<desPlanTarifario></desPlanTarifario>
+	<codigoPlanTarifario></codigoPlanTarifario>
+	<codigoPlanComercial></codigoPlanComercial>
+	<emailNotificacion></emailNotificacion>
+	<nombres></nombres>
+	<apellidos></apellidos>
+	<razonSocial></razonSocial>
+	<direccion></direccion>
+	<ciudad></ciudad>
+	<canal></canal>
+	<numLineaHE></numLineaHE>
+	<root></root>
+	<valido></valido>
+	<imsi></imsi>
+<tiempoUltimoCaptcha></tiempoUltimoCaptcha>
+	<tokenApp></tokenApp>
+	<lineaApp></lineaApp>
+    <idTransaccionUnico></idTransaccionUnico>
+	<lineaOriginal></lineaOriginal>
+	<lineaOrigenPlanPrepago></lineaOrigenPlanPrepago>
+	<lineaOrigenPlanTMCode></lineaOrigenPlanTMCode>
+	<flagRecarga></flagRecarga>
+	<admin></admin>
+	<PivotRptaConsulta></PivotRptaConsulta>
+	<codigoBloqueo></codigoBloqueo>
+	<csIdPub></csIdPub>
+	<idProducto></idProducto>
+	<nombreTipoCliente></nombreTipoCliente>
+</datosLinea>]]></CacheKey>
+<CacheValue><datosLinea><codCliente />
+<contractNumber />
+<custCode />
+<customerStatus />
+<descTipoDoc />
+<descripcionPlan />
+<emailUsuarioAnonimo />
+<emailUsuarioClaro />
+<idCustomerAccount />
+<idUsuarioClaro />
+<numDocUsuarioClaro />
+<idProductoServicio />
+<numLinea />
+<origen />
+<tipoCliente />
+<plan />
+<tipoDoc />
+<tipoDocUsuarioClaro />
+<tipoLinea />
+<tipoPermiso />
+<autenticado />
+<fuenteIngreso />
+<idTransaccion />
+<idCuenta />
+<idRecibo />
+<numDoc />
+<wsIp />
+<desPlanTarifario />
+<codigoPlanTarifario />
+<codigoPlanComercial />
+<emailNotificacion />
+<nombres />
+<apellidos />
+<razonSocial />
+<direccion />
+<ciudad />
+<canal />
+<numLineaHE />
+<root />
+<valido />
+<imsi />
+<tiempoUltimoCaptcha />
+<tokenApp />
+<lineaApp />
+<idTransaccionUnico />
+<lineaOriginal />
+<lineaOrigenPlanPrepago />
+<lineaOrigenPlanTMCode />
+<flagRecarga />
+<admin />
+<PivotRptaConsulta />
+<codigoBloqueo />
+<csIdPub />
+<idProducto />
+<nombreTipoCliente />
+</datosLinea>
+</CacheValue>
+</CacheEntry>
+<CacheEntry><CacheKey><![CDATA[$Child$var_datoSessionTemp$<datosLinea>
+	<codCliente></codCliente>
+	<contractNumber></contractNumber>
+	<custCode></custCode>
+	<customerStatus></customerStatus>
+	<descTipoDoc></descTipoDoc>
+	<descripcionPlan></descripcionPlan>
+	<emailUsuarioAnonimo></emailUsuarioAnonimo>
+	<emailUsuarioClaro></emailUsuarioClaro>
+	<idCustomerAccount></idCustomerAccount>
+	<idUsuarioClaro></idUsuarioClaro>
+	<numDocUsuarioClaro></numDocUsuarioClaro>
+	<idProductoServicio></idProductoServicio>
+	<numLinea></numLinea>
+	<origen></origen>
+	<tipoCliente></tipoCliente>
+	<plan></plan>
+	<tipoDoc></tipoDoc>
+	<tipoDocUsuarioClaro></tipoDocUsuarioClaro>
+	<tipoLinea></tipoLinea>
+	<tipoPermiso></tipoPermiso>
+	<autenticado></autenticado>
+	<fuenteIngreso></fuenteIngreso>
+	<idTransaccion></idTransaccion>
+	<idCuenta></idCuenta>
+	<idRecibo></idRecibo>
+	<numDoc></numDoc>
+	<wsIp></wsIp>
+	<desPlanTarifario></desPlanTarifario>
+	<codigoPlanTarifario></codigoPlanTarifario>
+	<codigoPlanComercial></codigoPlanComercial>
+	<emailNotificacion></emailNotificacion>
+	<nombres></nombres>
+	<apellidos></apellidos>
+	<razonSocial></razonSocial>
+	<direccion></direccion>
+	<ciudad></ciudad>
+	<canal></canal>
+	<numLineaHE></numLineaHE>
+	<root></root>
+	<valido></valido>
+	<imsi></imsi>
+<tiempoUltimoCaptcha></tiempoUltimoCaptcha>
+	<tokenApp></tokenApp>
+	<lineaApp></lineaApp>
+    <idTransaccionUnico></idTransaccionUnico>
+	<lineaOriginal></lineaOriginal>
+	<lineaOrigenPlanPrepago></lineaOrigenPlanPrepago>
+	<lineaOrigenPlanTMCode></lineaOrigenPlanTMCode>
+	<flagRecarga></flagRecarga>
+	<admin></admin>
+	<PivotRptaConsulta></PivotRptaConsulta>
+	<codigoBloqueo></codigoBloqueo>
+	<csIdPub></csIdPub>
+</datosLinea>]]></CacheKey>
+<CacheValue><datosLinea><codCliente />
+<contractNumber />
+<custCode />
+<customerStatus />
+<descTipoDoc />
+<descripcionPlan />
+<emailUsuarioAnonimo />
+<emailUsuarioClaro />
+<idCustomerAccount />
+<idUsuarioClaro />
+<numDocUsuarioClaro />
+<idProductoServicio />
+<numLinea />
+<origen />
+<tipoCliente />
+<plan />
+<tipoDoc />
+<tipoDocUsuarioClaro />
+<tipoLinea />
+<tipoPermiso />
+<autenticado />
+<fuenteIngreso />
+<idTransaccion />
+<idCuenta />
+<idRecibo />
+<numDoc />
+<wsIp />
+<desPlanTarifario />
+<codigoPlanTarifario />
+<codigoPlanComercial />
+<emailNotificacion />
+<nombres />
+<apellidos />
+<razonSocial />
+<direccion />
+<ciudad />
+<canal />
+<numLineaHE />
+<root />
+<valido />
+<imsi />
+<tiempoUltimoCaptcha />
+<tokenApp />
+<lineaApp />
+<idTransaccionUnico />
+<lineaOriginal />
+<lineaOrigenPlanPrepago />
+<lineaOrigenPlanTMCode />
+<flagRecarga />
+<admin />
+<PivotRptaConsulta />
+<codigoBloqueo />
+<csIdPub />
+</datosLinea>
+</CacheValue>
+</CacheEntry>
+<CacheEntry><CacheKey><![CDATA[$Child$var_contadorRequest$<contadorSession>
+	<idSession></idSession>
+	<nroIntentos></nroIntentos>
+</contadorSession>]]></CacheKey>
+<CacheValue><contadorSession><idSession />
+<nroIntentos />
+</contadorSession>
+</CacheValue>
+</CacheEntry>
+</CacheMap>
+</BuilderCall>
+<BuilderCall id="bc17"><BuilderDefID>com.bowstreet.builders.webapp.EventHandlerBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="UseInlineHandler">false</Input>
+<Input name="ReturnType">Object</Input>
+<Input name="EventName">System:OnRequest</Input>
+<Input name="Name">ComprasPagosLoadEvent</Input>
+<Input name="ActionName">sc_CompasyPagosSo_onComprasPagosRequest</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc19"><BuilderDefID>com.bowstreet.builders.webapp.HiddenInputBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="Name">hdi_esAutenticado</Input>
+<Input name="PageLocation"><SimplePageLocation><Page>ip_main</Page>
+<NameSearch>wef_esAutenticado</NameSearch>
+</SimplePageLocation>
+</Input>
+<Input name="Value">${Variables/var_datosSession/datosLinea/valido}</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc21"><BuilderDefID>com.bowstreet.builders.webapp.VariableBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">false</Input>
+<Input name="GenerateSchema">false</Input>
+<Input name="PersistChoice">0</Input>
+<Input name="GenerateSampleData">false</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="CreateSampleData">Create sample data</Input>
+<Input name="Name">var_esAutenticado</Input>
+<Input name="Type">Boolean</Input>
+<Input name="Value">false</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc23"><BuilderDefID>com.bowstreet.builders.webapp.HiddenInputBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="Name">hdi_numeroAutenticado</Input>
+<Input name="PageLocation"><SimplePageLocation><Page>ip_main</Page>
+<NameSearch>wef_numeroAutenticado</NameSearch>
+</SimplePageLocation>
+</Input>
+<Input name="Value">${Variables/var_datosSession/datosLinea/idProductoServicio}</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc25"><BuilderDefID>com.bowstreet.builders.webapp.HiddenInputBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="Name">hdi_canal</Input>
+<Input name="PageLocation"><SimplePageLocation><Page>ip_main</Page>
+<NameSearch>wef_canal</NameSearch>
+</SimplePageLocation>
+</Input>
+<Input name="Value">${Variables/var_datosSession/datosLinea/canal}</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc27"><BuilderDefID>com.bowstreet.builders.webapp.ClientJavaScriptBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="PageLocationType">Explicit</Input>
+<Input name="ScriptSourceType">Explicit</Input>
+<Input name="Script"> var urlComprasyPAgosMiClaroApp = {
+	linea: "${Variables/var_datosSession/datosLinea/lineaApp}",
+	token: 	"${Variables/var_datosSession/datosLinea/tokenApp}"	
+ };</Input>
+<Input name="Name">cl_divJsMiClaroApp</Input>
+<Input name="PageLocation"><SimplePageLocation><Page>ip_main</Page>
+<NameSearch>divJsMiClaroApp</NameSearch>
+</SimplePageLocation>
+</Input>
+</Inputs>
+</BuilderCall>
+</BuilderCallList>
+<Properties><Contained>false</Contained>
+</Properties>
+<Dependencies><Dependency type="Model">services/SP_ComprasyPagos</Dependency>
+<Dependency type="Model">VariableSesion</Dependency>
+</Dependencies>
+<ExternalProperties><ExternalProperty id="PortletModel">true</ExternalProperty>
+<ExternalProperty id="PortletName">pa_ComprasyPagos</ExternalProperty>
+<ExternalProperty id="PortletTitle">Compras y Pagos</ExternalProperty>
+<ExternalProperty id="PortletShortTitle">Compras y Pagos</ExternalProperty>
+<ExternalProperty id="PortletDescription">Portlet par Portal de Recargas</ExternalProperty>
+<ExternalProperty id="PortletDefaultLocale">en</ExternalProperty>
+<ExternalProperty id="PortletAdditionalLocales">en</ExternalProperty>
+<ExternalProperty id="TestPortalPage"></ExternalProperty>
+<ExternalProperty id="PortletModeEdit">false</ExternalProperty>
+<ExternalProperty id="PortletModeEditDefaults">false</ExternalProperty>
+<ExternalProperty id="PortletModeConfig">false</ExternalProperty>
+<ExternalProperty id="PortletModeHelp">false</ExternalProperty>
+</ExternalProperties>
+</Model>

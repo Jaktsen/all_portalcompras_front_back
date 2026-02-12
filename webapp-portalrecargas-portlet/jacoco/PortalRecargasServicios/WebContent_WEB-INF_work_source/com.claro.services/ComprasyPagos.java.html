@@ -1,0 +1,1427 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>ComprasyPagos.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.services</a> &gt; <span class="el_source">ComprasyPagos.java</span></div><h1>ComprasyPagos.java</h1><pre class="source lang-java linenums">package com.claro.services;
+
+import java.io.IOException;
+import java.io.Serializable;
+import java.net.InetAddress;
+import java.net.URL;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+import javax.naming.NamingException;
+import javax.servlet.http.HttpServletRequest;
+
+import org.apache.log4j.Logger;
+
+import com.bowstreet.util.IXml;
+import com.bowstreet.webapp.WebAppAccess;
+import com.claro.connect.ConnectionRest;
+import com.claro.domain.BodyIdentificadorUsuario;
+import com.claro.domain.BodyListaRecibos;
+import com.claro.domain.BodyNotificaciones;
+import com.claro.domain.BodyRequest;
+import com.claro.domain.ConsultarLineaCuentaRequest;
+import com.claro.domain.HeaderRequest;
+import com.claro.domain.HeaderRequestBean;
+import com.claro.domain.MessageRequest;
+import com.claro.domain.MessageRequestBase;
+import com.claro.domain.ParamComprasyPagos;
+import com.claro.domain.ParamObtenerSaldo;
+import com.claro.domain.ParamValidarDegradacion;
+import com.claro.domain.ParamLogData;
+import com.claro.domain.ParamRequest;
+import com.claro.util.AutenticacionMiClaro;
+import com.claro.util.Constantes;
+import com.claro.util.CrearRequestServicios;
+import com.claro.util.PincodeKeys;
+import com.claro.util.SetearVariablesSession;
+import com.claro.util.Utilitarios;
+import com.claro.util.Utils;
+import com.claro.util.VariablesWas;
+import com.claro.util.Verificacion;
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ibm.portal.portlet.Constants;
+
+<span class="fc" id="L46">public class ComprasyPagos extends Verificacion implements Serializable {</span>
+<span class="fc" id="L47">  private Utils utils = new Utils();</span>
+
+  private static final String PAGE_IP_MAIN = &quot;ip_main&quot;;
+
+  /**
+   * create for jllopez
+   */
+  private static final long serialVersionUID = 1L;
+
+<span class="fc" id="L56">  private static final Logger log = Logger.getLogger(ComprasyPagos.class);</span>
+<span class="fc" id="L57">  private static final Logger logSP = Logger.getLogger(&quot;sp&quot;); // Se agrega</span>
+															  // llamado para
+															  // registrar el
+															  // Log de SP.
+<span class="fc" id="L61">  private static final ObjectMapper mapper = new ObjectMapper();</span>
+
+  public void onComprasPagosRequest(WebAppAccess webAppAccess)
+	  throws IOException, NamingException {
+
+<span class="nc" id="L66">	String idxP = Constantes.VALOR_ID_PRODUCTO;</span>
+<span class="nc" id="L67">	String idMp = Constantes.VALOR_ID_METODOPAGO;</span>
+
+<span class="nc" id="L69">	log.info(&quot;En onComprasPagosRequest VERSION: &quot; + Constantes.APP_VERSION);</span>
+
+<span class="nc" id="L71">	javax.portlet.PortletRequest portletRequest = (javax.portlet.PortletRequest) webAppAccess</span>
+<span class="nc" id="L72">	    .getHttpServletRequest().getAttribute(Constants.PORTLET_REQUEST);</span>
+<span class="nc" id="L73">	HttpServletRequest req = com.ibm.wps.pb.utils.portlet.PortletUtils</span>
+<span class="nc" id="L74">	    .getHttpServletRequest((portletRequest));</span>
+
+<span class="nc" id="L76">	log.info(&quot;Porlet Request: &quot; + portletRequest);</span>
+<span class="nc" id="L77">	log.info(&quot;RequestServlet: &quot; + req);</span>
+
+<span class="nc" id="L79">	log.info(&quot;Metodo HTTP: &quot; + req.getMethod());</span>
+<span class="nc" id="L80">	log.info(&quot;Tipo de contenido pedido: &quot;</span>
+<span class="nc" id="L81">	    + req.getHeader(Constantes.HEADER_ACCEPT));</span>
+
+	try {
+<span class="nc" id="L84">	  log.info(&quot;Request URL: &quot; + req.getRequestURL());</span>
+<span class="nc" id="L85">	  log.info(&quot;Querystring: &quot; + req.getQueryString());</span>
+<span class="nc" id="L86">	  String token = req.getParameter(Constantes.PARAM_TOKEN_MP);</span>
+<span class="nc" id="L87">	  if (!Utilitarios.getValueOrDefaultString(token).equals(</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">		  Constantes.VALOR_VACIO)) {</span>
+<span class="nc" id="L89">		log.info(&quot;Llega redireccion de token motor de pagos: &quot; + token);</span>
+	  }
+<span class="nc" id="L91">	} catch (Exception e) {</span>
+<span class="nc" id="L92">	  log.error(&quot;Error parseando querystring&quot;);</span>
+	}
+
+<span class="nc bnc" id="L95" title="All 2 branches missed.">	if (req.getMethod() != null</span>
+<span class="nc bnc" id="L96" title="All 2 branches missed.">	    &amp;&amp; req.getMethod().equals(Constantes.METODO_GET)</span>
+<span class="nc bnc" id="L97" title="All 2 branches missed.">	    &amp;&amp; req.getHeader(Constantes.HEADER_ACCEPT) != null</span>
+<span class="nc" id="L98">	    &amp;&amp; req.getHeader(Constantes.HEADER_ACCEPT).contains(</span>
+<span class="nc bnc" id="L99" title="All 2 branches missed.">	        Constantes.CONTENT_TYPE_TEXT_HTML)) {</span>
+<span class="nc" id="L100">	  final IXml datosSesion = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L101">		  Constantes.VAR_DATOS_SESION);</span>
+
+<span class="nc bnc" id="L103" title="All 2 branches missed.">	  if (req.getQueryString() != null) {</span>
+<span class="nc" id="L104">		log.info(&quot;Querystring !=null&quot; + req.getQueryString());</span>
+		try {
+<span class="nc" id="L106">		  idxP = req.getParameter(Constantes.PARAM_IDXP);</span>
+
+<span class="nc" id="L108">		  log.info(&quot;parametro de  idProducto: &quot; + idxP);</span>
+<span class="nc" id="L109">		  idMp = req.getParameter(Constantes.PARAM_MP);</span>
+
+<span class="nc" id="L111">		  log.info(&quot;parametro de  MetodoPago: &quot; + idMp);</span>
+<span class="nc" id="L112">		} catch (Exception e) {</span>
+
+<span class="nc" id="L114">		  log.info(&quot;Querystring =null&quot;, e);</span>
+		}
+	  }
+<span class="nc" id="L117">	  datosSesion.findElement(Constantes.SES_ID_PRODUCTO).setText(idxP);</span>
+
+	  /* se renicia el valor para el front, tambien es estado de la compra */
+<span class="nc" id="L120">	  datosSesion.findElement(Constantes.SES_VALIDO).setText(</span>
+<span class="nc" id="L121">		  Constantes.VALOR_FALSE);</span>
+
+	  /* Si es header enrichment */
+<span class="nc" id="L124">	  String lineaHE = datosSesion.findElement(Constantes.SES_NUM_LINEA_HE)</span>
+<span class="nc" id="L125">		  .getText();</span>
+<span class="nc bnc" id="L126" title="All 4 branches missed.">	  if (lineaHE != null &amp;&amp; !lineaHE.trim().isEmpty()) {</span>
+<span class="nc" id="L127">		datosSesion.findElement(Constantes.SES_VALIDO).setText(</span>
+<span class="nc" id="L128">		    Constantes.VALOR_TRUE);</span>
+	  }
+
+<span class="nc" id="L131">	  log.info(&quot;Header enrichment lineaHE: &quot; + lineaHE);</span>
+<span class="nc" id="L132">	  log.info(&quot;Datos session: &quot; + datosSesion);</span>
+
+<span class="nc" id="L134">	  log.info(&quot;El canal es: &quot;</span>
+<span class="nc" id="L135">		  + datosSesion.findElement(Constantes.SES_CANAL).getText());</span>
+
+	}
+<span class="nc" id="L138">  }</span>
+
+  public IXml obtenerTipoCliente(WebAppAccess webAppAccess, String requestJson)
+	  throws IOException, NamingException {
+
+<span class="nc" id="L143">	Utilitarios.limpiarVariableSession(webAppAccess);</span>
+<span class="nc" id="L144">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L145">	    Constantes.HEADER_OPERACION_IDENTIFICAR_USUARIO);</span>
+<span class="nc" id="L146">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L147">	    + Constantes.HEADER_OPERACION_IDENTIFICAR_USUARIO);</span>
+
+<span class="nc" id="L149">	String urlIdentificarUsuario = VariablesWas.getURLIdentificarUsuario();</span>
+<span class="nc" id="L150">	URL url = new URL(urlIdentificarUsuario);</span>
+<span class="nc" id="L151">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L152">	SetearVariablesSession setearVariablesSession = new SetearVariablesSession();</span>
+<span class="nc" id="L153">	IXml result = null;</span>
+<span class="nc" id="L154">	IXml resultResponse = null;</span>
+<span class="nc" id="L155">	IXml xmlDatosLinea = null;</span>
+<span class="nc" id="L156">	String idRespuestaDatosLinea = &quot;&quot;;</span>
+
+<span class="nc" id="L158">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L159">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L160">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L161">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L162">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="nc" id="L163">	ParamRequest param = new ParamRequest();</span>
+
+<span class="nc" id="L165">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+	try {
+<span class="nc" id="L167">	  param = mapper.readValue(requestJson, ParamRequest.class);</span>
+
+<span class="nc" id="L169">	} catch (Exception e) {</span>
+<span class="nc" id="L170">	  resultResponse = Utilitarios.setearErrorGeneral(webAppAccess,</span>
+<span class="nc" id="L171">		  Constantes.HEADER_OPERACION_IDENTIFICAR_USUARIO);</span>
+<span class="nc" id="L172">	  log.error(mensajeLog + &quot;error mapeo parï¿½metros: &quot;, e);</span>
+	}
+<span class="nc" id="L174">	boolean validaCapcha = Boolean.parseBoolean(VariablesWas</span>
+<span class="nc" id="L175">	    .getConstanteCapcha());</span>
+<span class="nc" id="L176">	String numeroConsulta = param.getMsisdn();</span>
+	SetearVariablesSession
+<span class="nc" id="L178">	    .setearResponseIdentificarUsuario(webAppAccess, param);</span>
+<span class="nc bnc" id="L179" title="All 2 branches missed.">	if (validaCapcha == true) {</span>
+<span class="nc bnc" id="L180" title="All 2 branches missed.">	  if (param.getCodigocaptcha() != null</span>
+<span class="nc bnc" id="L181" title="All 2 branches missed.">		  &amp;&amp; !param.getCodigocaptcha().isEmpty()</span>
+<span class="nc bnc" id="L182" title="All 2 branches missed.">		  &amp;&amp; verificarCaptcha(webAppAccess, param.getCodigocaptcha())) {</span>
+	  } else {
+<span class="nc" id="L184">		resultResponse = Utilitarios.setearErrorGeneral(webAppAccess,</span>
+<span class="nc" id="L185">		    Constantes.METODO_CAPCHA);</span>
+<span class="nc" id="L186">		return resultResponse;</span>
+	  }
+	}
+
+<span class="nc" id="L190">	IXml datosSesion = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L191">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L192">	(new Utils()).storeOriginalLine(datosSesion, Constantes.VALOR_CODIGO_PAIS</span>
+<span class="nc" id="L193">	    + numeroConsulta, Constantes.VALOR_VACIO);</span>
+
+<span class="nc" id="L195">	Utilitarios.llenarHeaderRequestDataPowerAPP(webAppAccess,</span>
+<span class="nc" id="L196">	    headerRequestBean, Constantes.HEADER_MODULO_IDENTIFICAR_USUARIO,</span>
+<span class="nc" id="L197">	    Constantes.HEADER_OPERACION_IDENTIFICAR_USUARIO);</span>
+<span class="nc" id="L198">	bodyRequest.setMsisdn(numeroConsulta);</span>
+<span class="nc" id="L199">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L200">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L201">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L202">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+
+<span class="nc" id="L204">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L205">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L206">	result = connRest.connectRestCliente(url, input,</span>
+<span class="nc" id="L207">	    Constantes.HEADER_OPERACION_IDENTIFICAR_USUARIO, webAppAccess);</span>
+
+<span class="nc" id="L209">	String statusHeader = Utilitarios.obtenerHeaderResponseStatus(webAppAccess,</span>
+<span class="nc" id="L210">	    result);</span>
+<span class="nc" id="L211">	String statusBody = Utilitarios.obtenerResponseStatus(webAppAccess, result);</span>
+
+<span class="nc" id="L213">	log.info(mensajeLog + &quot;4 statusHeader :&quot; + statusHeader + &quot; statusBody :&quot;</span>
+<span class="nc" id="L214">	    + statusBody);</span>
+
+<span class="nc bnc" id="L216" title="All 4 branches missed.">	if (result != null &amp;&amp; Integer.parseInt(statusHeader) == 0) {</span>
+<span class="nc bnc" id="L217" title="All 2 branches missed.">	  if (Integer.parseInt(statusBody) == 0) {</span>
+		// this.queryPivot(webAppAccess, numeroConsulta);
+<span class="nc" id="L219">		xmlDatosLinea = setearVariablesSession.setearResponseDatosLinea(</span>
+<span class="nc" id="L220">		    webAppAccess, result, numeroConsulta);</span>
+<span class="nc" id="L221">		idRespuestaDatosLinea = Utilitarios.obtenerBodyResponseDefaultID(</span>
+<span class="nc" id="L222">		    webAppAccess, xmlDatosLinea);</span>
+<span class="nc" id="L223">		log.info(mensajeLog + &quot;5 idRespuestaDatosLinea :&quot;</span>
+<span class="nc" id="L224">		    + idRespuestaDatosLinea);</span>
+<span class="nc bnc" id="L225" title="All 2 branches missed.">		if (Integer.parseInt(idRespuestaDatosLinea) == 0) {</span>
+<span class="nc" id="L226">		  resultResponse = Utilitarios.setearResponseObtenerTipoCliente(</span>
+<span class="nc" id="L227">			  webAppAccess, result, idRespuestaDatosLinea, utils);</span>
+<span class="nc" id="L228">		} else {</span>
+<span class="nc" id="L229">		  resultResponse = xmlDatosLinea;</span>
+		}
+<span class="nc" id="L231">	  } else {</span>
+<span class="nc" id="L232">		resultResponse = Utilitarios.setearErrorControladoIdentificarUsuario(</span>
+<span class="nc" id="L233">		    webAppAccess, result);</span>
+	  }
+<span class="nc" id="L235">	} else {</span>
+<span class="nc" id="L236">	  resultResponse = Utilitarios.setearErrorGeneral(webAppAccess,</span>
+<span class="nc" id="L237">		  Constantes.HEADER_OPERACION_IDENTIFICAR_USUARIO);</span>
+	}
+<span class="nc" id="L239">	log.info(mensajeLog + &quot;6 resultResponse :&quot; + resultResponse);</span>
+
+<span class="nc" id="L241">	return resultResponse;</span>
+
+  }
+
+  public IXml obtenerTipoClienteNoAutenticado(WebAppAccess webAppAccess,
+	  String requestJson) throws NamingException, IOException {
+
+<span class="nc" id="L248">	Utilitarios.limpiarVariableSession(webAppAccess);</span>
+
+<span class="nc" id="L250">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L251">	    Constantes.HEADER_OPERACION_OBTENER_CLIENTE_NO_AUTENTICADO);</span>
+<span class="nc" id="L252">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L253">	    + Constantes.HEADER_OPERACION_OBTENER_CLIENTE_NO_AUTENTICADO);</span>
+
+<span class="nc" id="L255">	String urlIdentificarUsuario = VariablesWas.getURLIdentificarUsuario();</span>
+<span class="nc" id="L256">	URL url = new URL(urlIdentificarUsuario);</span>
+<span class="nc" id="L257">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L258">	SetearVariablesSession setearVariablesSession = new SetearVariablesSession();</span>
+<span class="nc" id="L259">	IXml result = null;</span>
+<span class="nc" id="L260">	IXml resultResponse = null;</span>
+<span class="nc" id="L261">	IXml xmlDatosLinea = null;</span>
+<span class="nc" id="L262">	String idRespuestaDatosLinea = &quot;&quot;;</span>
+
+<span class="nc" id="L264">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L265">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L266">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L267">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L268">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="nc" id="L269">	ParamRequest param = new ParamRequest();</span>
+<span class="nc" id="L270">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+	try {
+<span class="nc" id="L272">	  param = mapper.readValue(requestJson, ParamRequest.class);</span>
+
+<span class="nc" id="L274">	  final IXml datosSesion = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L275">		  Constantes.VAR_DATOS_SESION);</span>
+<span class="nc bnc" id="L276" title="All 2 branches missed.">	  if (param.isAutenticado()) {</span>
+		/* Se elimina el root para validar que realmente vino por header */
+<span class="nc" id="L278">		datosSesion.findElement(Constantes.SES_ROOT).setText(&quot;&quot;);</span>
+<span class="nc" id="L279">		log.info(mensajeLog</span>
+<span class="nc" id="L280">		    + &quot;Se elimina el valor de ROOT para validar si vino por header&quot;);</span>
+<span class="nc" id="L281">		log.info(mensajeLog + &quot;HEADER: &quot;</span>
+<span class="nc" id="L282">		    + datosSesion.findElement(Constantes.SES_NUM_LINEA_HE).getText());</span>
+<span class="nc" id="L283">	  } else {</span>
+		/* Se elimina el header ya que a partir de ahora no es autenticado */
+<span class="nc" id="L285">		datosSesion.findElement(Constantes.SES_NUM_LINEA_HE).setText(&quot;&quot;);</span>
+		/*
+	     * Se setea el flag de root denuevo ya que si paso por el root
+	     * inicialmente
+	     */
+<span class="nc" id="L290">		datosSesion.findElement(Constantes.SES_ROOT).setText(</span>
+<span class="nc" id="L291">		    String.valueOf(Constantes.VALOR_FLAG_ROOT));</span>
+<span class="nc" id="L292">		log.info(mensajeLog</span>
+<span class="nc" id="L293">		    + &quot;Se agrega el valor de ROOT ya que el usuario se logea como no autenticado&quot;);</span>
+<span class="nc" id="L294">		log.info(mensajeLog + &quot;ROOT: &quot;</span>
+<span class="nc" id="L295">		    + datosSesion.findElement(Constantes.SES_ROOT).getText());</span>
+	  }
+<span class="nc" id="L297">	} catch (Exception e) {</span>
+<span class="nc" id="L298">	  log.error(mensajeLog + &quot;error mapeo parï¿½metros: &quot;, e);</span>
+<span class="nc" id="L299">	  resultResponse = Utilitarios.setearErrorGeneral(webAppAccess,</span>
+<span class="nc" id="L300">		  Constantes.HEADER_OPERACION_OBTENER_CLIENTE_NO_AUTENTICADO);</span>
+	}
+<span class="nc" id="L302">	String numeroConsulta = param.getMsisdn();</span>
+	SetearVariablesSession
+<span class="nc" id="L304">	    .setearResponseIdentificarUsuario(webAppAccess, param);</span>
+<span class="nc" id="L305">	Utilitarios.llenarHeaderRequestDataPowerAPP(webAppAccess,</span>
+<span class="nc" id="L306">	    headerRequestBean, Constantes.HEADER_MODULO_IDENTIFICAR_USUARIO,</span>
+<span class="nc" id="L307">	    Constantes.HEADER_OPERACION_OBTENER_CLIENTE_NO_AUTENTICADO);</span>
+<span class="nc" id="L308">	bodyRequest.setMsisdn(numeroConsulta);</span>
+<span class="nc" id="L309">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L310">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L311">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L312">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L313">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L314">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L315">	result = connRest.connectRestCliente(url, input,</span>
+<span class="nc" id="L316">	    Constantes.HEADER_OPERACION_OBTENER_CLIENTE_NO_AUTENTICADO,</span>
+<span class="nc" id="L317">	    webAppAccess);</span>
+<span class="nc" id="L318">	String statusHeader = Utilitarios.obtenerHeaderResponseStatus(webAppAccess,</span>
+<span class="nc" id="L319">	    result);</span>
+<span class="nc" id="L320">	String statusBody = Utilitarios.obtenerResponseStatus(webAppAccess, result);</span>
+<span class="nc" id="L321">	log.info(mensajeLog + &quot;4 statusHeader :&quot; + statusHeader + &quot; statusBody :&quot;</span>
+<span class="nc" id="L322">	    + statusBody);</span>
+<span class="nc bnc" id="L323" title="All 4 branches missed.">	if (result != null &amp;&amp; Integer.parseInt(statusHeader) == 0) {</span>
+<span class="nc bnc" id="L324" title="All 2 branches missed.">	  if (Integer.parseInt(statusBody) == 0) {</span>
+		// this.queryPivot(webAppAccess, numeroConsulta);
+<span class="nc" id="L326">		xmlDatosLinea = setearVariablesSession.setearResponseDatosLinea(</span>
+<span class="nc" id="L327">		    webAppAccess, result, numeroConsulta);</span>
+<span class="nc" id="L328">		idRespuestaDatosLinea = Utilitarios.obtenerBodyResponseDefaultID(</span>
+<span class="nc" id="L329">		    webAppAccess, xmlDatosLinea);</span>
+<span class="nc" id="L330">		log.info(mensajeLog + &quot;5 idRespuestaDatosLinea :&quot;</span>
+<span class="nc" id="L331">		    + idRespuestaDatosLinea);</span>
+<span class="nc bnc" id="L332" title="All 2 branches missed.">		if (Integer.parseInt(idRespuestaDatosLinea) == 0) {</span>
+<span class="nc" id="L333">		  resultResponse = Utilitarios.setearResponseObtenerTipoCliente(</span>
+<span class="nc" id="L334">			  webAppAccess, result, idRespuestaDatosLinea, utils);</span>
+<span class="nc" id="L335">		} else {</span>
+<span class="nc" id="L336">		  resultResponse = xmlDatosLinea;</span>
+		}
+<span class="nc" id="L338">	  } else {</span>
+<span class="nc" id="L339">		resultResponse = Utilitarios.setearErrorControladoIdentificarUsuario(</span>
+<span class="nc" id="L340">		    webAppAccess, result);</span>
+	  }
+<span class="nc" id="L342">	} else {</span>
+<span class="nc" id="L343">	  resultResponse = Utilitarios.setearErrorGeneral(webAppAccess,</span>
+<span class="nc" id="L344">		  Constantes.HEADER_OPERACION_IDENTIFICAR_USUARIO);</span>
+	}
+<span class="nc" id="L346">	log.info(mensajeLog + &quot;6 resultResponse :&quot; + resultResponse);</span>
+<span class="nc" id="L347">	return resultResponse;</span>
+  }
+
+  public IXml obtenerDatosLinea(WebAppAccess webAppAccess,
+	  String lineaAconsultar) throws IOException, NamingException {
+<span class="nc" id="L352">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L353">	    Constantes.HEADER_OPERACION_OBTENER_DATOS_LINEA);</span>
+<span class="nc" id="L354">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L355">	    + Constantes.HEADER_OPERACION_OBTENER_DATOS_LINEA);</span>
+<span class="nc" id="L356">	String urlObtenerDatosLinea = VariablesWas.getURLObtenerDatosLinea();</span>
+<span class="nc" id="L357">	URL url = new URL(urlObtenerDatosLinea);</span>
+<span class="nc" id="L358">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L359">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L360">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L361">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L362">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L363">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L364">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L365">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="nc" id="L366">	IXml result = null;</span>
+<span class="nc" id="L367">	log.info(mensajeLog + &quot;2 lineaAconsultar :&quot; + lineaAconsultar);</span>
+
+<span class="nc" id="L369">	String numeroConsulta = Constantes.VALOR_CODIGO_PAIS + lineaAconsultar;</span>
+<span class="nc" id="L370">	datosSession.findElement(Constantes.SES_ID_PRODUCTO_SERVICIO).setText(</span>
+<span class="nc" id="L371">	    numeroConsulta);</span>
+<span class="nc" id="L372">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L373">	    Constantes.HEADER_MODULO_IDENTIFICAR_USUARIO,</span>
+<span class="nc" id="L374">	    Constantes.HEADER_OPERACION_OBTENER_DATOS_LINEA);</span>
+<span class="nc" id="L375">	bodyRequest.setNumeroLinea(numeroConsulta);</span>
+	// LEA-Cambio de nombre
+	// bodyRequest.setLineaOne(utils.getSafelySessionVariableItem(datosSession,
+	// Constantes.QUERY_PIVOT_LINETYPE));
+<span class="nc" id="L379">	bodyRequest.setflagPivot(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L380">	    Constantes.QUERY_PIVOT_LINETYPE));</span>
+	// LEA-Add TIPO CLIENTE request
+<span class="nc" id="L382">	log.info(&quot;2.1 TipoCliente a Consultar :&quot;</span>
+<span class="nc" id="L383">	    + utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L384">	        Constantes.SES_NOMBRE_TIPO_CLIENTE));</span>
+<span class="nc" id="L385">	bodyRequest.setTipoCliente(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L386">	    Constantes.SES_NOMBRE_TIPO_CLIENTE));</span>
+
+<span class="nc" id="L388">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+
+<span class="nc" id="L390">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L391">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L392">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L393">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L394">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L395">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L396">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L397">	    Constantes.HEADER_OPERACION_OBTENER_DATOS_LINEA, webAppAccess);</span>
+<span class="nc" id="L398">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="nc" id="L399">	return result;</span>
+  }
+
+  public IXml obtenerCreditoSaldoProducto(WebAppAccess webAppAccess,
+	  String requestJson) throws IOException, NamingException {
+<span class="nc" id="L404">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L405">	    Constantes.HEADER_OPERACION_CREDITO_SALDO);</span>
+<span class="nc" id="L406">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L407">	    + Constantes.HEADER_OPERACION_CREDITO_SALDO);</span>
+<span class="nc" id="L408">	String urlObtenerCreditoSaldo = VariablesWas.getURLObtenerCreditoSaldo();</span>
+<span class="nc" id="L409">	URL url = new URL(urlObtenerCreditoSaldo);</span>
+<span class="nc" id="L410">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L411">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L412">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L413">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L414">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L415">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L416">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L417">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L418">	IXml result = null;</span>
+<span class="nc" id="L419">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+<span class="nc" id="L420">	BodyIdentificadorUsuario bodyUsuario = crearRequestServicios</span>
+<span class="nc" id="L421">	    .requestIdentificadorUsuario(webAppAccess);</span>
+<span class="nc" id="L422">	BodyRequest bodyRequest = crearRequestServicios</span>
+<span class="nc" id="L423">	    .bodyRequestBase(webAppAccess);</span>
+<span class="nc" id="L424">	bodyRequest.setOrigen(datosSession.findElement(Constantes.SES_ORIGEN)</span>
+<span class="nc" id="L425">	    .getText());</span>
+<span class="nc" id="L426">	bodyRequest</span>
+<span class="nc" id="L427">	    .setIdAplicacionSolicitante(Constantes.VALOR_ID_APLICACION_SOLICITANTE);</span>
+<span class="nc" id="L428">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L429">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L430">	    Constantes.HEADER_OPERACION_CREDITO_SALDO);</span>
+
+<span class="nc" id="L432">	bodyRequest.setBodyIdentificadorUsuario(bodyUsuario);</span>
+	// codIdPub - One
+<span class="nc" id="L434">	bodyRequest.setCoIdPub(this.utils.getSafelySessionVariableItem(</span>
+<span class="nc" id="L435">	    datosSession, Constantes.SES_CONTRACT_NUMBER));</span>
+<span class="nc" id="L436">	log.info(&quot;Seteando Valores para ONE ContractNumber&quot;</span>
+<span class="nc" id="L437">	    + bodyRequest.getCoIdPub());</span>
+
+	// One
+<span class="nc" id="L440">	bodyRequest.setflagPivot(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L441">	    Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="nc" id="L442">	log.info(&quot;Seteando Valores para ONE SaldoProducto&quot;</span>
+<span class="nc" id="L443">	    + bodyRequest.getflagPivot());</span>
+<span class="nc" id="L444">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L445">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L446">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L447">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L448">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L449">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L450">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L451">	    Constantes.HEADER_OPERACION_CREDITO_SALDO, webAppAccess);</span>
+<span class="nc" id="L452">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="nc" id="L453">	return result;</span>
+  }
+
+  // degradacion
+
+  public IXml validarDegradacion(WebAppAccess webAppAccess, String requestJson)
+	  throws IOException, NamingException {
+<span class="nc" id="L460">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L461">	    Constantes.HEADER_OPERACION_VALIDAR_DEGRADACION);</span>
+<span class="nc" id="L462">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L463">	    + Constantes.HEADER_OPERACION_VALIDAR_DEGRADACION);</span>
+<span class="nc" id="L464">	String urlValidarDegradacion = VariablesWas.getURLValidarDegradacion();</span>
+<span class="nc" id="L465">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L466">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L467">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L468">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L469">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L470">	URL url = new URL(urlValidarDegradacion);</span>
+<span class="nc" id="L471">	ParamValidarDegradacion paramValidarDegradacion = new ParamValidarDegradacion();</span>
+<span class="nc" id="L472">	IXml result = null;</span>
+
+<span class="nc" id="L474">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+
+<span class="nc" id="L476">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="nc" id="L477">	paramValidarDegradacion = mapper.readValue(requestJson,</span>
+<span class="nc" id="L478">	    ParamValidarDegradacion.class);</span>
+
+<span class="nc" id="L480">	bodyRequest.setTipoLinea(paramValidarDegradacion.getTipoLinea());</span>
+<span class="nc" id="L481">	bodyRequest.setCodTipoLinea(paramValidarDegradacion.getCodTipoLinea());</span>
+<span class="nc" id="L482">	bodyRequest.setIdProductoServicio(paramValidarDegradacion</span>
+<span class="nc" id="L483">	    .getIdProductoServicio());</span>
+<span class="nc" id="L484">	bodyRequest.setIdCategoria(paramValidarDegradacion.getIdCategoria());</span>
+<span class="nc" id="L485">	bodyRequest.setTmcode(paramValidarDegradacion.getTmcode());</span>
+<span class="nc" id="L486">	bodyRequest.setflagPivot(paramValidarDegradacion.getFlagPivot());</span>
+<span class="nc" id="L487">	bodyRequest.setAdmin(paramValidarDegradacion.getAdmin());</span>
+
+<span class="nc" id="L489">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L490">	    Constantes.VAR_DATOS_SESION);</span>
+	// String idTransaccion =
+	// datosSession.findElement(Constantes.SES_ID_TRANSACCION).getText();
+<span class="nc" id="L493">	String idSesion = datosSession.findElement(</span>
+<span class="nc" id="L494">	    Constantes.SES_ID_TRANSACCION_UNICO).getText();</span>
+
+<span class="nc" id="L496">	bodyRequest.setIdSesion(idSesion);</span>
+	// bodyRequest.setIdTransaccion(idTransaccion);
+<span class="nc" id="L498">	log.info(mensajeLog + &quot;2.1 bodyRequestDegradacion :&quot;);</span>
+<span class="nc" id="L499">	log.info(bodyRequest);</span>
+<span class="nc" id="L500">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L501">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L502">	    Constantes.HEADER_OPERACION_VALIDAR_DEGRADACION);</span>
+<span class="nc" id="L503">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L504">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L505">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L506">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L507">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L508">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L509">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L510">	    Constantes.HEADER_OPERACION_VALIDAR_DEGRADACION, webAppAccess);</span>
+<span class="nc" id="L511">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="nc" id="L512">	return result;</span>
+  }
+
+  // fin degradacion
+
+  // saldo
+
+  public IXml obtenerSaldo(WebAppAccess webAppAccess, String requestJson)
+	  throws IOException, NamingException {
+<span class="nc" id="L521">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L522">	    Constantes.HEADER_OPERACION_OBTENER_SALDO);</span>
+<span class="nc" id="L523">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L524">	    + Constantes.HEADER_OPERACION_OBTENER_SALDO);</span>
+<span class="nc" id="L525">	String urlObtenerSaldo = VariablesWas.getURLObtenerSaldo();</span>
+<span class="nc" id="L526">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L527">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L528">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L529">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L530">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L531">	URL url = new URL(urlObtenerSaldo);</span>
+<span class="nc" id="L532">	ParamObtenerSaldo paramObtenerSaldo = new ParamObtenerSaldo();</span>
+<span class="nc" id="L533">	IXml result = null;</span>
+<span class="nc" id="L534">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L535">	    Constantes.VAR_DATOS_SESION);</span>
+
+<span class="nc" id="L537">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+<span class="nc" id="L538">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="nc" id="L539">	paramObtenerSaldo = mapper.readValue(requestJson, ParamObtenerSaldo.class);</span>
+
+<span class="nc" id="L541">	bodyRequest.setTipoLinea(paramObtenerSaldo.getTipoLinea());</span>
+<span class="nc" id="L542">	bodyRequest.setNumLinea(paramObtenerSaldo.getNumLinea());</span>
+<span class="nc" id="L543">	bodyRequest.setflagPivot(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L544">	    Constantes.QUERY_PIVOT_LINETYPE));</span>
+
+<span class="nc" id="L546">	String idTransaccion = datosSession.findElement(</span>
+<span class="nc" id="L547">	    Constantes.SES_ID_TRANSACCION).getText();</span>
+<span class="nc" id="L548">	String idSesion = datosSession.findElement(</span>
+<span class="nc" id="L549">	    Constantes.SES_ID_TRANSACCION_UNICO).getText();</span>
+
+<span class="nc" id="L551">	bodyRequest.setIdSesion(idSesion);</span>
+<span class="nc" id="L552">	bodyRequest.setIdTransaccion(idTransaccion);</span>
+<span class="nc" id="L553">	log.info(mensajeLog + &quot;2.1 bodyRequestObtenerSaldo :&quot;);</span>
+<span class="nc" id="L554">	log.info(bodyRequest);</span>
+<span class="nc" id="L555">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L556">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L557">	    Constantes.HEADER_OPERACION_OBTENER_SALDO);</span>
+<span class="nc" id="L558">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L559">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L560">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L561">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L562">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L563">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L564">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L565">	    Constantes.HEADER_OPERACION_OBTENER_SALDO, webAppAccess);</span>
+<span class="nc" id="L566">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="nc" id="L567">	return result;</span>
+  }
+
+  // fin saldo
+
+  public IXml obtenerCategoria(WebAppAccess webAppAccess, String requestJson)
+	  throws IOException, NamingException {
+<span class="nc" id="L574">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L575">	    Constantes.HEADER_OPERACION_OBTENER_CATEGORIA);</span>
+<span class="nc" id="L576">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L577">	    + Constantes.HEADER_OPERACION_OBTENER_CATEGORIA);</span>
+<span class="nc" id="L578">	String urlObtenerDatosLinea = VariablesWas.getURLObtenerCategorias();</span>
+<span class="nc" id="L579">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L580">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L581">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L582">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L583">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L584">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L585">	URL url = new URL(urlObtenerDatosLinea);</span>
+<span class="nc" id="L586">	IXml result = null;</span>
+
+<span class="nc" id="L588">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+<span class="nc" id="L589">	BodyRequest bodyRequest = crearRequestServicios</span>
+<span class="nc" id="L590">	    .bodyRequestCategoria(webAppAccess);</span>
+<span class="nc" id="L591">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L592">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L593">	    Constantes.HEADER_OPERACION_OBTENER_CATEGORIA);</span>
+<span class="nc" id="L594">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L595">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L596">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L597">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L598">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L599">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L600">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L601">	    Constantes.HEADER_OPERACION_OBTENER_CATEGORIA, webAppAccess);</span>
+<span class="nc" id="L602">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="nc" id="L603">	return result;</span>
+  }
+
+  public IXml obtenerCategoriasXproducto(WebAppAccess webAppAccess,
+	  String requestJson) throws IOException, NamingException {
+<span class="nc" id="L608">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L609">	    Constantes.HEADER_OPERACION_OBTENER_CATEGORIAS_X_PRODUCTO);</span>
+<span class="nc" id="L610">	log.info(mensajeLog + &quot;1 Iniciando Obtenercategoriaxprod &quot;</span>
+<span class="nc" id="L611">	    + Constantes.HEADER_OPERACION_OBTENER_CATEGORIAS_X_PRODUCTO);</span>
+<span class="nc" id="L612">	String urlObtenerCategoriaxProd = VariablesWas</span>
+<span class="nc" id="L613">	    .getURLObtenerCategoriasXproducto();</span>
+<span class="nc" id="L614">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L615">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L616">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L617">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L618">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L619">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L620">	URL url = new URL(urlObtenerCategoriaxProd);</span>
+<span class="nc" id="L621">	IXml result = null;</span>
+<span class="nc" id="L622">	log.info(mensajeLog + &quot;2...2 requestJson Obtenercategoriaxprod :&quot;</span>
+<span class="nc" id="L623">	    + requestJson);</span>
+<span class="nc" id="L624">	BodyRequest bodyRequest = crearRequestServicios</span>
+<span class="nc" id="L625">	    .bodyRequestCategoriasXproducto(webAppAccess, requestJson);</span>
+<span class="nc" id="L626">	log.info(mensajeLog + &quot;2.1 requestJson Obtenercategoriaxprod :&quot;);</span>
+<span class="nc" id="L627">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L628">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L629">	    Constantes.HEADER_OPERACION_OBTENER_CATEGORIAS_X_PRODUCTO);</span>
+<span class="nc" id="L630">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L631">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L632">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L633">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L634">	log.info(mensajeLog + &quot;2.6 requestJson Obtenercategoriaxprod :&quot;);</span>
+<span class="nc" id="L635">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L636">	log.info(mensajeLog + &quot;2.7 requestJson Obtenercategoriaxprod :&quot;);</span>
+<span class="nc" id="L637">	log.info(mensajeLog + &quot;3 Antes de la Conexion Obtenercategoriaxprod&quot;);</span>
+<span class="nc" id="L638">	result = connRest</span>
+<span class="nc" id="L639">	    .connectRest(url, input,</span>
+<span class="nc" id="L640">	        Constantes.HEADER_OPERACION_OBTENER_CATEGORIAS_X_PRODUCTO,</span>
+<span class="nc" id="L641">	        webAppAccess);</span>
+<span class="nc" id="L642">	log.info(mensajeLog + &quot;4 resultResponse  Obtenercategoriaxprod:&quot; + result);</span>
+<span class="nc" id="L643">	return result;</span>
+
+  }
+
+  public IXml obtenerOfertasxCategoria(WebAppAccess webAppAccess,
+	  String requestJson) throws IOException, NamingException {
+<span class="nc" id="L649">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L650">	    Constantes.HEADER_OPERACION_OBTENER_OFERTA_X_CATEGORIA);</span>
+<span class="nc" id="L651">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L652">	    + Constantes.HEADER_OPERACION_OBTENER_OFERTA_X_CATEGORIA);</span>
+<span class="nc" id="L653">	String urlObtenerProductos = VariablesWas</span>
+<span class="nc" id="L654">	    .getURLObtenerProductosxCategoria();</span>
+<span class="nc" id="L655">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L656">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L657">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="nc" id="L658">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L659">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L660">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L661">	URL url = new URL(urlObtenerProductos);</span>
+<span class="nc" id="L662">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L663">	IXml result = null;</span>
+<span class="nc" id="L664">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+	try {
+<span class="nc" id="L666">	  paramComprasyPagos = mapper.readValue(requestJson,</span>
+<span class="nc" id="L667">		  ParamComprasyPagos.class);</span>
+
+<span class="nc" id="L669">	} catch (Exception e) {</span>
+<span class="nc" id="L670">	  log.error(mensajeLog + &quot;error mapeo parï¿½metros: &quot;, e);</span>
+	}
+<span class="nc" id="L672">	BodyRequest bodyRequest = crearRequestServicios.bodyRequestProductos(</span>
+<span class="nc" id="L673">	    webAppAccess, paramComprasyPagos);</span>
+<span class="nc" id="L674">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L675">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L676">	    Constantes.HEADER_OPERACION_OBTENER_OFERTA_X_CATEGORIA);</span>
+<span class="nc" id="L677">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L678">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L679">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L680">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L681">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L682">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L683">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L684">	    Constantes.HEADER_OPERACION_OBTENER_OFERTA_X_CATEGORIA, webAppAccess);</span>
+<span class="nc" id="L685">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="nc" id="L686">	return result;</span>
+  }
+
+  public IXml obtenerMetodosdePago(WebAppAccess webAppAccess, String requestJson)
+	  throws IOException, NamingException {
+<span class="nc" id="L691">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L692">	    Constantes.HEADER_OPERACION_OBTENER_METODO_PAGO);</span>
+<span class="nc" id="L693">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L694">	    + Constantes.HEADER_OPERACION_OBTENER_METODO_PAGO);</span>
+<span class="nc" id="L695">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L696">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L697">	String urlObtenerMetodosPago = VariablesWas.getURLObtenerMediosPago();</span>
+<span class="nc" id="L698">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L699">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L700">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="nc" id="L701">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L702">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L703">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L704">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L705">	URL url = new URL(urlObtenerMetodosPago);</span>
+<span class="nc" id="L706">	IXml result = null;</span>
+<span class="nc" id="L707">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+	try {
+<span class="nc" id="L709">	  paramComprasyPagos = mapper.readValue(requestJson,</span>
+<span class="nc" id="L710">		  ParamComprasyPagos.class);</span>
+
+<span class="nc" id="L712">	} catch (Exception e) {</span>
+<span class="nc" id="L713">	  log.error(mensajeLog + &quot;error mapeo parï¿½metros: &quot;, e);</span>
+	}
+<span class="nc" id="L715">	BodyRequest bodyRequest = crearRequestServicios.bodyRequestMetodosPago(</span>
+<span class="nc" id="L716">	    webAppAccess, paramComprasyPagos);</span>
+<span class="nc" id="L717">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L718">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L719">	    Constantes.HEADER_OPERACION_OBTENER_METODO_PAGO);</span>
+<span class="nc" id="L720">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L721">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+
+<span class="nc" id="L723">	log.info(&quot;LEA 2.1 - Valores de Session: &quot;</span>
+<span class="nc" id="L724">	    + utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L725">	        Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="nc" id="L726">	bodyRequest.setflagPivot(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L727">	    Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="nc" id="L728">	log.info(&quot;LEA 2.2 - BodyRequest:&quot; + bodyRequest);</span>
+
+<span class="nc" id="L730">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L731">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L732">	String input = mapper.writeValueAsString(messageRequest);</span>
+
+<span class="nc" id="L734">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L735">	log.info(&quot;Valores de Input FBJ: &quot; + input);</span>
+<span class="nc" id="L736">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L737">	    Constantes.HEADER_OPERACION_OBTENER_METODO_PAGO, webAppAccess);</span>
+<span class="nc" id="L738">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="nc" id="L739">	return result;</span>
+  }
+
+  public IXml pagarProductoCompra(WebAppAccess webAppAccess, String requestJson)
+	  throws IOException, NamingException {
+<span class="nc" id="L744">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L745">	    Constantes.HEADER_OPERACION_PAGAR_COMPRA);</span>
+<span class="nc" id="L746">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L747">	    + Constantes.HEADER_OPERACION_PAGAR_COMPRA);</span>
+<span class="nc" id="L748">	String urlPagarProducto = VariablesWas.getURLPagarProductoCompra();</span>
+<span class="nc" id="L749">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L750">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L751">	ParamComprasyPagos paraComprasyPagos = new ParamComprasyPagos();</span>
+<span class="nc" id="L752">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L753">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L754">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L755">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L756">	URL url = new URL(urlPagarProducto);</span>
+<span class="nc" id="L757">	IXml result = null;</span>
+<span class="nc" id="L758">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+	try {
+<span class="nc" id="L760">	  paraComprasyPagos = mapper.readValue(requestJson,</span>
+<span class="nc" id="L761">		  ParamComprasyPagos.class);</span>
+
+<span class="nc" id="L763">	} catch (Exception e) {</span>
+<span class="nc" id="L764">	  log.error(mensajeLog + &quot;error mapeo parï¿½metros: &quot;, e);</span>
+	}
+
+	try {
+<span class="nc" id="L768">	  IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L769">		  Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L770">	  datosSession.findElement(Constantes.SES_CANAL).setText(</span>
+<span class="nc" id="L771">		  paraComprasyPagos.getCanalTemporal());</span>
+<span class="nc" id="L772">	} catch (Exception e) {</span>
+<span class="nc" id="L773">	  log.error(&quot;excepcion&quot;, e);</span>
+	}
+
+<span class="nc" id="L776">	BodyIdentificadorUsuario bodyUsuario = crearRequestServicios</span>
+<span class="nc" id="L777">	    .requestIdentificadorUsuario(webAppAccess);</span>
+<span class="nc" id="L778">	BodyRequest bodyRequest1 = crearRequestServicios</span>
+<span class="nc" id="L779">	    .bodyRequestBaseAlterno(webAppAccess);</span>
+<span class="nc" id="L780">	BodyRequest bodyRequest = crearRequestServicios.bodyPagarProducto(</span>
+<span class="nc" id="L781">	    webAppAccess, bodyRequest1, paraComprasyPagos);</span>
+<span class="nc" id="L782">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L783">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L784">	    Constantes.HEADER_OPERACION_PAGAR_COMPRA);</span>
+<span class="nc" id="L785">	bodyRequest.setBodyIdentificadorUsuario(bodyUsuario);</span>
+<span class="nc" id="L786">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L787">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L788">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L789">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L790">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L791">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L792">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L793">	    Constantes.HEADER_OPERACION_PAGAR_COMPRA, webAppAccess);</span>
+<span class="nc" id="L794">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+
+<span class="nc" id="L796">	decryptPincode(mensajeLog, result, paraComprasyPagos.getCodigoCategoria(),</span>
+<span class="nc" id="L797">	    webAppAccess);</span>
+
+<span class="nc" id="L799">	return result;</span>
+  }
+
+  public IXml regInicioTransaccionPagoTC(WebAppAccess webAppAccess,
+	  String requestJson) throws IOException, NamingException {
+<span class="nc" id="L804">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L805">	    Constantes.HEADER_OPERACION_REG_INICIO_TRANSACCION);</span>
+<span class="nc" id="L806">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L807">	    + Constantes.HEADER_OPERACION_REG_INICIO_TRANSACCION);</span>
+<span class="nc" id="L808">	String urlInicioTransaccion = VariablesWas.getURLInicioTransaccionTCTD();</span>
+<span class="nc" id="L809">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L810">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="nc" id="L811">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L812">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L813">	BodyListaRecibos bodyRecibos = new BodyListaRecibos();</span>
+<span class="nc" id="L814">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L815">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L816">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L817">	URL url = new URL(urlInicioTransaccion);</span>
+<span class="nc" id="L818">	IXml result = null;</span>
+<span class="nc" id="L819">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+	try {
+<span class="nc" id="L821">	  paramComprasyPagos = mapper.readValue(requestJson,</span>
+<span class="nc" id="L822">		  ParamComprasyPagos.class);</span>
+<span class="nc" id="L823">	} catch (Exception e) {</span>
+<span class="nc" id="L824">	  log.error(mensajeLog + &quot;error mapeo parï¿½metros: &quot;, e);</span>
+	}
+
+	try {
+<span class="nc" id="L828">	  BodyIdentificadorUsuario bodyUsuario = crearRequestServicios</span>
+<span class="nc" id="L829">		  .requestIdentificadorUsuario(webAppAccess);</span>
+<span class="nc" id="L830">	  BodyRequest bodyRequest1 = crearRequestServicios</span>
+<span class="nc" id="L831">		  .bodyRequestBaseAlterno(webAppAccess);</span>
+<span class="nc" id="L832">	  BodyRequest bodyRequest = crearRequestServicios.bodyRegistrarPago(</span>
+<span class="nc" id="L833">		  webAppAccess, bodyRequest1, paramComprasyPagos);</span>
+<span class="nc" id="L834">	  llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L835">		  Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L836">		  Constantes.HEADER_OPERACION_REG_INICIO_TRANSACCION);</span>
+<span class="nc" id="L837">	  bodyRequest.setBodyIdentificadorUsuario(bodyUsuario);</span>
+<span class="nc" id="L838">	  bodyRequest.setBodyListaRecibos(bodyRecibos);</span>
+<span class="nc" id="L839">	  headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L840">	  messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L841">	  messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L842">	  messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L843">	} catch (Exception e) {</span>
+<span class="nc" id="L844">	  log.error(mensajeLog + &quot;Error al setear parametros: &quot;, e);</span>
+	}
+<span class="nc" id="L846">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L847">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L848">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L849">	    Constantes.HEADER_OPERACION_REG_INICIO_TRANSACCION, webAppAccess);</span>
+<span class="nc" id="L850">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+	try {
+<span class="nc" id="L852">	  final String bodyXPathExp = String.format(&quot;%s/%s&quot;,</span>
+<span class="nc" id="L853">		  Constantes.MESSAGE_RESPONSE, Constantes.MESSAGE_BODY);</span>
+<span class="nc" id="L854">	  final IXml resultBody = result.findElement(bodyXPathExp);</span>
+<span class="nc" id="L855">	  log.info(mensajeLog + &quot; 5 result body: &quot; + resultBody);</span>
+<span class="nc" id="L856">	  final String idRespuesta = resultBody.findElement(</span>
+<span class="nc" id="L857">		  String.format(&quot;%s/%s&quot;, Constantes.RESPONSE_BODY_DEFAULT,</span>
+<span class="nc" id="L858">		      Constantes.RESPONSE_ID_RESPUESTA)).getText();</span>
+<span class="nc" id="L859">	  log.info(&quot;id respuesta registrar pago: &quot; + idRespuesta);</span>
+
+<span class="nc" id="L861">	} catch (Exception e) {</span>
+<span class="nc" id="L862">	  log.error(&quot;Error datos sesion registrar pago -&gt; &quot;, e);</span>
+	}
+<span class="nc" id="L864">	return result;</span>
+  }
+
+  public IXml regFinTransaccionPagoTC(WebAppAccess webAppAccess,
+	  String requestJson) throws IOException, NamingException {
+<span class="nc" id="L869">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L870">	    Constantes.HEADER_OPERACION_REG_FIN_TRANSACCION);</span>
+<span class="nc" id="L871">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L872">	    + Constantes.HEADER_OPERACION_REG_FIN_TRANSACCION);</span>
+<span class="nc" id="L873">	String urlFinTransaccion = VariablesWas.getURLFinTransaccionTCTD();</span>
+<span class="nc" id="L874">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L875">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L876">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="nc" id="L877">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L878">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L879">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L880">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L881">	URL url = new URL(urlFinTransaccion);</span>
+<span class="nc" id="L882">	IXml result = null;</span>
+<span class="nc" id="L883">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+	try {
+<span class="nc" id="L885">	  paramComprasyPagos = mapper.readValue(requestJson,</span>
+<span class="nc" id="L886">		  ParamComprasyPagos.class);</span>
+
+<span class="nc" id="L888">	} catch (Exception e) {</span>
+<span class="nc" id="L889">	  log.error(&quot;error mapeo parï¿½metros: &quot;, e);</span>
+	}
+
+	try {
+<span class="nc" id="L893">	  IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L894">		  Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L895">	  datosSession.findElement(Constantes.SES_CANAL).setText(</span>
+<span class="nc" id="L896">		  paramComprasyPagos.getCanalTemporal());</span>
+<span class="nc" id="L897">	} catch (Exception e) {</span>
+<span class="nc" id="L898">	  log.error(&quot;excepcion&quot;, e);</span>
+	}
+
+<span class="nc" id="L901">	BodyIdentificadorUsuario bodyUsuario = crearRequestServicios</span>
+<span class="nc" id="L902">	    .requestIdentificadorUsuario(webAppAccess);</span>
+<span class="nc" id="L903">	BodyNotificaciones bodyNotificaciones = crearRequestServicios</span>
+<span class="nc" id="L904">	    .requestNotificaciones(paramComprasyPagos);</span>
+<span class="nc" id="L905">	BodyRequest bodyRequest = crearRequestServicios.bodyPagarDocumento(</span>
+<span class="nc" id="L906">	    webAppAccess, paramComprasyPagos);</span>
+<span class="nc" id="L907">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L908">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L909">	    Constantes.HEADER_OPERACION_REG_FIN_TRANSACCION);</span>
+<span class="nc" id="L910">	bodyRequest.setBodyNotificaciones(bodyNotificaciones);</span>
+<span class="nc" id="L911">	bodyRequest.setBodyIdentificadorUsuario(bodyUsuario);</span>
+<span class="nc" id="L912">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L913">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L914">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L915">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L916">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L917">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L918">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L919">	    Constantes.HEADER_OPERACION_REG_FIN_TRANSACCION, webAppAccess);</span>
+
+<span class="nc" id="L921">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+
+<span class="nc" id="L923">	decryptPincode(mensajeLog, result, paramComprasyPagos.getCodigoCategoria(),</span>
+<span class="nc" id="L924">	    webAppAccess);</span>
+<span class="nc" id="L925">	return result;</span>
+  }
+
+  public IXml registrarRecargaTC(WebAppAccess webAppAccess, String requestJson)
+	  throws IOException, NamingException {
+<span class="nc" id="L930">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L931">	    Constantes.HEADER_OPERACION_REG_RECARGA_TC);</span>
+<span class="nc" id="L932">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L933">	    + Constantes.HEADER_OPERACION_REG_RECARGA_TC);</span>
+<span class="nc" id="L934">	String urlInicioTransaccion = VariablesWas.getURLRegistraRecargaTC();</span>
+<span class="nc" id="L935">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L936">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="nc" id="L937">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L938">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L939">	BodyListaRecibos bodyRecibos = new BodyListaRecibos();</span>
+<span class="nc" id="L940">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L941">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L942">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L943">	URL url = new URL(urlInicioTransaccion);</span>
+<span class="nc" id="L944">	IXml result = null;</span>
+<span class="nc" id="L945">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+	try {
+<span class="nc" id="L947">	  paramComprasyPagos = mapper.readValue(requestJson,</span>
+<span class="nc" id="L948">		  ParamComprasyPagos.class);</span>
+<span class="nc" id="L949">	} catch (Exception e) {</span>
+<span class="nc" id="L950">	  log.error(mensajeLog + &quot;error mapeo parï¿½metros: &quot;, e);</span>
+	}
+
+	try {
+<span class="nc" id="L954">	  BodyIdentificadorUsuario bodyUsuario = crearRequestServicios</span>
+<span class="nc" id="L955">		  .requestIdentificadorUsuario(webAppAccess);</span>
+<span class="nc" id="L956">	  BodyRequest bodyRequest1 = crearRequestServicios</span>
+<span class="nc" id="L957">		  .bodyRequestBaseAlterno(webAppAccess);</span>
+<span class="nc" id="L958">	  BodyRequest bodyRequest = crearRequestServicios.bodyRegistrarRecargaTC(</span>
+<span class="nc" id="L959">		  webAppAccess, bodyRequest1, paramComprasyPagos);</span>
+<span class="nc" id="L960">	  llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L961">		  Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L962">		  Constantes.HEADER_OPERACION_REG_RECARGA_TC);</span>
+<span class="nc" id="L963">	  bodyRequest.setBodyIdentificadorUsuario(bodyUsuario);</span>
+<span class="nc" id="L964">	  bodyRequest.setBodyListaRecibos(bodyRecibos);</span>
+<span class="nc" id="L965">	  headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L966">	  messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L967">	  messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L968">	  messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L969">	} catch (Exception e) {</span>
+<span class="nc" id="L970">	  log.error(mensajeLog + &quot;Error al setear parametros: &quot;, e);</span>
+	}
+<span class="nc" id="L972">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L973">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L974">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L975">	    Constantes.HEADER_OPERACION_REG_RECARGA_TC, webAppAccess);</span>
+<span class="nc" id="L976">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+	try {
+<span class="nc" id="L978">	  final String bodyXPathExp = String.format(&quot;%s/%s&quot;,</span>
+<span class="nc" id="L979">		  Constantes.MESSAGE_RESPONSE, Constantes.MESSAGE_BODY);</span>
+<span class="nc" id="L980">	  final IXml resultBody = result.findElement(bodyXPathExp);</span>
+<span class="nc" id="L981">	  log.info(mensajeLog + &quot; 5 result body: &quot; + resultBody);</span>
+<span class="nc" id="L982">	  final String idRespuesta = resultBody.findElement(</span>
+<span class="nc" id="L983">		  String.format(&quot;%s/%s&quot;, Constantes.RESPONSE_BODY_DEFAULT,</span>
+<span class="nc" id="L984">		      Constantes.RESPONSE_ID_RESPUESTA)).getText();</span>
+<span class="nc" id="L985">	  log.info(&quot;id respuesta registrar pago: &quot; + idRespuesta);</span>
+
+<span class="nc" id="L987">	} catch (Exception e) {</span>
+<span class="nc" id="L988">	  log.error(&quot;Error datos sesion registrar pago -&gt; &quot;, e);</span>
+	}
+<span class="nc" id="L990">	return result;</span>
+  }
+
+  public IXml finalizarRecargaTC(WebAppAccess webAppAccess, String requestJson)
+	  throws IOException, NamingException {
+<span class="nc" id="L995">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L996">	    Constantes.HEADER_OPERACION_FIN_RECARGA_TC);</span>
+<span class="nc" id="L997">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L998">	    + Constantes.HEADER_OPERACION_FIN_RECARGA_TC);</span>
+<span class="nc" id="L999">	String urlFinTransaccion = VariablesWas.getURLfinalizarRecargaTC();</span>
+<span class="nc" id="L1000">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L1001">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L1002">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="nc" id="L1003">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L1004">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L1005">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L1006">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L1007">	URL url = new URL(urlFinTransaccion);</span>
+<span class="nc" id="L1008">	IXml result = null;</span>
+<span class="nc" id="L1009">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+	try {
+<span class="nc" id="L1011">	  paramComprasyPagos = mapper.readValue(requestJson,</span>
+<span class="nc" id="L1012">		  ParamComprasyPagos.class);</span>
+
+<span class="nc" id="L1014">	} catch (Exception e) {</span>
+<span class="nc" id="L1015">	  log.error(&quot;error mapeo parï¿½metros: &quot;, e);</span>
+	}
+
+	try {
+<span class="nc" id="L1019">	  IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L1020">		  Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L1021">	  datosSession.findElement(Constantes.SES_CANAL).setText(</span>
+<span class="nc" id="L1022">		  paramComprasyPagos.getCanalTemporal());</span>
+<span class="nc" id="L1023">	} catch (Exception e) {</span>
+<span class="nc" id="L1024">	  log.error(&quot;excepcion&quot;, e);</span>
+	}
+
+<span class="nc" id="L1027">	BodyIdentificadorUsuario bodyUsuario = crearRequestServicios</span>
+<span class="nc" id="L1028">	    .requestIdentificadorUsuario(webAppAccess);</span>
+<span class="nc" id="L1029">	BodyNotificaciones bodyNotificaciones = crearRequestServicios</span>
+<span class="nc" id="L1030">	    .requestNotificaciones(paramComprasyPagos);</span>
+<span class="nc" id="L1031">	BodyRequest bodyRequest = crearRequestServicios.bodyFinalizarRecargaTC(</span>
+<span class="nc" id="L1032">	    webAppAccess, paramComprasyPagos);</span>
+<span class="nc" id="L1033">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L1034">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L1035">	    Constantes.HEADER_OPERACION_FIN_RECARGA_TC);</span>
+<span class="nc" id="L1036">	bodyRequest.setBodyNotificaciones(bodyNotificaciones);</span>
+<span class="nc" id="L1037">	bodyRequest.setBodyIdentificadorUsuario(bodyUsuario);</span>
+<span class="nc" id="L1038">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L1039">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L1040">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L1041">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L1042">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L1043">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L1044">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L1045">	    Constantes.HEADER_OPERACION_FIN_RECARGA_TC, webAppAccess);</span>
+
+<span class="nc" id="L1047">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+
+<span class="nc" id="L1049">	decryptPincode(mensajeLog, result, paramComprasyPagos.getCodigoCategoria(),</span>
+<span class="nc" id="L1050">	    webAppAccess);</span>
+<span class="nc" id="L1051">	return result;</span>
+  }
+
+  public String decryptPincode(String mensajeLog, IXml result,
+	  String codigoCategoria, WebAppAccess webAppAccess) {
+<span class="fc" id="L1056">	String decrypted = Constantes.VALOR_VACIO;</span>
+<span class="fc" id="L1057">	String prefixLog = Utilitarios.obtenerMensajeLogKeepIdTx(webAppAccess,</span>
+<span class="fc" id="L1058">	    Constantes.DECRYPT_PINCODE_OPERATION);</span>
+	try {
+<span class="fc bfc" id="L1060" title="All 2 branches covered.">	  if (codigoCategoria != null</span>
+<span class="fc bfc" id="L1061" title="All 2 branches covered.">		  &amp;&amp; !codigoCategoria.equals(Constantes.VALOR_VACIO)) {</span>
+<span class="fc" id="L1062">		log.info(prefixLog + &quot; Desencriptando pincode&quot;);</span>
+<span class="fc" id="L1063">		IXml token = result.findElement(Constantes.MESSAGE_RESPONSE)</span>
+<span class="fc" id="L1064">		    .findElement(Constantes.MESSAGE_BODY)</span>
+<span class="fc" id="L1065">		    .findElement(Constantes.MESSAGE_PINCODE_ENCRIPTADO);</span>
+<span class="fc bfc" id="L1066" title="All 4 branches covered.">		if (token != null &amp;&amp; !token.getText().equals(Constantes.VALOR_VACIO)) {</span>
+<span class="fc" id="L1067">		  PincodeKeys pincodeKeys = utils.getPincodeKeys(codigoCategoria,</span>
+<span class="fc" id="L1068">			  prefixLog);</span>
+<span class="fc bfc" id="L1069" title="All 2 branches covered.">		  if (pincodeKeys != null) {</span>
+<span class="fc" id="L1070">			log.info(prefixLog + &quot; Desencriptacion de pincode AES&quot;);</span>
+<span class="fc" id="L1071">			decrypted = Utilitarios.desencriptarAES128(token.getText(),</span>
+<span class="fc" id="L1072">			    pincodeKeys, prefixLog);</span>
+<span class="fc" id="L1073">		  } else {</span>
+<span class="fc" id="L1074">			log.info(prefixLog</span>
+<span class="fc" id="L1075">			    + &quot; Categoria &quot;</span>
+<span class="fc" id="L1076">			    + codigoCategoria</span>
+<span class="fc" id="L1077">			    + &quot; no tiene keys para desencriptar pincode.  No se intentará desencriptar&quot;);</span>
+		  }
+<span class="fc bfc" id="L1079" title="All 2 branches covered.">		  if (decrypted != Constantes.VALOR_VACIO) {</span>
+<span class="fc" id="L1080">			result</span>
+<span class="fc" id="L1081">			    .findElement(Constantes.MESSAGE_RESPONSE)</span>
+<span class="fc" id="L1082">			    .findElement(Constantes.MESSAGE_BODY)</span>
+<span class="fc" id="L1083">			    .addChildWithText(Constantes.MESSAGE_PINCODE_DESENCRIPTADO,</span>
+<span class="fc" id="L1084">			        decrypted);</span>
+		  }
+<span class="fc" id="L1086">		} else {</span>
+<span class="fc" id="L1087">		  log.info(prefixLog + &quot; No hay pincode encriptado en response&quot;);</span>
+		}
+<span class="fc" id="L1089">		log.info(prefixLog + &quot; Fin desencriptando pincode&quot;);</span>
+
+<span class="fc" id="L1091">	  } else {</span>
+<span class="fc" id="L1092">		log.info(prefixLog</span>
+<span class="fc" id="L1093">		    + &quot; Fin desencriptando cuando no hay codigoCategoria&quot;);</span>
+	  }
+<span class="fc" id="L1095">	  return decrypted;</span>
+
+<span class="nc" id="L1097">	} catch (Exception e) {</span>
+<span class="nc" id="L1098">	  log.info(prefixLog + &quot; Ocurrio error controlado desencriptando pin&quot;);</span>
+<span class="nc" id="L1099">	  log.error(e);</span>
+<span class="nc" id="L1100">	  return null;</span>
+	}
+  }
+
+  private String obtenerDesencriptado(IXml token, IXml keyToken) {
+<span class="nc" id="L1105">	String respuesta = token.getText();</span>
+
+<span class="nc bnc" id="L1107" title="All 4 branches missed.">	if (keyToken != null &amp;&amp; !keyToken.getText().trim().isEmpty()) {</span>
+<span class="nc" id="L1108">	  String parsedLlave = keyToken.getText();</span>
+<span class="nc" id="L1109">	  String[] strings = parsedLlave</span>
+<span class="nc" id="L1110">		  .replace(Constantes.INICIO_ARRAY_STRING, Constantes.VALOR_VACIO)</span>
+<span class="nc" id="L1111">		  .replace(Constantes.FIN_ARRAY_STRING, Constantes.VALOR_VACIO)</span>
+<span class="nc" id="L1112">		  .split(Constantes.SEPARADOR_ARRAY_STRING);</span>
+<span class="nc" id="L1113">	  byte parsedLlaveByteArray[] = new byte[strings.length];</span>
+<span class="nc bnc" id="L1114" title="All 2 branches missed.">	  for (int i = 0; i &lt; parsedLlaveByteArray.length; i++) {</span>
+<span class="nc" id="L1115">		parsedLlaveByteArray[i] = Byte.parseByte(strings[i]);</span>
+	  }
+<span class="nc" id="L1117">	  respuesta = Utilitarios.desencriptar(token.getText(),</span>
+<span class="nc" id="L1118">		  parsedLlaveByteArray);</span>
+	}
+<span class="nc" id="L1120">	return respuesta;</span>
+  }
+
+  public IXml validarProductoCompra(WebAppAccess webAppAccess,
+	  String requestJson) throws IOException, NamingException {
+<span class="nc" id="L1125">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L1126">	    Constantes.HEADER_OPERACION_VALIDAR_COMPRA);</span>
+<span class="nc" id="L1127">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L1128">	    + Constantes.HEADER_OPERACION_VALIDAR_COMPRA);</span>
+<span class="nc" id="L1129">	String urlValidarCompra = VariablesWas.getURLValidarCompraRoaming();</span>
+<span class="nc" id="L1130">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L1131">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="nc" id="L1132">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L1133">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L1134">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L1135">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L1136">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L1137">	URL url = new URL(urlValidarCompra);</span>
+<span class="nc" id="L1138">	IXml result = null;</span>
+
+<span class="nc" id="L1140">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+	try {
+<span class="nc" id="L1142">	  paramComprasyPagos = mapper.readValue(requestJson,</span>
+<span class="nc" id="L1143">		  ParamComprasyPagos.class);</span>
+
+<span class="nc" id="L1145">	} catch (Exception e) {</span>
+<span class="nc" id="L1146">	  log.error(mensajeLog + &quot;error mapeo parametros: &quot;, e);</span>
+	}
+<span class="nc" id="L1148">	BodyIdentificadorUsuario bodyUsuario = crearRequestServicios</span>
+<span class="nc" id="L1149">	    .requestIdentificadorUsuario(webAppAccess);</span>
+<span class="nc" id="L1150">	BodyRequest bodyRequest1 = crearRequestServicios</span>
+<span class="nc" id="L1151">	    .bodyRequestBase(webAppAccess);</span>
+<span class="nc" id="L1152">	BodyRequest bodyRequest = crearRequestServicios.bodyValidarProductoCompra(</span>
+<span class="nc" id="L1153">	    webAppAccess, bodyRequest1, paramComprasyPagos);</span>
+<span class="nc" id="L1154">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L1155">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L1156">	    Constantes.HEADER_OPERACION_VALIDAR_COMPRA);</span>
+<span class="nc" id="L1157">	bodyRequest.setBodyIdentificadorUsuario(bodyUsuario);</span>
+<span class="nc" id="L1158">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L1159">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L1160">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L1161">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L1162">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L1163">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L1164">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L1165">	    Constantes.HEADER_OPERACION_VALIDAR_COMPRA, webAppAccess);</span>
+<span class="nc" id="L1166">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="nc" id="L1167">	return result;</span>
+  }
+
+  public static void llenarHeaderRequestDataPower(WebAppAccess webAppAccess,
+	  HeaderRequestBean headerRequestBean, String metodo, String operacion)
+	  throws IOException {
+	InetAddress ip;
+<span class="nc" id="L1174">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L1175">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L1176">	String fechaActual = new SimpleDateFormat(&quot;yyyy-MM-dd'T'HH:mm:ssZ&quot;)</span>
+<span class="nc" id="L1177">	    .format(new Date());</span>
+<span class="nc" id="L1178">	String idTransaccion = datosSession.findElement(</span>
+<span class="nc" id="L1179">	    Constantes.SES_ID_TRANSACCION).getText();</span>
+<span class="nc" id="L1180">	log.info(&quot;1 idTransaccion :&quot; + idTransaccion);</span>
+<span class="nc" id="L1181">	headerRequestBean.setPid(idTransaccion);</span>
+<span class="nc" id="L1182">	ip = InetAddress.getLocalHost();</span>
+<span class="nc" id="L1183">	headerRequestBean.setCountry(Constantes.VALOR_COUNTRY);</span>
+<span class="nc" id="L1184">	headerRequestBean.setLanguage(Constantes.VALOR_LANGUAGE);</span>
+<span class="nc" id="L1185">	headerRequestBean.setConsumer(&quot;&quot;);</span>
+<span class="nc" id="L1186">	headerRequestBean.setSystem(Constantes.VALOR_SYSTEM);</span>
+<span class="nc" id="L1187">	headerRequestBean.setModulo(metodo);</span>
+<span class="nc" id="L1188">	headerRequestBean.setUserId(Constantes.VALOR_USR);</span>
+<span class="nc" id="L1189">	headerRequestBean.setDispositivo(Constantes.VALOR_DISPOSITIVO);</span>
+<span class="nc" id="L1190">	headerRequestBean.setWsIp(ip.getHostAddress().toString());</span>
+<span class="nc" id="L1191">	datosSession.findElement(Constantes.SES_WS_IP).setText(</span>
+<span class="nc" id="L1192">	    Constantes.VALOR_WSIP);</span>
+<span class="nc" id="L1193">	headerRequestBean.setOperation(operacion);</span>
+<span class="nc" id="L1194">	headerRequestBean.setTimestamp(fechaActual);</span>
+<span class="nc" id="L1195">	headerRequestBean.setMsgType(Constantes.VALOR_MSG_REQUEST);</span>
+<span class="nc" id="L1196">	headerRequestBean.setCanal(datosSession.findElement(Constantes.SES_CANAL)</span>
+<span class="nc" id="L1197">	    .getText());</span>
+<span class="nc" id="L1198">  }</span>
+
+  public IXml enviarTokenxSMS(WebAppAccess webAppAccess, String requestJson)
+	  throws IOException, NamingException {
+<span class="nc" id="L1202">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L1203">	    Constantes.HEADER_OPERACION_ENVIAR_TOKEN);</span>
+<span class="nc" id="L1204">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L1205">	    + Constantes.HEADER_OPERACION_ENVIAR_TOKEN);</span>
+<span class="nc" id="L1206">	String urlEnviarToken = VariablesWas.getURLEnviarToken();</span>
+<span class="nc" id="L1207">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L1208">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L1209">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L1210">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L1211">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L1212">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L1213">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="nc" id="L1214">	URL url = new URL(urlEnviarToken);</span>
+<span class="nc" id="L1215">	IXml result = null;</span>
+
+<span class="nc" id="L1217">	log.info(mensajeLog + &quot;2 : RequestJson  : &quot; + requestJson);</span>
+<span class="nc" id="L1218">	bodyRequest = crearRequestServicios.bodyEnviarValidarToken(webAppAccess,</span>
+<span class="nc" id="L1219">	    requestJson, bodyRequest, Constantes.TOKEN_SMS_ENVIAR);</span>
+<span class="nc" id="L1220">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L1221">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L1222">	    Constantes.HEADER_OPERACION_ENVIAR_TOKEN);</span>
+<span class="nc" id="L1223">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L1224">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L1225">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L1226">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L1227">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L1228">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L1229">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L1230">	    Constantes.HEADER_OPERACION_ENVIAR_TOKEN, webAppAccess);</span>
+<span class="nc" id="L1231">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="nc" id="L1232">	return result;</span>
+  }
+
+  public IXml validarTokenIngresado(WebAppAccess webAppAccess,
+	  String requestJson) throws IOException, NamingException {
+<span class="nc" id="L1237">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L1238">	    Constantes.HEADER_OPERACION_VALIDAR_TOKEN);</span>
+<span class="nc" id="L1239">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L1240">	    + Constantes.HEADER_OPERACION_VALIDAR_TOKEN);</span>
+<span class="nc" id="L1241">	String urlValidarToken = VariablesWas.getURLValidarToken();</span>
+<span class="nc" id="L1242">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L1243">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L1244">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L1245">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L1246">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L1247">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L1248">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="nc" id="L1249">	URL url = new URL(urlValidarToken);</span>
+<span class="nc" id="L1250">	IXml result = null;</span>
+
+<span class="nc" id="L1252">	log.info(mensajeLog + &quot;2 : RequestJson  : &quot; + requestJson);</span>
+<span class="nc" id="L1253">	bodyRequest = crearRequestServicios.bodyEnviarValidarToken(webAppAccess,</span>
+<span class="nc" id="L1254">	    requestJson, bodyRequest, Constantes.TOKEN_SMS_VALIDAR);</span>
+<span class="nc" id="L1255">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L1256">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L1257">	    Constantes.HEADER_OPERACION_VALIDAR_TOKEN);</span>
+<span class="nc" id="L1258">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L1259">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L1260">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L1261">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L1262">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L1263">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L1264">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L1265">	    Constantes.HEADER_OPERACION_VALIDAR_TOKEN, webAppAccess);</span>
+<span class="nc" id="L1266">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="nc" id="L1267">	return result;</span>
+  }
+
+  public IXml validarUsuarioLDAP(WebAppAccess webAppAccess, String requestJson)
+	  throws IOException, NamingException {
+<span class="nc" id="L1272">	log.info(&quot;1 : Inicio metodo validarUsuarioLDAP&quot;);</span>
+<span class="nc" id="L1273">	String urlValidarLDAP = VariablesWas.getURLValidarLDAP();</span>
+<span class="nc" id="L1274">	URL url = new URL(urlValidarLDAP);</span>
+<span class="nc" id="L1275">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L1276">	AutenticacionMiClaro autenticacionMiClaro = new AutenticacionMiClaro();</span>
+<span class="nc" id="L1277">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L1278">	IXml result = null;</span>
+<span class="nc" id="L1279">	int tipoRequest = 1;</span>
+
+<span class="nc" id="L1281">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L1282">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L1283">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L1284">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+
+<span class="nc" id="L1286">	log.info(&quot;2 : RequestJson  : &quot; + requestJson);</span>
+
+<span class="nc" id="L1288">	BodyRequest bodyRequest = crearRequestServicios.bodyValidacionesLDAP(</span>
+<span class="nc" id="L1289">	    webAppAccess, requestJson, tipoRequest);</span>
+
+<span class="nc" id="L1291">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L1292">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L1293">	    Constantes.HEADER_OPERACION_VALIDAR_LDAP);</span>
+
+<span class="nc" id="L1295">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L1296">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L1297">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L1298">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+
+<span class="nc" id="L1300">	log.info(&quot;3 : Convertir objeto json a string json&quot;);</span>
+<span class="nc" id="L1301">	String input = mapper.writeValueAsString(messageRequest);</span>
+
+	// log.info(&quot;3.1  input de envio  :&quot; + input);
+
+<span class="nc" id="L1305">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L1306">	    Constantes.HEADER_OPERACION_VALIDAR_LDAP, webAppAccess);</span>
+
+<span class="nc" id="L1308">	autenticacionMiClaro.terminarAutenticacionMiClaro(webAppAccess, result,</span>
+<span class="nc" id="L1309">	    requestJson);</span>
+
+<span class="nc" id="L1311">	return result;</span>
+  }
+
+  public IXml mantenimientoFavoritos(WebAppAccess webAppAccess,
+	  String requestJson) throws IOException, NamingException {
+<span class="nc" id="L1316">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L1317">	    Constantes.HEADER_OPERACION_MANTENIMIENTO_FAVORITOS);</span>
+<span class="nc" id="L1318">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L1319">	    + Constantes.HEADER_OPERACION_MANTENIMIENTO_FAVORITOS);</span>
+	// String urlObtenerProductos =
+	// VariablesWas.getURLObtenerProductosxCategoria();
+<span class="nc" id="L1322">	String urlMantenimientoFavorito = VariablesWas</span>
+<span class="nc" id="L1323">	    .getURLMantenimientoFavoritos();</span>
+<span class="nc" id="L1324">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L1325">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L1326">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="nc" id="L1327">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L1328">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L1329">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L1330">	URL url = new URL(urlMantenimientoFavorito);</span>
+<span class="nc" id="L1331">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L1332">	IXml result = null;</span>
+<span class="nc" id="L1333">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+	try {
+<span class="nc" id="L1335">	  paramComprasyPagos = mapper.readValue(requestJson,</span>
+<span class="nc" id="L1336">		  ParamComprasyPagos.class);</span>
+
+<span class="nc" id="L1338">	} catch (Exception e) {</span>
+<span class="nc" id="L1339">	  log.error(mensajeLog + &quot;error mapeo parï¿½metros: &quot;, e);</span>
+	}
+<span class="nc" id="L1341">	BodyRequest bodyRequest = crearRequestServicios.bodyRequestFavoritos(</span>
+<span class="nc" id="L1342">	    webAppAccess, paramComprasyPagos);</span>
+<span class="nc" id="L1343">	llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L1344">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L1345">	    Constantes.HEADER_OPERACION_MANTENIMIENTO_FAVORITOS);</span>
+<span class="nc" id="L1346">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L1347">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L1348">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L1349">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L1350">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L1351">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L1352">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L1353">	    Constantes.HEADER_OPERACION_MANTENIMIENTO_FAVORITOS, webAppAccess);</span>
+<span class="nc" id="L1354">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="nc" id="L1355">	return result;</span>
+  }
+
+  public IXml registrarLogSP(WebAppAccess webAppAccess, String requestJson)
+	  throws JsonParseException, JsonMappingException, IOException {
+
+<span class="nc" id="L1361">	ParamLogData logData = mapper.readValue(requestJson, ParamLogData.class);</span>
+<span class="nc" id="L1362">	logSP.info(&quot;Entro  a : &quot; + logData.getComentario());</span>
+<span class="nc" id="L1363">	logSP.info(&quot;JSON Content: &quot; + logData.getData());</span>
+<span class="nc" id="L1364">	IXml result = null;</span>
+
+<span class="nc" id="L1366">	return result;</span>
+  }
+
+  public String queryPivot(WebAppAccess webAppAccess, String lineaSin51)
+	  throws IOException, NamingException {
+	try {
+
+<span class="fc" id="L1373">	  String tipoConsulta = VariablesWas.getCBIOTipoConsulta();</span>
+<span class="fc" id="L1374">	  String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="fc" id="L1375">		  Constantes.HEADER_OPERACION_QUERY_PIVOT);</span>
+<span class="fc" id="L1376">	  log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="fc" id="L1377">		  + Constantes.HEADER_OPERACION_QUERY_PIVOT);</span>
+<span class="fc" id="L1378">	  URL url = new URL(VariablesWas.getConstanteQueryPivotURL());</span>
+<span class="fc" id="L1379">	  MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="fc" id="L1380">	  HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="fc" id="L1381">	  MessageRequest messageRequest = new MessageRequest();</span>
+<span class="fc" id="L1382">	  HeaderRequest headerRequest = new HeaderRequest();</span>
+
+<span class="fc" id="L1384">	  BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L1385">	  IXml result = null;</span>
+<span class="fc" id="L1386">	  log.info(mensajeLog + &quot;2 linea:&quot; + lineaSin51);</span>
+<span class="fc" id="L1387">	  log.info(mensajeLog + &quot;2 tipo de consulta:&quot; + tipoConsulta);</span>
+<span class="fc" id="L1388">	  Utilitarios.llenarHeaderRequestDataPowerAPP(webAppAccess,</span>
+<span class="fc" id="L1389">		  headerRequestBean, Constantes.HEADER_MODULO_PIVOT,</span>
+<span class="fc" id="L1390">		  Constantes.HEADER_OPERACION_QUERY_PIVOT_VALUE);</span>
+<span class="fc" id="L1391">	  ConsultarLineaCuentaRequest consultarLineaCuentaRequest = new ConsultarLineaCuentaRequest();</span>
+	  // TODO add validation of parameters eg 51
+<span class="fc" id="L1393">	  consultarLineaCuentaRequest.setTipoConsulta(tipoConsulta);</span>
+<span class="fc" id="L1394">	  consultarLineaCuentaRequest.setValorConsulta(lineaSin51);</span>
+<span class="fc" id="L1395">	  bodyRequest.setConsultarLineaCuentaRequest(consultarLineaCuentaRequest);</span>
+
+<span class="fc" id="L1397">	  headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="fc" id="L1398">	  messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="fc" id="L1399">	  messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="fc" id="L1400">	  messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="fc" id="L1401">	  String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="fc" id="L1402">	  log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+
+<span class="fc" id="L1404">	  result = utils.connectRest(url, input,</span>
+<span class="fc" id="L1405">		  Constantes.HEADER_OPERACION_QUERY_PIVOT, webAppAccess);</span>
+<span class="fc" id="L1406">	  log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="fc" id="L1407">	  String rptaConsulta = Constantes.VALOR_VACIO;</span>
+	  try {
+<span class="fc" id="L1409">		rptaConsulta = result.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="fc" id="L1410">		    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="fc" id="L1411">		    .findElement(Constantes.RESPONSE_CONSULTARLINEACUENTARESPONSE)</span>
+<span class="fc" id="L1412">		    .findElement(Constantes.RESPONSE_RPTACONSULTA).getText();</span>
+<span class="pc" id="L1413">	  } catch (Exception e) {</span>
+<span class="nc" id="L1414">		log.error(&quot;Excepcion parseando response&quot;, e);</span>
+	  }
+<span class="fc" id="L1416">	  IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L1417">		  Constantes.VAR_DATOS_SESION);</span>
+<span class="fc" id="L1418">	  utils.setSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L1419">		  Constantes.QUERY_PIVOT_LINETYPE, rptaConsulta);</span>
+<span class="fc" id="L1420">	  return rptaConsulta;</span>
+<span class="nc" id="L1421">	} catch (Exception e) {</span>
+<span class="nc" id="L1422">	  log.error(&quot;Error general&quot;, e);</span>
+<span class="nc" id="L1423">	  return null;</span>
+	}
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

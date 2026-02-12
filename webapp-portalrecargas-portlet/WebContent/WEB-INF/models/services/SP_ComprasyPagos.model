@@ -1,0 +1,1214 @@
+<Model id="services/SP_ComprasyPagos"><BuilderCallList><BuilderCall id="bc2"><BuilderDefID>com.bowstreet.builders.webapp.ServiceDefinitionBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="PublicService">true</Input>
+<Input name="ExportAsWSDL">false</Input>
+<Input name="WrappedDocLiteral">false</Input>
+<Input name="MaintainState">false</Input>
+<Input name="AddTestingSupport">false</Input>
+<Input name="TestCreateMain">true</Input>
+<Input name="TestIncludeDocumentation">false</Input>
+<Input name="TestOverrideInputs">false</Input>
+<Input name="LogicalOperations"><Functions><FunctionDef><LogicalName>Create</LogicalName>
+<OperationName />
+<KeyFieldRequired />
+<KeyFieldProduced />
+</FunctionDef>
+<FunctionDef><LogicalName>RetrieveList</LogicalName>
+<OperationName />
+<KeyFieldRequired />
+<KeyFieldProduced />
+</FunctionDef>
+<FunctionDef><LogicalName>Search</LogicalName>
+<OperationName />
+<KeyFieldRequired />
+<KeyFieldProduced />
+</FunctionDef>
+<FunctionDef><LogicalName>Update</LogicalName>
+<OperationName />
+<KeyFieldRequired />
+<KeyFieldProduced />
+</FunctionDef>
+<FunctionDef><LogicalName>Delete</LogicalName>
+<OperationName />
+<KeyFieldRequired />
+<KeyFieldProduced />
+</FunctionDef>
+<FunctionDef><LogicalName>RetrieveOne</LogicalName>
+<OperationName />
+<KeyFieldRequired />
+<KeyFieldProduced />
+</FunctionDef>
+</Functions>
+</Input>
+<Input name="ServiceName">sd_ComprasYPagos</Input>
+<Input name="TestServiceName">sd_ComprasYPagos</Input>
+<Input name="Name">sd_ComprasYPagos</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc12"><BuilderDefID>com.bowstreet.builders.webapp.SchemaBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="SchemaSourceType">Existing</Input>
+<Input name="DesignTimeImportCheckBox">true</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="Name">sch_Comun</Input>
+<Input name="URIOnly">/WEB-INF/schemas/Comun.xsd</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc66"><BuilderDefID>com.bowstreet.builders.webapp.LinkedJavaObjectBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="PersistChoice">0</Input>
+<Input name="Extend">false</Input>
+<Input name="TargetPhase">Construction</Input>
+<Input name="Name">ljo_notificacionescompras</Input>
+<Input name="ClassName">com.claro.services.NotificacionesCompras</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc6"><BuilderDefID>com.bowstreet.builders.webapp.LinkedJavaObjectBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="PersistChoice">0</Input>
+<Input name="Extend">false</Input>
+<Input name="TargetPhase">Construction</Input>
+<Input name="ClassName">com.claro.services.ComprasyPagos</Input>
+<Input name="Name">ljo_comprasypagos</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc69"><BuilderDefID>com.bowstreet.builders.webapp.LinkedJavaObjectBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="PersistChoice">0</Input>
+<Input name="Extend">false</Input>
+<Input name="TargetPhase">Construction</Input>
+<Input name="Name">ljo_consultascompras</Input>
+<Input name="ClassName">com.claro.services.ConsultasCompras</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc75"><BuilderDefID>com.bowstreet.builders.webapp.LinkedJavaObjectBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="PersistChoice">0</Input>
+<Input name="Extend">false</Input>
+<Input name="TargetPhase">Construction</Input>
+<Input name="Name">ljo_sessiones</Input>
+<Input name="ClassName">com.claro.util.Sessiones</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc35"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+<FieldMapping><Value />
+</FieldMapping>
+</top>
+</Input>
+<Input name="OperationName">so_obtenerTipoCliente</Input>
+<Input name="TargetOperation">ljo_comprasypagos.obtenerTipoCliente</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_obtenerTipoCliente</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc39"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">None</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">true</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><Fields />
+</Input>
+<Input name="OperationName">so_obtenerCaptcha</Input>
+<Input name="TargetOperation">ljo_comprasypagos.obtenerCaptcha</Input>
+<Input name="Name">so_obtenerCaptcha</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc96"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_obtenerCategoria</Input>
+<Input name="TargetOperation">ljo_comprasypagos.obtenerCategoria</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_obtenerCategoria</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc41"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_obtenerCategoriasXproducto</Input>
+<Input name="TargetOperation">ljo_comprasypagos.obtenerCategoriasXproducto</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_obtenerCategoriasXproducto</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc45"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_obtenerMetodosdePago</Input>
+<Input name="TargetOperation">ljo_comprasypagos.obtenerMetodosdePago</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_obtenerMetodosdePago</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc43"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_obtenerOfertasxCategoria</Input>
+<Input name="TargetOperation">ljo_comprasypagos.obtenerOfertasxCategoria</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_obtenerOfertasxCategoria</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc47"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_pagarProductoCompra</Input>
+<Input name="TargetOperation">ljo_comprasypagos.pagarProductoCompra</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_pagarProductoCompra</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc49"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_regInicioTransaccionPagoTC</Input>
+<Input name="TargetOperation">ljo_comprasypagos.regInicioTransaccionPagoTC</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_regInicioTransaccionPagoTC</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc51"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_regFinTransaccionPagoTC</Input>
+<Input name="TargetOperation">ljo_comprasypagos.regFinTransaccionPagoTC</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_regFinTransaccionPagoTC</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc57"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_obtenerCreditoSaldoProducto</Input>
+<Input name="TargetOperation">ljo_comprasypagos.obtenerCreditoSaldoProducto</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_obtenerCreditoSaldoProducto</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc59"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_enviarTokenxSMS</Input>
+<Input name="TargetOperation">ljo_comprasypagos.enviarTokenxSMS</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_enviarTokenxSMS</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc61"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_validarTokenIngresado</Input>
+<Input name="TargetOperation">ljo_comprasypagos.validarTokenIngresado</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_validarTokenIngresado</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc63"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_validarUsuarioLDAP</Input>
+<Input name="TargetOperation">ljo_comprasypagos.validarUsuarioLDAP</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_validarUsuarioLDAP</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc53"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_validarProductoCompra</Input>
+<Input name="TargetOperation">ljo_comprasypagos.validarProductoCompra</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_validarProductoCompra</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc71"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_validarRoamingActivo</Input>
+<Input name="TargetOperation">ljo_consultascompras.validarRomingActivo</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_validarRoamingActivo</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc73"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_obtenerTipoClienteNoAutenticado</Input>
+<Input name="TargetOperation">ljo_comprasypagos.obtenerTipoClienteNoAutenticado</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_obtenerTipoClienteNoAutenticado</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc67"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_enviarNotificaciones</Input>
+<Input name="TargetOperation">ljo_notificacionescompras.enviarNotificacion</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_enviarNotificaciones</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc79"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_obtenerPaquetesSugeridos</Input>
+<Input name="TargetOperation">ljo_consultascompras.obtenerPaquetesSugeridos</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_obtenerPaquetesSugeridos</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc77"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">None</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">true</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><Fields />
+</Input>
+<Input name="OperationName">so_obetenerSession</Input>
+<Input name="TargetOperation">ljo_sessiones.obtenerVariablesSession</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_obetenerSession</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc37"><BuilderDefID>com.bowstreet.builders.webapp.VariableBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="GenerateSchema">false</Input>
+<Input name="PersistChoice">0</Input>
+<Input name="GenerateSampleData">false</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="CreateSampleData">Crear datos de ejemplo</Input>
+<Input name="Name">var_data</Input>
+<Input name="Type">String</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc15"><BuilderDefID>com.bowstreet.builders.webapp.VariableBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="GenerateSchema">false</Input>
+<Input name="PersistChoice">0</Input>
+<Input name="GenerateSampleData">false</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="CreateSampleData">Crear datos de ejemplo</Input>
+<Input name="Name">var_dataTipoCliente</Input>
+<Input name="Type">XML</Input>
+<Input name="Value">&lt;variables&gt;
+	&lt;body&gt;
+		&lt;numero&gt;&lt;/numero&gt;
+	&lt;/body&gt;
+&lt;/variables&gt;</Input>
+</Inputs>
+<CacheMap><CacheEntry><CacheKey><![CDATA[<variables>
+	<body>
+		<numero></numero>
+	</body>
+</variables>]]></CacheKey>
+<CacheValue><variables><body><numero />
+</body>
+</variables>
+</CacheValue>
+</CacheEntry>
+</CacheMap>
+</BuilderCall>
+<BuilderCall id="bc29"><BuilderDefID>com.bowstreet.builders.webapp.ImportedModelBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="UseParentProfile">false</Input>
+<Input name="ImportOnce">false</Input>
+<Input name="ProfileHandling">None</Input>
+<Input name="Name">im_datosSesion</Input>
+<Input name="ModelName">VariableSesion</Input>
+<Input name="SetProfiledInputValues">false</Input>
+</Inputs>
+<CacheMap><CacheEntry><CacheKey><![CDATA[$Child$var_datosSession$<datosLinea>
+	<codCliente></codCliente>
+	<contractNumber></contractNumber>
+	<custCode></custCode>
+	<customerStatus></customerStatus>
+	<descTipoDoc></descTipoDoc>
+	<descripcionPlan></descripcionPlan>
+	<emailUsuarioAnonimo></emailUsuarioAnonimo>
+	<emailUsuarioClaro></emailUsuarioClaro>
+	<idCustomerAccount></idCustomerAccount>
+	<idUsuarioClaro></idUsuarioClaro>
+	<numDocUsuarioClaro></numDocUsuarioClaro>
+	<idProductoServicio></idProductoServicio>
+	<numLinea></numLinea>
+	<origen></origen>
+	<tipoCliente></tipoCliente>
+	<plan></plan>
+	<tipoDoc></tipoDoc>
+	<tipoDocUsuarioClaro></tipoDocUsuarioClaro>
+	<tipoLinea></tipoLinea>
+	<tipoPermiso></tipoPermiso>
+	<autenticado></autenticado>
+	<fuenteIngreso></fuenteIngreso>
+	<idTransaccion></idTransaccion>
+	<idCuenta></idCuenta>
+	<idRecibo></idRecibo>
+	<numDoc></numDoc>
+	<wsIp></wsIp>
+	<desPlanTarifario></desPlanTarifario>
+	<codigoPlanTarifario></codigoPlanTarifario>
+	<codigoPlanComercial></codigoPlanComercial>
+	<emailNotificacion></emailNotificacion>
+	<nombres></nombres>
+	<apellidos></apellidos>
+	<razonSocial></razonSocial>
+	<direccion></direccion>
+	<ciudad></ciudad>
+	<canal></canal>
+	<numLineaHE></numLineaHE>
+	<root></root>
+	<valido></valido>
+	<imsi></imsi>
+<tiempoUltimoCaptcha></tiempoUltimoCaptcha>
+	<tokenApp></tokenApp>
+	<lineaApp></lineaApp>
+    <idTransaccionUnico></idTransaccionUnico>
+	<lineaOriginal></lineaOriginal>
+	<lineaOrigenPlanPrepago></lineaOrigenPlanPrepago>
+	<lineaOrigenPlanTMCode></lineaOrigenPlanTMCode>
+	<flagRecarga></flagRecarga>
+	<admin></admin>
+	<PivotRptaConsulta></PivotRptaConsulta>
+	<codigoBloqueo></codigoBloqueo>
+	<csIdPub></csIdPub>
+	<idProducto></idProducto>
+	<nombreTipoCliente></nombreTipoCliente>
+</datosLinea>]]></CacheKey>
+<CacheValue><datosLinea><codCliente />
+<contractNumber />
+<custCode />
+<customerStatus />
+<descTipoDoc />
+<descripcionPlan />
+<emailUsuarioAnonimo />
+<emailUsuarioClaro />
+<idCustomerAccount />
+<idUsuarioClaro />
+<numDocUsuarioClaro />
+<idProductoServicio />
+<numLinea />
+<origen />
+<tipoCliente />
+<plan />
+<tipoDoc />
+<tipoDocUsuarioClaro />
+<tipoLinea />
+<tipoPermiso />
+<autenticado />
+<fuenteIngreso />
+<idTransaccion />
+<idCuenta />
+<idRecibo />
+<numDoc />
+<wsIp />
+<desPlanTarifario />
+<codigoPlanTarifario />
+<codigoPlanComercial />
+<emailNotificacion />
+<nombres />
+<apellidos />
+<razonSocial />
+<direccion />
+<ciudad />
+<canal />
+<numLineaHE />
+<root />
+<valido />
+<imsi />
+<tiempoUltimoCaptcha />
+<tokenApp />
+<lineaApp />
+<idTransaccionUnico />
+<lineaOriginal />
+<lineaOrigenPlanPrepago />
+<lineaOrigenPlanTMCode />
+<flagRecarga />
+<admin />
+<PivotRptaConsulta />
+<codigoBloqueo />
+<csIdPub />
+<idProducto />
+<nombreTipoCliente />
+</datosLinea>
+</CacheValue>
+</CacheEntry>
+<CacheEntry><CacheKey><![CDATA[$Child$var_datoSessionTemp$<datosLinea>
+	<codCliente></codCliente>
+	<contractNumber></contractNumber>
+	<custCode></custCode>
+	<customerStatus></customerStatus>
+	<descTipoDoc></descTipoDoc>
+	<descripcionPlan></descripcionPlan>
+	<emailUsuarioAnonimo></emailUsuarioAnonimo>
+	<emailUsuarioClaro></emailUsuarioClaro>
+	<idCustomerAccount></idCustomerAccount>
+	<idUsuarioClaro></idUsuarioClaro>
+	<numDocUsuarioClaro></numDocUsuarioClaro>
+	<idProductoServicio></idProductoServicio>
+	<numLinea></numLinea>
+	<origen></origen>
+	<tipoCliente></tipoCliente>
+	<plan></plan>
+	<tipoDoc></tipoDoc>
+	<tipoDocUsuarioClaro></tipoDocUsuarioClaro>
+	<tipoLinea></tipoLinea>
+	<tipoPermiso></tipoPermiso>
+	<autenticado></autenticado>
+	<fuenteIngreso></fuenteIngreso>
+	<idTransaccion></idTransaccion>
+	<idCuenta></idCuenta>
+	<idRecibo></idRecibo>
+	<numDoc></numDoc>
+	<wsIp></wsIp>
+	<desPlanTarifario></desPlanTarifario>
+	<codigoPlanTarifario></codigoPlanTarifario>
+	<codigoPlanComercial></codigoPlanComercial>
+	<emailNotificacion></emailNotificacion>
+	<nombres></nombres>
+	<apellidos></apellidos>
+	<razonSocial></razonSocial>
+	<direccion></direccion>
+	<ciudad></ciudad>
+	<canal></canal>
+	<numLineaHE></numLineaHE>
+	<root></root>
+	<valido></valido>
+	<imsi></imsi>
+<tiempoUltimoCaptcha></tiempoUltimoCaptcha>
+	<tokenApp></tokenApp>
+	<lineaApp></lineaApp>
+    <idTransaccionUnico></idTransaccionUnico>
+	<lineaOriginal></lineaOriginal>
+	<lineaOrigenPlanPrepago></lineaOrigenPlanPrepago>
+	<lineaOrigenPlanTMCode></lineaOrigenPlanTMCode>
+	<flagRecarga></flagRecarga>
+	<admin></admin>
+	<PivotRptaConsulta></PivotRptaConsulta>
+	<codigoBloqueo></codigoBloqueo>
+	<csIdPub></csIdPub>
+</datosLinea>]]></CacheKey>
+<CacheValue><datosLinea><codCliente />
+<contractNumber />
+<custCode />
+<customerStatus />
+<descTipoDoc />
+<descripcionPlan />
+<emailUsuarioAnonimo />
+<emailUsuarioClaro />
+<idCustomerAccount />
+<idUsuarioClaro />
+<numDocUsuarioClaro />
+<idProductoServicio />
+<numLinea />
+<origen />
+<tipoCliente />
+<plan />
+<tipoDoc />
+<tipoDocUsuarioClaro />
+<tipoLinea />
+<tipoPermiso />
+<autenticado />
+<fuenteIngreso />
+<idTransaccion />
+<idCuenta />
+<idRecibo />
+<numDoc />
+<wsIp />
+<desPlanTarifario />
+<codigoPlanTarifario />
+<codigoPlanComercial />
+<emailNotificacion />
+<nombres />
+<apellidos />
+<razonSocial />
+<direccion />
+<ciudad />
+<canal />
+<numLineaHE />
+<root />
+<valido />
+<imsi />
+<tiempoUltimoCaptcha />
+<tokenApp />
+<lineaApp />
+<idTransaccionUnico />
+<lineaOriginal />
+<lineaOrigenPlanPrepago />
+<lineaOrigenPlanTMCode />
+<flagRecarga />
+<admin />
+<PivotRptaConsulta />
+<codigoBloqueo />
+<csIdPub />
+</datosLinea>
+</CacheValue>
+</CacheEntry>
+<CacheEntry><CacheKey><![CDATA[$Child$var_contadorRequest$<contadorSession>
+	<idSession></idSession>
+	<nroIntentos></nroIntentos>
+</contadorSession>]]></CacheKey>
+<CacheValue><contadorSession><idSession />
+<nroIntentos />
+</contadorSession>
+</CacheValue>
+</CacheEntry>
+</CacheMap>
+</BuilderCall>
+<BuilderCall id="bc82"><BuilderDefID>com.bowstreet.builders.webapp.LinkedJavaObjectBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="PersistChoice">0</Input>
+<Input name="Extend">false</Input>
+<Input name="TargetPhase">Construction</Input>
+<Input name="Name">ljo_validaciones</Input>
+<Input name="ClassName">com.claro.services.Validaciones</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc88"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_confirmarAdelanto</Input>
+<Input name="TargetOperation">ljo_validaciones.confirmarAdelanto</Input>
+<Input name="Name">so_confirmarAdelanto</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc81"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">None</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">true</Input>
+<Input name="ResultStructureHandling">None</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><Fields />
+</Input>
+<Input name="OperationName">so_onComprasPagosRequest</Input>
+<Input name="TargetOperation">ljo_comprasypagos.onComprasPagosRequest</Input>
+<Input name="Name">so_onComprasPagosRequest</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc91"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_mantenimientoFavoritos</Input>
+<Input name="TargetOperation">ljo_comprasypagos.mantenimientoFavoritos</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_mantenimientoFavoritos</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc90"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+<Field><Name>arg2</Name>
+<Type>string</Type>
+<Value>${Arguments/comentario}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_registrarLogSP</Input>
+<Input name="TargetOperation">ljo_comprasypagos.registrarLogSP</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_registrarLogSP</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc93"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_registrarRecargaTC</Input>
+<Input name="TargetOperation">ljo_comprasypagos.registrarRecargaTC</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="Name">so_registrarRecargaTC</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc97"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_finalizarRecargaTC</Input>
+<Input name="TargetOperation">ljo_comprasypagos.finalizarRecargaTC</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="Name">so_finalizarRecargaTC</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc98"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_validarDegradacion</Input>
+<Input name="TargetOperation">ljo_comprasypagos.validarDegradacion</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="Name">so_validarDegradacion</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc95"><BuilderDefID>com.bowstreet.builders.webapp.ServiceOperationBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="InputStructureHandling">Specify</Input>
+<Input name="InputAllowStructureEdit">false</Input>
+<Input name="InputAutomaticMapping">false</Input>
+<Input name="ResultStructureHandling">Specify</Input>
+<Input name="ResultAllowStructureEdit">false</Input>
+<Input name="ResultAutomaticMapping">true</Input>
+<Input name="EnableCaching">false</Input>
+<Input name="CachingTimeout">3600</Input>
+<Input name="PreExecuteEventEnabled">disabled</Input>
+<Input name="PostExecuteEventEnabled">disabled</Input>
+<Input name="PagedDataResource">Default</Input>
+<Input name="DataService">sd_ComprasYPagos</Input>
+<Input name="ResultMappingTable"><Fields />
+</Input>
+<Input name="InputMappingTable"><top><Field><Name>arg1</Name>
+<Type>string</Type>
+<Value>${Arguments/requestJson}</Value>
+</Field>
+</top>
+</Input>
+<Input name="OperationName">so_obtenerSaldo</Input>
+<Input name="TargetOperation">ljo_comprasypagos.obtenerSaldo</Input>
+<Input name="ResultSchema">sch_Comun/comunResponseType</Input>
+<Input name="InputSchema">sch_Comun/inputRestRequest</Input>
+<Input name="Name">so_obtenerSaldo</Input>
+</Inputs>
+</BuilderCall>
+</BuilderCallList>
+<Properties><Contained>false</Contained>
+</Properties>
+<Dependencies><Dependency type="File">WEB-INF/schemas/Comun.xsd</Dependency>
+<Dependency type="Class">com.claro.services.NotificacionesCompras</Dependency>
+<Dependency type="Class">com.claro.services.ComprasyPagos</Dependency>
+<Dependency type="Class">com.claro.services.ConsultasCompras</Dependency>
+<Dependency type="Class">com.claro.util.Sessiones</Dependency>
+<Dependency type="Model">VariableSesion</Dependency>
+<Dependency type="Class">com.claro.services.Validaciones</Dependency>
+</Dependencies>
+<ExternalProperties><ExternalProperty id="Service2Enabled">true</ExternalProperty>
+</ExternalProperties>
+</Model>

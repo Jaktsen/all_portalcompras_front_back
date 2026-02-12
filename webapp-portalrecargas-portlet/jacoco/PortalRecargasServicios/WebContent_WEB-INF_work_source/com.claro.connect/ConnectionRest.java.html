@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>ConnectionRest.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.connect</a> &gt; <span class="el_source">ConnectionRest.java</span></div><h1>ConnectionRest.java</h1><pre class="source lang-java linenums">package com.claro.connect;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.InetAddress;
+import java.net.URL;
+import java.text.SimpleDateFormat;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import org.apache.log4j.Logger;
+import com.bowstreet.util.IXml;
+import com.bowstreet.util.JSONUtil;
+import com.bowstreet.webapp.WebAppAccess;
+import com.claro.services.ComprasyPagos;
+import com.claro.util.Constantes;
+import com.claro.util.Utilitarios;
+import com.claro.util.Utils;
+import com.claro.util.VariablesWas;
+
+<span class="nc" id="L27">public class ConnectionRest extends ComprasyPagos {</span>
+
+  /**
+	 * 
+	 */
+<span class="nc" id="L32">  private Utils utils = new Utils();</span>
+  private static final long serialVersionUID = 1L;
+<span class="nc" id="L34">  private static final Logger log = Logger.getLogger(ConnectionRest.class);</span>
+
+  public IXml connectRestCliente(URL url, String input, String metodo,
+	  WebAppAccess webAppAccess) {
+<span class="nc" id="L38">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess, metodo);</span>
+<span class="nc" id="L39">	log.info(mensajeLog + &quot;3.1 Inicio &quot; + metodo);</span>
+<span class="nc" id="L40">	IXml result = null;</span>
+<span class="nc" id="L41">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L42">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L43">	HttpURLConnection conn = null;</span>
+<span class="nc" id="L44">	BufferedReader bufferedReader = null;</span>
+	try {
+<span class="nc" id="L46">	  log.info(mensajeLog + &quot;3.2 url de conexion &quot; + url);</span>
+<span class="nc" id="L47">	  conn = (HttpURLConnection) url.openConnection();</span>
+<span class="nc" id="L48">	  conn.setDoOutput(true);</span>
+<span class="nc" id="L49">	  conn.setRequestMethod(Constantes.HEADER_POST);</span>
+<span class="nc" id="L50">	  conn.setRequestProperty(Constantes.HEADER_CONTENT_TYPE,</span>
+<span class="nc" id="L51">		  Constantes.VALOR_CONTENT_TYPE_HEADER);</span>
+<span class="nc" id="L52">	  String idTransaccionSession = datosSession.findElement(</span>
+<span class="nc" id="L53">		  Constantes.SES_ID_TRANSACCION).getText();</span>
+<span class="nc" id="L54">	  String autorizationWas = VariablesWas.getConstanteAutorization();</span>
+<span class="nc" id="L55">	  conn.setRequestProperty(Constantes.HEADER_AUTORIZACION, autorizationWas);</span>
+<span class="nc" id="L56">	  conn.setRequestProperty(Constantes.HEADER_ID_TRANSACCION,</span>
+<span class="nc" id="L57">		  idTransaccionSession);</span>
+
+<span class="nc" id="L59">	  if (Arrays.asList(Constantes.METHOD_NAMES_OBTENER_TIPO_CLIENTE).contains(</span>
+<span class="nc bnc" id="L60" title="All 2 branches missed.">		  metodo)) {</span>
+<span class="nc" id="L61">		conn.setRequestProperty(Constantes.USERID,</span>
+<span class="nc" id="L62">		    Constantes.USERID_OBTENER_TIPO_CLIENTE);</span>
+<span class="nc" id="L63">		conn.setRequestProperty(Constantes.TIMESTAMP, new SimpleDateFormat(</span>
+<span class="nc" id="L64">		    Constantes.PC_DATETIME_FORMAT).format(new Date()));</span>
+	  }
+<span class="nc" id="L66">	  log.info(mensajeLog + &quot;3.2.5 headers &quot;);</span>
+<span class="nc" id="L67">	  Map&lt;String, List&lt;String&gt;&gt; requestProperties = conn.getRequestProperties();</span>
+<span class="nc bnc" id="L68" title="All 2 branches missed.">	  for (Map.Entry&lt;String, List&lt;String&gt;&gt; entry : requestProperties.entrySet()) {</span>
+<span class="nc" id="L69">		log.info(mensajeLog + &quot; HTTP HEADER [&quot; + entry.getKey() + &quot;]&quot;);</span>
+<span class="nc" id="L70">		List&lt;String&gt; values = entry.getValue();</span>
+<span class="nc bnc" id="L71" title="All 2 branches missed.">		for (String value : values) {</span>
+<span class="nc" id="L72">		  log.info(mensajeLog + &quot; HTTP HEADER VALUE [&quot; + value + &quot;]&quot;);</span>
+		}
+<span class="nc" id="L74">		log.info(mensajeLog + &quot; HTTP HEADER END [&quot; + entry.getKey() + &quot;]&quot;);</span>
+	  }
+
+<span class="nc" id="L77">	  log.info(mensajeLog + &quot;3.3 inputRequest &quot; + input);</span>
+<span class="nc" id="L78">	  OutputStream os = conn.getOutputStream();</span>
+<span class="nc" id="L79">	  os.write(input.getBytes(&quot;UTF-8&quot;));</span>
+<span class="nc" id="L80">	  os.flush();</span>
+<span class="nc" id="L81">	  bufferedReader = new BufferedReader(new InputStreamReader(</span>
+<span class="nc" id="L82">		  conn.getInputStream(), &quot;UTF-8&quot;));</span>
+	  String output;
+<span class="nc" id="L84">	  String resultado = &quot;&quot;;</span>
+<span class="nc bnc" id="L85" title="All 2 branches missed.">	  while ((output = bufferedReader.readLine()) != null) {</span>
+<span class="nc" id="L86">		resultado += output;</span>
+	  }
+<span class="nc" id="L88">	  conn.disconnect();</span>
+<span class="nc" id="L89">	  log.info(mensajeLog + &quot;3.4 resultado json &quot; + resultado);</span>
+<span class="nc" id="L90">	  result = JSONUtil.json2Xml(resultado);</span>
+<span class="nc" id="L91">	} catch (Exception e) {</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">	  if (conn != null) {</span>
+<span class="nc" id="L93">		InputStream is = conn.getErrorStream();</span>
+<span class="nc bnc" id="L94" title="All 2 branches missed.">		if (is != null) {</span>
+<span class="nc" id="L95">		  BufferedReader bf = null;</span>
+		  try {
+<span class="nc" id="L97">			bf = new BufferedReader(new InputStreamReader(is, &quot;UTF-8&quot;));</span>
+			String output;
+<span class="nc" id="L99">			StringBuilder resultado = new StringBuilder();</span>
+<span class="nc bnc" id="L100" title="All 2 branches missed.">			while ((output = bf.readLine()) != null) {</span>
+<span class="nc" id="L101">			  resultado.append(output);</span>
+			}
+<span class="nc" id="L103">			log.error(&quot;Error response: &quot; + resultado);</span>
+<span class="nc" id="L104">		  } catch (Exception e2) {</span>
+<span class="nc" id="L105">			log.error(&quot;Error al obtener stream de error: &quot;, e2);</span>
+		  } finally {
+<span class="nc bnc" id="L107" title="All 2 branches missed.">			if (bf != null) {</span>
+			  try {
+<span class="nc" id="L109">				bf.close();</span>
+<span class="nc" id="L110">			  } catch (IOException e3) {</span>
+<span class="nc" id="L111">				log.error(&quot;Error al cerrar el stream de error: &quot;, e3);</span>
+			  }
+			}
+		  }
+		}
+	  }
+<span class="nc" id="L117">	  log.error(mensajeLog + &quot;error connectRest: &quot;, e);</span>
+<span class="nc" id="L118">	  result = Utilitarios.setearErrorGeneral(webAppAccess, metodo);</span>
+	} finally {
+<span class="nc bnc" id="L120" title="All 2 branches missed.">	  if (bufferedReader != null) {</span>
+		try {
+<span class="nc" id="L122">		  bufferedReader.close();</span>
+<span class="nc" id="L123">		} catch (IOException e) {</span>
+<span class="nc" id="L124">		  log.error(&quot;Error al cerrar el stream de entrada: &quot;, e);</span>
+		}
+	  }
+<span class="nc bnc" id="L127" title="All 2 branches missed.">	  if (conn != null)</span>
+<span class="nc" id="L128">		conn.disconnect();</span>
+	}
+<span class="nc" id="L130">	return result;</span>
+
+  }
+
+  public IXml connectRest(URL url, String input, String metodo,
+	  WebAppAccess webAppAccess) {
+<span class="nc" id="L136">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess, metodo);</span>
+<span class="nc" id="L137">	log.info(mensajeLog + &quot;3.1 Inicio &quot; + metodo);</span>
+
+<span class="nc" id="L139">	IXml result = null;</span>
+<span class="nc" id="L140">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L141">	    Constantes.VAR_DATOS_SESION);</span>
+	InetAddress ip;
+
+<span class="nc" id="L144">	HttpURLConnection conn = null;</span>
+<span class="nc" id="L145">	BufferedReader bufferedReader = null;</span>
+
+	try {
+<span class="nc" id="L148">	  log.info(mensajeLog + &quot;3.2 url de conexion &quot; + url);</span>
+<span class="nc" id="L149">	  conn = (HttpURLConnection) url.openConnection();</span>
+<span class="nc" id="L150">	  conn.setDoOutput(true);</span>
+<span class="nc" id="L151">	  conn.setRequestMethod(Constantes.HEADER_POST);</span>
+<span class="nc" id="L152">	  conn.setRequestProperty(Constantes.HEADER_CONTENT_TYPE,</span>
+<span class="nc" id="L153">		  Constantes.VALOR_CONTENT_TYPE_HEADER);</span>
+<span class="nc" id="L154">	  String idTransaccionSession = datosSession.findElement(</span>
+<span class="nc" id="L155">		  Constantes.SES_ID_TRANSACCION).getText();</span>
+<span class="nc" id="L156">	  String fechaHeader = new SimpleDateFormat(&quot;yyyy-MM-dd'T'HH:mm:ssZ&quot;)</span>
+<span class="nc" id="L157">		  .format(new Date());</span>
+<span class="nc" id="L158">	  String autorizationPortalWas = &quot;&quot;;</span>
+
+<span class="nc bnc" id="L160" title="All 2 branches missed.">	  if (metodo.equals(&quot;obtenerTipoClienteNoAutenticado&quot;)</span>
+<span class="nc bnc" id="L161" title="All 2 branches missed.">		  || metodo.equals(&quot;obtenerTipoCliente&quot;)) {</span>
+<span class="nc" id="L162">		autorizationPortalWas = &quot;Basic dXNybWljbGFyb2FwcDpKWVVTREdGJDREODlk&quot;;</span>
+<span class="nc bnc" id="L163" title="All 2 branches missed.">	  } else if (metodo.equals(Constantes.HEADER_OPERACION_REG_RECARGA_TC)</span>
+<span class="nc bnc" id="L164" title="All 2 branches missed.">		  || metodo.equals(Constantes.HEADER_OPERACION_FIN_RECARGA_TC)) {</span>
+<span class="nc" id="L165">		autorizationPortalWas = VariablesWas</span>
+<span class="nc" id="L166">		    .getConstanteAutorizationPortalRecarga();</span>
+<span class="nc" id="L167">	  } else {</span>
+<span class="nc" id="L168">		autorizationPortalWas = VariablesWas.getConstanteAutorizationPortal();</span>
+	  }
+
+<span class="nc" id="L171">	  conn.setRequestProperty(Constantes.HEADER_AUTORIZACION,</span>
+<span class="nc" id="L172">		  autorizationPortalWas);</span>
+<span class="nc" id="L173">	  conn.setRequestProperty(Constantes.HEADER_ID_TRANSACCION,</span>
+<span class="nc" id="L174">		  idTransaccionSession);</span>
+
+	  try {
+<span class="nc" id="L177">		String sessionId = utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L178">		    Constantes.SES_ID_TRANSACCION_UNICO);</span>
+<span class="nc" id="L179">		conn.setRequestProperty(Constantes.HEADER_SESSION_ID, sessionId);</span>
+<span class="nc" id="L180">	  } catch (Exception e) {</span>
+<span class="nc" id="L181">		log.error(&quot;Ocurrio error controlado enviando HTTP header idSesion &quot;);</span>
+	  }
+
+<span class="nc" id="L184">	  ip = InetAddress.getLocalHost();</span>
+<span class="nc" id="L185">	  conn.setRequestProperty(Constantes.HEADER_MSGID, ip.getHostAddress()</span>
+<span class="nc" id="L186">		  .toString());</span>
+<span class="nc" id="L187">	  conn.setRequestProperty(Constantes.HEADER_TIME, fechaHeader);</span>
+<span class="nc" id="L188">	  conn.setRequestProperty(Constantes.HEADER_USER_ID, datosSession</span>
+<span class="nc" id="L189">		  .findElement(Constantes.SES_CANAL).getText());</span>
+<span class="nc" id="L190">	  log.info(&quot;--------------------------CANAL DE PROCEDENCIA -------------------------------: &quot;</span>
+<span class="nc" id="L191">		  + datosSession.findElement(Constantes.SES_CANAL).getText());</span>
+<span class="nc" id="L192">	  conn.setRequestProperty(Constantes.HEADER_ACCEPT,</span>
+<span class="nc" id="L193">		  Constantes.VALOR_CONTENT_TYPE);</span>
+<span class="nc" id="L194">	  log.info(mensajeLog + &quot;3.3 inputRequest &quot; + input);</span>
+<span class="nc" id="L195">	  OutputStream os = conn.getOutputStream();</span>
+<span class="nc" id="L196">	  os.write(input.getBytes(&quot;UTF-8&quot;));</span>
+<span class="nc" id="L197">	  os.flush();</span>
+<span class="nc" id="L198">	  bufferedReader = new BufferedReader(new InputStreamReader(</span>
+<span class="nc" id="L199">		  conn.getInputStream(), &quot;UTF-8&quot;));</span>
+	  String output;
+<span class="nc" id="L201">	  String resultado = &quot;&quot;;</span>
+<span class="nc bnc" id="L202" title="All 2 branches missed.">	  while ((output = bufferedReader.readLine()) != null) {</span>
+<span class="nc" id="L203">		resultado += output;</span>
+	  }
+<span class="nc" id="L205">	  log.info(mensajeLog + &quot;3.4 resultado json &quot; + resultado);</span>
+<span class="nc" id="L206">	  result = JSONUtil.json2Xml(resultado);</span>
+
+<span class="nc" id="L208">	} catch (Exception e) {</span>
+<span class="nc bnc" id="L209" title="All 2 branches missed.">	  if (conn != null) {</span>
+<span class="nc" id="L210">		InputStream is = conn.getErrorStream();</span>
+<span class="nc bnc" id="L211" title="All 2 branches missed.">		if (is != null) {</span>
+<span class="nc" id="L212">		  BufferedReader bf = null;</span>
+		  try {
+<span class="nc" id="L214">			bf = new BufferedReader(new InputStreamReader(is, &quot;UTF-8&quot;));</span>
+			String output;
+<span class="nc" id="L216">			StringBuilder resultado = new StringBuilder();</span>
+<span class="nc bnc" id="L217" title="All 2 branches missed.">			while ((output = bf.readLine()) != null) {</span>
+<span class="nc" id="L218">			  resultado.append(output);</span>
+			}
+<span class="nc" id="L220">			log.error(&quot;Error response: &quot; + resultado);</span>
+<span class="nc" id="L221">		  } catch (Exception e2) {</span>
+<span class="nc" id="L222">			log.error(&quot;Error al obtener stream de error: &quot;, e2);</span>
+		  } finally {
+<span class="nc bnc" id="L224" title="All 2 branches missed.">			if (bf != null) {</span>
+			  try {
+<span class="nc" id="L226">				bf.close();</span>
+<span class="nc" id="L227">			  } catch (IOException e3) {</span>
+<span class="nc" id="L228">				log.error(&quot;Error al cerrar el stream de error: &quot;, e3);</span>
+			  }
+			}
+		  }
+		}
+	  }
+<span class="nc" id="L234">	  log.error(mensajeLog + &quot;error connectRest: &quot;, e);</span>
+<span class="nc" id="L235">	  result = Utilitarios.setearErrorGeneral(webAppAccess, metodo);</span>
+	} finally {
+<span class="nc bnc" id="L237" title="All 2 branches missed.">	  if (bufferedReader != null) {</span>
+		try {
+<span class="nc" id="L239">		  bufferedReader.close();</span>
+<span class="nc" id="L240">		} catch (IOException e) {</span>
+<span class="nc" id="L241">		  log.error(&quot;Error al cerrar el stream de entrada: &quot;, e);</span>
+		}
+	  }
+<span class="nc bnc" id="L244" title="All 2 branches missed.">	  if (conn != null)</span>
+<span class="nc" id="L245">		conn.disconnect();</span>
+	}
+<span class="nc" id="L247">	return result;</span>
+
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>VariablesWas.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.util</a> &gt; <span class="el_source">VariablesWas.java</span></div><h1>VariablesWas.java</h1><pre class="source lang-java linenums">package com.claro.util;
+
+import java.io.Serializable;
+
+import javax.naming.Context;
+import javax.naming.InitialContext;
+import javax.naming.NamingException;
+
+import org.apache.log4j.Logger;
+
+import com.claro.pe.Propiedades;
+
+<span class="nc" id="L13">public class VariablesWas implements Serializable {</span>
+
+  /**
+   * jllopez
+   */
+  private static final long serialVersionUID = 1L;
+<span class="fc" id="L19">  private static final Logger LOG = Logger.getLogger(VariablesWas.class);</span>
+
+  private static final String RUTA_DATA_SOURCE = &quot;rep/dev/Generalmiclaro&quot;;
+  // private static final String RUTA_DATA_SOURCE = &quot;rep/PortalCompras&quot;;
+
+<span class="fc" id="L24">  private static String URL_IDENTICAR_USUARIO = &quot;com.claro.endpoint.identificarUsuario&quot;;</span>
+<span class="fc" id="L25">  private static String URL_OBTENER_DATOS_LINEA = &quot;com.claro.endpoint.datoslinea&quot;;</span>
+<span class="fc" id="L26">  private static String URL_VALIDAR_DEGRADACION = &quot;com.claro.endpoint.validardegradacion&quot;;</span>
+<span class="fc" id="L27">  private static String URL_OBTENER_SALDO = &quot;com.claro.endpoint.obtenersaldo&quot;;</span>
+<span class="fc" id="L28">  private static String URL_OBTENER_CREDITO_SALDO_PRODUCTO = &quot;com.claro.endpoint.creditosaldo&quot;;</span>
+<span class="fc" id="L29">  private static String URL_OBTENER_CATEGORIAS = &quot;com.claro.endpoint.categorias&quot;;</span>
+<span class="fc" id="L30">  private static String URL_OBTENER_CATEGORIAS_X_PRODUCTO = &quot;com.claro.endpoint.categoriasxproducto&quot;;</span>
+<span class="fc" id="L31">  private static String URL_OBTENER_OFERTAS_X_CATEGORIA = &quot;com.claro.endpoint.productos&quot;;</span>
+<span class="fc" id="L32">  private static String URL_OBTENER_METODO_PAGOS = &quot;com.claro.endpoint.metodospagos&quot;;</span>
+<span class="fc" id="L33">  private static String URL_PAGAR_PRODUCTO_COMPRA = &quot;com.claro.endpoint.pagarcompra&quot;;</span>
+<span class="fc" id="L34">  private static String URL_INICIO_TRANSACCION_TC_TD = &quot;com.claro.endpoint.iniciotransaccion&quot;;</span>
+<span class="fc" id="L35">  private static String URL_FIN_TRANSACCION_TC_TC = &quot;com.claro.endpoint.fintransaccion&quot;;</span>
+<span class="fc" id="L36">  private static String URL_VALIDAR_COMPRA_ROAMING = &quot;com.claro.endpoint.validarcompra&quot;;</span>
+<span class="fc" id="L37">  private static String URL_ENVIAR_TOKEN = &quot;com.claro.endpoint.enviartoken&quot;;</span>
+<span class="fc" id="L38">  private static String URL_VALIDAR_TOKEN = &quot;com.claro.endpoint.validartoken&quot;;</span>
+<span class="fc" id="L39">  private static String URL_VALIDAR_LDAP = &quot;com.claro.endpoint.validarldap&quot;;</span>
+<span class="fc" id="L40">  private static String URL_VALIDAR_USUARIO_BLOQUEADO = &quot;com.claro.endpoint.usubloqueado&quot;;</span>
+<span class="fc" id="L41">  private static String URL_VALIDAR_LINEA_COMPRA = &quot;com.claro.endpoint.lineacompra&quot;;</span>
+<span class="fc" id="L42">  private static String URL_VALIDAR_ROAMING_ACTIVO = &quot;com.claro.endpoint.roaming&quot;;</span>
+<span class="fc" id="L43">  private static String URL_ENVIAR_NOTIFICACIONES = &quot;com.claro.endpoint.enviarnotificaciones&quot;;</span>
+<span class="fc" id="L44">  private static String URL_OBTENER_ULTIMA_RECARGA = &quot;com.claro.endpoint.ultimarecarga&quot;;</span>
+<span class="fc" id="L45">  private static String URL_CONFIRMAR_ADELANTO = &quot;com.claro.endpoint.confirmaradelanto&quot;;</span>
+<span class="fc" id="L46">  private static String URL_MANTENIMIENTO_FAVORITOS = &quot;com.claro.endpoint.favoritos&quot;;</span>
+
+<span class="fc" id="L48">  private static String CONSTANTE_AUTORIZATION = &quot;com.claro.endpoint.autorization&quot;;</span>
+<span class="fc" id="L49">  private static String CONSTANTE_AUTORIZATION_PORTAL = &quot;com.claro.endpoint.autorizationportal&quot;;</span>
+<span class="fc" id="L50">  private static String CONSTANTE_VALIDAR_CAPCHA = &quot;com.claro.compras.conf.captcha.active&quot;;</span>
+<span class="fc" id="L51">  private static String CONSTANTE_CANALES = &quot;com.claro.endpoint.canales&quot;;</span>
+<span class="fc" id="L52">  private static String CONSTANTE_CANAL = &quot;com.claro.endpoint.canal&quot;;</span>
+<span class="fc" id="L53">  private static String CONSTANTE_CANAL_MICLAROWEB = &quot;com.claro.endpoint.canal.miclaroweb&quot;;</span>
+
+<span class="fc" id="L55">  private static String CONSTANTE_CANAL_CORPORATIVO = &quot;com.claro.endpoint.canal.miclaroweb.corporativo&quot;;</span>
+
+  // Integracion corporativo
+<span class="fc" id="L58">  private static String[] CONSTANTE_CANALES_DEFAULT = { &quot;1&quot;, &quot;2&quot;, &quot;3&quot;, &quot;4&quot;,</span>
+<span class="fc" id="L59">	  &quot;5&quot;, &quot;6&quot;, &quot;7&quot;, &quot;8&quot;, &quot;9&quot; };</span>
+
+<span class="fc" id="L61">  private static String CONSTANTE_ADMIN = &quot;0&quot;;</span>
+
+<span class="fc" id="L63">  private static String CONSTANTE_ENCRYPTION_KEY = &quot;com.claro.key.encript.pc&quot;;</span>
+<span class="fc" id="L64">  private static String CONSTANTE_CODIGO_PORTAL = &quot;com.claro.compras.motorpagos.codigo_portal&quot;;</span>
+
+  private static final String CONSTANTE_ENV_DEV = &quot;com.claro.env.dev&quot;;
+  private static final String CONSTANTE_PIVOT_URL = &quot;com.claro.endpoint.queryPivot&quot;;
+  private static final String CONSTANTE_ENCRYPTION_KEY_MICLAROAPP = &quot;com.claro.key.encript.miclaroapp&quot;;
+  private static final String CONSTANTE_ENCRYPTION_KEY_MCWMASIVO = &quot;com.claro.key.encrypt.mcwmasivo&quot;;
+  private static final String CONSTANTE_ENCRYPTION_KEY_MCWCORPORATIVO = &quot;com.claro.key.encrypt.mcwcorporativo&quot;;
+  private static final String CONSTANTE_CBIO_CONSULTARLINEACUENTA_TIPOCONSULTA = &quot;com.claro.endpoint.consultarLineaCuenta.tipoConsulta&quot;;
+  private static final String TIPOCONSULTA_CBIO_DEFAULT_VALUE = &quot;10&quot;;
+
+<span class="fc" id="L74">  public static String CONSTANTE_PIVOT_URL_DEFAULT_VALUE = Constantes.VALOR_VACIO;</span>
+
+<span class="fc" id="L76">  private static String URL_REGISTRAR_RECARGA_TC = &quot;com.claro.endpoint.registra.recarga.tc&quot;;</span>
+<span class="fc" id="L77">  private static String URL_FINALIZAR_RECARGA_TC = &quot;com.claro.endpoint.finalizar.recarga.tc&quot;;</span>
+
+<span class="fc" id="L79">  private static String CONSTANTE_AUTORIZATION_PORTAL_RECARGA = &quot;com.claro.endpoint.autorizationportal.recarga&quot;;</span>
+
+  public static String getProperty(String propName) throws NamingException {
+<span class="fc" id="L82">	Context varContext = new InitialContext();</span>
+<span class="pc" id="L83">	Propiedades varPropiedades = (Propiedades) varContext</span>
+<span class="nc" id="L84">	    .lookup(RUTA_DATA_SOURCE);</span>
+<span class="nc" id="L85">	String varHost = (String) varPropiedades.getAttribute(propName);</span>
+<span class="nc" id="L86">	return varHost;</span>
+  }
+
+  public static String getCodigoPortalMotorPagos() throws NamingException {
+<span class="nc" id="L90">	return getProperty(CONSTANTE_CODIGO_PORTAL);</span>
+  }
+
+  public static String getURLIdentificarUsuario() throws NamingException {
+<span class="nc" id="L94">	return getProperty(URL_IDENTICAR_USUARIO);</span>
+  }
+
+  public static String getURLObtenerDatosLinea() throws NamingException {
+<span class="nc" id="L98">	return getProperty(URL_OBTENER_DATOS_LINEA);</span>
+  }
+
+  public static String getURLValidarDegradacion() throws NamingException {
+<span class="nc" id="L102">	return getProperty(URL_VALIDAR_DEGRADACION);</span>
+  }
+
+  public static String getURLObtenerSaldo() throws NamingException {
+<span class="nc" id="L106">	return getProperty(URL_OBTENER_SALDO);</span>
+  }
+
+  public static String getURLConfirmarAdelanto() throws NamingException {
+<span class="nc" id="L110">	return getProperty(URL_CONFIRMAR_ADELANTO);</span>
+  }
+
+  public static String getURLObtenerCreditoSaldo() throws NamingException {
+<span class="nc" id="L114">	return getProperty(URL_OBTENER_CREDITO_SALDO_PRODUCTO);</span>
+  }
+
+  public static String getURLObtenerCategorias() throws NamingException {
+<span class="nc" id="L118">	return getProperty(URL_OBTENER_CATEGORIAS);</span>
+  }
+
+  public static String getURLObtenerCategoriasXproducto()
+	  throws NamingException {
+<span class="nc" id="L123">	return getProperty(URL_OBTENER_CATEGORIAS_X_PRODUCTO);</span>
+  }
+
+  public static String getURLObtenerProductosxCategoria()
+	  throws NamingException {
+<span class="nc" id="L128">	return getProperty(URL_OBTENER_OFERTAS_X_CATEGORIA);</span>
+  }
+
+  public static String getURLObtenerMediosPago() throws NamingException {
+<span class="nc" id="L132">	return getProperty(URL_OBTENER_METODO_PAGOS);</span>
+  }
+
+  public static String getURLPagarProductoCompra() throws NamingException {
+<span class="nc" id="L136">	return getProperty(URL_PAGAR_PRODUCTO_COMPRA);</span>
+  }
+
+  public static String getURLInicioTransaccionTCTD() throws NamingException {
+<span class="nc" id="L140">	return getProperty(URL_INICIO_TRANSACCION_TC_TD);</span>
+  }
+
+  public static String getURLFinTransaccionTCTD() throws NamingException {
+<span class="nc" id="L144">	return getProperty(URL_FIN_TRANSACCION_TC_TC);</span>
+  }
+
+  public static String getURLValidarCompraRoaming() throws NamingException {
+<span class="nc" id="L148">	return getProperty(URL_VALIDAR_COMPRA_ROAMING);</span>
+  }
+
+  public static String getURLEnviarToken() throws NamingException {
+<span class="nc" id="L152">	return getProperty(URL_ENVIAR_TOKEN);</span>
+  }
+
+  public static String getURLValidarToken() throws NamingException {
+<span class="nc" id="L156">	return getProperty(URL_VALIDAR_TOKEN);</span>
+  }
+
+  public static String getURLValidarLDAP() throws NamingException {
+<span class="nc" id="L160">	return getProperty(URL_VALIDAR_LDAP);</span>
+  }
+
+  public static String getURLValidarUsuarioBloqueado() throws NamingException {
+<span class="nc" id="L164">	return getProperty(URL_VALIDAR_USUARIO_BLOQUEADO);</span>
+  }
+
+  public static String getURLValidarLineaCompra() throws NamingException {
+<span class="nc" id="L168">	return getProperty(URL_VALIDAR_LINEA_COMPRA);</span>
+  }
+
+  public static String getURLValidarRoamingActivo() throws NamingException {
+<span class="nc" id="L172">	return getProperty(URL_VALIDAR_ROAMING_ACTIVO);</span>
+  }
+
+  public static String getURLEnviarNotificaciones() throws NamingException {
+<span class="nc" id="L176">	return getProperty(URL_ENVIAR_NOTIFICACIONES);</span>
+  }
+
+  public static String getConstanteAutorization() throws NamingException {
+<span class="nc" id="L180">	return getProperty(CONSTANTE_AUTORIZATION);</span>
+  }
+
+  public static String getConstanteAutorizationPortal() throws NamingException {
+	try {
+<span class="nc" id="L185">	  return getProperty(CONSTANTE_AUTORIZATION_PORTAL);</span>
+<span class="nc" id="L186">	} catch (Exception e) {</span>
+<span class="nc" id="L187">	  return Constantes.VALOR_VACIO;</span>
+	}
+  }
+
+  public static String getURLObtenerUltimaRecarga() throws NamingException {
+<span class="nc" id="L192">	return getProperty(URL_OBTENER_ULTIMA_RECARGA);</span>
+  }
+
+  public static String getConstanteCapcha() throws NamingException {
+<span class="nc" id="L196">	return getProperty(CONSTANTE_VALIDAR_CAPCHA);</span>
+  }
+
+  public static String[] getConstanteCanales() {
+	try {
+<span class="nc" id="L201">	  String c = getProperty(CONSTANTE_CANALES);</span>
+<span class="nc" id="L202">	  LOG.info(CONSTANTE_CANALES + &quot;: &quot; + c);</span>
+<span class="nc bnc" id="L203" title="All 4 branches missed.">	  return c != null &amp;&amp; !c.trim().isEmpty() ? c.split(&quot;,&quot;)</span>
+<span class="nc" id="L204">		  : CONSTANTE_CANALES_DEFAULT;</span>
+<span class="nc" id="L205">	} catch (NamingException e) {</span>
+<span class="nc" id="L206">	  LOG.error(&quot;Error en varibles WAS: &quot;, e);</span>
+	}
+<span class="nc" id="L208">	return CONSTANTE_CANALES_DEFAULT;</span>
+  }
+
+  public static String getConstanteEncryptionKey() throws NamingException {
+<span class="nc" id="L212">	return getProperty(CONSTANTE_ENCRYPTION_KEY);</span>
+  }
+
+  public static String getConstanteCanal() throws NamingException {
+<span class="nc" id="L216">	return getProperty(CONSTANTE_CANAL);</span>
+  }
+
+  public static String getConstanteCanalMiClaroWeb() {
+	try {
+<span class="nc" id="L221">	  return getProperty(CONSTANTE_CANAL_MICLAROWEB);</span>
+<span class="nc" id="L222">	} catch (NamingException e) {</span>
+<span class="nc" id="L223">	  return null;</span>
+	}
+  }
+
+  public static String getConstanteCanalCorporativo() {
+	try {
+<span class="nc" id="L229">	  return getProperty(CONSTANTE_CANAL_CORPORATIVO);</span>
+<span class="nc" id="L230">	} catch (NamingException e) {</span>
+<span class="nc" id="L231">	  return null;</span>
+	}
+  }
+
+  public static String getConstanteEnvDev() {
+	try {
+<span class="nc" id="L237">	  return getProperty(CONSTANTE_ENV_DEV);</span>
+<span class="nc" id="L238">	} catch (NamingException ex) {</span>
+<span class="nc" id="L239">	  return null;</span>
+	}
+  }
+
+  public static String getConstanteEncryptionKeyMiClaroApp() {
+	try {
+<span class="nc" id="L245">	  return getProperty(CONSTANTE_ENCRYPTION_KEY_MICLAROAPP);</span>
+<span class="fc" id="L246">	} catch (NamingException ex) {</span>
+<span class="fc" id="L247">	  return null;</span>
+	}
+  }
+
+  public static String getConstanteEncryptionKeyMCWMasivo() {
+	try {
+<span class="nc" id="L253">	  return getProperty(CONSTANTE_ENCRYPTION_KEY_MCWMASIVO);</span>
+<span class="fc" id="L254">	} catch (NamingException ex) {</span>
+<span class="fc" id="L255">	  return null;</span>
+	}
+  }
+
+  public static String getCBIOTipoConsulta() {
+	try {
+<span class="nc" id="L261">	  return getProperty(CONSTANTE_CBIO_CONSULTARLINEACUENTA_TIPOCONSULTA)</span>
+<span class="nc" id="L262">		  .trim();</span>
+<span class="fc" id="L263">	} catch (Exception ex) {</span>
+<span class="fc" id="L264">	  return TIPOCONSULTA_CBIO_DEFAULT_VALUE;</span>
+	}
+  }
+
+  public static String getConstanteEncryptionKeyMCWCorporativo() {
+	try {
+<span class="nc" id="L270">	  return getProperty(CONSTANTE_ENCRYPTION_KEY_MCWCORPORATIVO);</span>
+<span class="fc" id="L271">	} catch (NamingException ex) {</span>
+<span class="fc" id="L272">	  return null;</span>
+	}
+  }
+
+  public static String getURLMantenimientoFavoritos() throws NamingException {
+<span class="nc" id="L277">	return getProperty(URL_MANTENIMIENTO_FAVORITOS);</span>
+  }
+
+  public static String getConstanteQueryPivotURL() {
+	try {
+<span class="nc" id="L282">	  return getProperty(CONSTANTE_PIVOT_URL);</span>
+<span class="fc" id="L283">	} catch (NamingException ex) {</span>
+<span class="fc" id="L284">	  return CONSTANTE_PIVOT_URL_DEFAULT_VALUE;</span>
+	}
+  }
+
+  public static String getConstanteAdmin() throws NamingException {
+<span class="nc" id="L289">	return getProperty(CONSTANTE_ADMIN);</span>
+  }
+
+  public static String getKeyPincode(String categoria, String logPrefix) {
+	try {
+<span class="nc" id="L294">	  String keyProperty = &quot;com.claro.pc.key.pincode.&quot; + categoria;</span>
+<span class="nc" id="L295">	  String keyPincode = getProperty(keyProperty);</span>
+<span class="nc" id="L296">	  LOG.info(logPrefix + &quot; keyProperty: &quot; + keyProperty);</span>
+<span class="nc" id="L297">	  return keyPincode;</span>
+<span class="nc" id="L298">	} catch (Exception e) {</span>
+<span class="nc" id="L299">	  return null;</span>
+	}
+  }
+
+  public static String getSaltPincode(String categoria, String logPrefix) {
+	try {
+<span class="nc" id="L305">	  String saltProperty = &quot;com.claro.pc.salt.pincode.&quot; + categoria;</span>
+<span class="nc" id="L306">	  String saltValue = getProperty(saltProperty);</span>
+<span class="nc" id="L307">	  LOG.info(logPrefix + &quot; buscando salt pincode: &quot; + saltProperty);</span>
+<span class="nc" id="L308">	  return saltValue;</span>
+<span class="nc" id="L309">	} catch (Exception e) {</span>
+<span class="nc" id="L310">	  return null;</span>
+	}
+  }
+
+  public static String getURLRegistraRecargaTC() throws NamingException {
+<span class="nc" id="L315">	return getProperty(URL_REGISTRAR_RECARGA_TC);</span>
+  }
+
+  public static String getURLfinalizarRecargaTC() throws NamingException {
+<span class="nc" id="L319">	return getProperty(URL_FINALIZAR_RECARGA_TC);</span>
+  }
+
+  public static String getConstanteAutorizationPortalRecarga()
+	  throws NamingException {
+	try {
+<span class="nc" id="L325">	  return getProperty(CONSTANTE_AUTORIZATION_PORTAL_RECARGA);</span>
+<span class="nc" id="L326">	} catch (Exception e) {</span>
+<span class="nc" id="L327">	  return Constantes.VALOR_VACIO;</span>
+	}
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

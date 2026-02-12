@@ -1,0 +1,295 @@
+<Model id="ComprasRoot"><BuilderCallList><BuilderCall id="bc2"><BuilderDefID>com.bowstreet.adapters.builders.PortletAdapterBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="PortletDefaultLocale">en</Input>
+<Input name="PortletAdditionalLocales">en</Input>
+<Input name="CustomEditPageType">None</Input>
+<Input name="CustomEditDefaultsPageType">None</Input>
+<Input name="CustomConfigurePageType">None</Input>
+<Input name="Name">pa_ComprasRoot</Input>
+<Input name="PortletTitle">WEF Root Compras</Input>
+<Input name="PortletShortTitle">WEF Root Compras</Input>
+<Input name="PortletDescription">Portlet para obtener Header</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc5"><BuilderDefID>com.bowstreet.builders.webapp.LinkedJavaObjectBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="PersistChoice">0</Input>
+<Input name="Extend">false</Input>
+<Input name="TargetPhase">Construction</Input>
+<Input name="Name">ljo_ComprasRoot</Input>
+<Input name="ClassName">com.claro.services.ComprasRoot</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc6"><BuilderDefID>com.bowstreet.builders.webapp.ActionListBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="ReturnType">void</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="Name">main</Input>
+<Input name="Actions"><Actions><Action><ActionType />
+<ActionName>ljo_ComprasRoot.afterCompras</ActionName>
+</Action>
+</Actions>
+</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc8"><BuilderDefID>com.bowstreet.builders.webapp.EventHandlerBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="UseInlineHandler">false</Input>
+<Input name="ReturnType">Object</Input>
+<Input name="EventName">System:OnRequest</Input>
+<Input name="Name">HandlePortletRequestEvent</Input>
+<Input name="ActionName">main</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc10"><BuilderDefID>com.bowstreet.builders.webapp.PageBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="PageData">&lt;html&gt;
+    &lt;body&gt;
+        &lt;form name="myForm" method="post"&gt;
+            
+            &lt;input type="hidden" name="urlredirect" id="urlredirect" /&gt;
+            &lt;span name="jsRedirect"&gt;&lt;/span&gt;
+            
+            &lt;div id="ip" style="display:none;"&gt;&lt;/div&gt;
+              
+        &lt;/form&gt;
+        	&lt;script&gt;
+				$( document ).ready(function() {
+					var urlredirect = document.getElementById('urlredirect').value;
+					window.location = urlredirect;
+				});
+			&lt;/script&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</Input>
+<Input name="AbsoluteURLs">false</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="ReplaceExisting">false</Input>
+<Input name="FullyParse">true</Input>
+<Input name="Name">ip_comprasRoot</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc12"><BuilderDefID>com.bowstreet.builders.webapp.VariableBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="GenerateSchema">false</Input>
+<Input name="PersistChoice">0</Input>
+<Input name="GenerateSampleData">false</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="CreateSampleData">Crear datos de ejemplo</Input>
+<Input name="Name">var_urlRedirect</Input>
+<Input name="Type">String</Input>
+<Input name="Value">/wps/portal/comprasclaro/</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc14"><BuilderDefID>com.bowstreet.builders.webapp.HiddenInputBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="Name">hdi_urlredirect</Input>
+<Input name="PageLocation"><SimplePageLocation><Page>ip_comprasRoot</Page>
+<NameSearch>urlredirect</NameSearch>
+</SimplePageLocation>
+</Input>
+<Input name="Value">${Variables/var_urlRedirect}</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc16"><BuilderDefID>com.bowstreet.builders.webapp.ImportedModelBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="UseParentProfile">false</Input>
+<Input name="ImportOnce">false</Input>
+<Input name="ProfileHandling">None</Input>
+<Input name="Name">im_variableSession</Input>
+<Input name="ModelName">VariableSesion</Input>
+<Input name="SetProfiledInputValues">false</Input>
+</Inputs>
+<CacheMap><CacheEntry><CacheKey><![CDATA[$Child$var_datosSession$<datosLinea>
+	<codCliente></codCliente>
+	<contractNumber></contractNumber>
+	<custCode></custCode>
+	<customerStatus></customerStatus>
+	<descTipoDoc></descTipoDoc>
+	<descripcionPlan></descripcionPlan>
+	<emailUsuarioAnonimo></emailUsuarioAnonimo>
+	<emailUsuarioClaro></emailUsuarioClaro>
+	<idCustomerAccount></idCustomerAccount>
+	<idUsuarioClaro></idUsuarioClaro>
+	<numDocUsuarioClaro></numDocUsuarioClaro>
+	<idProductoServicio></idProductoServicio>
+	<numLinea></numLinea>
+	<origen></origen>
+	<tipoCliente></tipoCliente>
+	<plan></plan>
+	<tipoDoc></tipoDoc>
+	<tipoDocUsuarioClaro></tipoDocUsuarioClaro>
+	<tipoLinea></tipoLinea>
+	<tipoPermiso></tipoPermiso>
+	<autenticado></autenticado>
+	<fuenteIngreso></fuenteIngreso>
+	<idTransaccion></idTransaccion>
+	<idCuenta></idCuenta>
+	<idRecibo></idRecibo>
+	<numDoc></numDoc>
+	<wsIp></wsIp>
+	<desPlanTarifario></desPlanTarifario>
+	<codigoPlanTarifario></codigoPlanTarifario>
+	<codigoPlanComercial></codigoPlanComercial>
+	<emailNotificacion></emailNotificacion>
+	<nombres></nombres>
+	<apellidos></apellidos>
+	<razonSocial></razonSocial>
+	<direccion></direccion>
+	<ciudad></ciudad>
+</datosLinea>]]></CacheKey>
+<CacheValue><datosLinea><codCliente />
+<contractNumber />
+<custCode />
+<customerStatus />
+<descTipoDoc />
+<descripcionPlan />
+<emailUsuarioAnonimo />
+<emailUsuarioClaro />
+<idCustomerAccount />
+<idUsuarioClaro />
+<numDocUsuarioClaro />
+<idProductoServicio />
+<numLinea />
+<origen />
+<tipoCliente />
+<plan />
+<tipoDoc />
+<tipoDocUsuarioClaro />
+<tipoLinea />
+<tipoPermiso />
+<autenticado />
+<fuenteIngreso />
+<idTransaccion />
+<idCuenta />
+<idRecibo />
+<numDoc />
+<wsIp />
+<desPlanTarifario />
+<codigoPlanTarifario />
+<codigoPlanComercial />
+<emailNotificacion />
+<nombres />
+<apellidos />
+<razonSocial />
+<direccion />
+<ciudad />
+</datosLinea>
+</CacheValue>
+</CacheEntry>
+<CacheEntry><CacheKey><![CDATA[$Child$var_datoSessionTemp$<datosLinea>
+	<codCliente></codCliente>
+	<contractNumber></contractNumber>
+	<custCode></custCode>
+	<customerStatus></customerStatus>
+	<descTipoDoc></descTipoDoc>
+	<descripcionPlan></descripcionPlan>
+	<emailUsuarioAnonimo></emailUsuarioAnonimo>
+	<emailUsuarioClaro></emailUsuarioClaro>
+	<idCustomerAccount></idCustomerAccount>
+	<idUsuarioClaro></idUsuarioClaro>
+	<numDocUsuarioClaro></numDocUsuarioClaro>
+	<idProductoServicio></idProductoServicio>
+	<numLinea></numLinea>
+	<origen></origen>
+	<tipoCliente></tipoCliente>
+	<plan></plan>
+	<tipoDoc></tipoDoc>
+	<tipoDocUsuarioClaro></tipoDocUsuarioClaro>
+	<tipoLinea></tipoLinea>
+	<tipoPermiso></tipoPermiso>
+	<autenticado></autenticado>
+	<fuenteIngreso></fuenteIngreso>
+	<idTransaccion></idTransaccion>
+	<idCuenta></idCuenta>
+	<idRecibo></idRecibo>
+	<numDoc></numDoc>
+	<wsIp></wsIp>
+	<desPlanTarifario></desPlanTarifario>
+	<codigoPlanTarifario></codigoPlanTarifario>
+	<codigoPlanComercial></codigoPlanComercial>
+	<emailNotificacion></emailNotificacion>
+	<nombres></nombres>
+	<apellidos></apellidos>
+	<razonSocial></razonSocial>
+	<direccion></direccion>
+	<ciudad></ciudad>
+</datosLinea>]]></CacheKey>
+<CacheValue><datosLinea><codCliente />
+<contractNumber />
+<custCode />
+<customerStatus />
+<descTipoDoc />
+<descripcionPlan />
+<emailUsuarioAnonimo />
+<emailUsuarioClaro />
+<idCustomerAccount />
+<idUsuarioClaro />
+<numDocUsuarioClaro />
+<idProductoServicio />
+<numLinea />
+<origen />
+<tipoCliente />
+<plan />
+<tipoDoc />
+<tipoDocUsuarioClaro />
+<tipoLinea />
+<tipoPermiso />
+<autenticado />
+<fuenteIngreso />
+<idTransaccion />
+<idCuenta />
+<idRecibo />
+<numDoc />
+<wsIp />
+<desPlanTarifario />
+<codigoPlanTarifario />
+<codigoPlanComercial />
+<emailNotificacion />
+<nombres />
+<apellidos />
+<razonSocial />
+<direccion />
+<ciudad />
+</datosLinea>
+</CacheValue>
+</CacheEntry>
+<CacheEntry><CacheKey><![CDATA[$Child$var_contadorRequest$<contadorSession>
+	<idSession></idSession>
+	<nroIntentos></nroIntentos>
+</contadorSession>]]></CacheKey>
+<CacheValue><contadorSession><idSession />
+<nroIntentos />
+</contadorSession>
+</CacheValue>
+</CacheEntry>
+</CacheMap>
+</BuilderCall>
+</BuilderCallList>
+<Properties><Contained>false</Contained>
+</Properties>
+<Dependencies><Dependency type="Class">com.claro.services.ComprasRoot</Dependency>
+<Dependency type="Model">VariableSesion</Dependency>
+</Dependencies>
+<ExternalProperties><ExternalProperty id="PortletModel">true</ExternalProperty>
+<ExternalProperty id="PortletName">pa_ComprasRoot</ExternalProperty>
+<ExternalProperty id="PortletTitle">WEF Root Compras</ExternalProperty>
+<ExternalProperty id="PortletShortTitle">WEF Root Compras</ExternalProperty>
+<ExternalProperty id="PortletDescription">Portlet para obtener Header</ExternalProperty>
+<ExternalProperty id="PortletDefaultLocale">en</ExternalProperty>
+<ExternalProperty id="PortletAdditionalLocales">en</ExternalProperty>
+<ExternalProperty id="TestPortalPage"></ExternalProperty>
+<ExternalProperty id="PortletModeEdit">false</ExternalProperty>
+<ExternalProperty id="PortletModeEditDefaults">false</ExternalProperty>
+<ExternalProperty id="PortletModeConfig">false</ExternalProperty>
+<ExternalProperty id="PortletModeHelp">false</ExternalProperty>
+</ExternalProperties>
+</Model>

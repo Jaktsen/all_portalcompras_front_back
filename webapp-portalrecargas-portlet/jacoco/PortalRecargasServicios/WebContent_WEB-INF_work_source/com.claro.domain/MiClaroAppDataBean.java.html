@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>MiClaroAppDataBean.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.domain</a> &gt; <span class="el_source">MiClaroAppDataBean.java</span></div><h1>MiClaroAppDataBean.java</h1><pre class="source lang-java linenums">package com.claro.domain;
+
+<span class="fc" id="L3">public class MiClaroAppDataBean {</span>
+  // M movil F fijo
+  private MiClaroAppLineTypes lineType;
+  // para fijos es customerID, para móviles es su línea móvil
+  private String identifier;
+  // 1 está logueado en miclaroapp, 0 no está logueado en miclaroapp
+  private boolean login;
+
+  // 1 es admin de corporativo (se le muestra el portal), 0 no es admin de
+  // corporativo (no deberia mostrarsele el portal)
+  private String admin;
+
+  public MiClaroAppLineTypes getLineType() {
+<span class="fc" id="L16">	return lineType;</span>
+  }
+
+  public void setLineType(MiClaroAppLineTypes lineType) {
+<span class="fc" id="L20">	this.lineType = lineType;</span>
+<span class="fc" id="L21">  }</span>
+
+  public boolean isLogin() {
+<span class="fc" id="L24">	return login;</span>
+  }
+
+  public void setLogin(boolean login) {
+<span class="fc" id="L28">	this.login = login;</span>
+<span class="fc" id="L29">  }</span>
+
+  public String getIdentifier() {
+<span class="fc" id="L32">	return identifier;</span>
+  }
+
+  public void setIdentifier(String identifier) {
+<span class="fc" id="L36">	this.identifier = identifier;</span>
+<span class="fc" id="L37">  }</span>
+
+  public String getAdmin() {
+<span class="fc" id="L40">	return admin;</span>
+  }
+
+  public void setAdmin(String admin) {
+<span class="fc" id="L44">	this.admin = admin;</span>
+<span class="fc" id="L45">  }</span>
+
+  @Override
+  public String toString() {
+<span class="fc" id="L49">	return &quot;MiClaroAppDataBean [lineType=&quot; + lineType + &quot;, identifier=&quot;</span>
+<span class="fc" id="L50">	    + identifier + &quot;, login=&quot; + login + &quot;, admin=&quot; + admin + &quot;]&quot;;</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

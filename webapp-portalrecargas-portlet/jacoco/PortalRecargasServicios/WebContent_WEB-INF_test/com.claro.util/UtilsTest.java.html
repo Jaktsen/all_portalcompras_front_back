@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>UtilsTest.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/test</a> &gt; <a href="index.source.html" class="el_package">com.claro.util</a> &gt; <span class="el_source">UtilsTest.java</span></div><h1>UtilsTest.java</h1><pre class="source lang-java linenums">package com.claro.util;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.mockito.Mockito.when;
+
+import java.io.IOException;
+
+import org.apache.log4j.BasicConfigurator;
+import org.apache.log4j.Logger;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
+import org.mockito.Mockito;
+import org.mockito.Spy;
+import org.mockito.junit.MockitoJUnitRunner;
+
+import com.bowstreet.util.IXml;
+import com.claro.domain.BodyRequest;
+
+@RunWith(MockitoJUnitRunner.class)
+<span class="fc" id="L24">public class UtilsTest {</span>
+<span class="fc" id="L25">  Logger log = Logger.getLogger(UtilsTest.class);</span>
+
+<span class="fc" id="L27">  Utils utils = new Utils();</span>
+  @Spy
+  IXml datosSesion;
+  @Spy
+  IXml element;
+
+  @Captor
+  ArgumentCaptor&lt;String&gt; idSesionGenerated;
+
+  @Test
+  public void isRechargeFeatureEnabledTest() {
+<span class="fc" id="L38">	when(datosSesion.findElement(Mockito.anyString())).thenReturn(element);</span>
+<span class="fc" id="L39">	when(element.getText()).thenReturn(&quot;1&quot;, &quot;0&quot;);</span>
+
+<span class="fc" id="L41">	assertEquals(true, utils.isRechargeFeatureEnabled(datosSesion));</span>
+<span class="fc" id="L42">	assertEquals(false, utils.isRechargeFeatureEnabled(datosSesion));</span>
+
+<span class="fc" id="L44">	when(datosSesion.findElement(Mockito.anyString())).thenReturn(null);</span>
+<span class="fc" id="L45">	assertEquals(false, utils.isRechargeFeatureEnabled(datosSesion));</span>
+
+<span class="fc" id="L47">  }</span>
+
+  @Test
+  public void parseRechargeQueryStringTest() {
+
+<span class="fc" id="L52">	assertEquals(&quot;1&quot;, utils.parseRechargeQueryString(&quot;1&quot;));</span>
+<span class="fc" id="L53">	assertEquals(&quot;1&quot;, utils.parseRechargeQueryString(&quot; 1 &quot;));</span>
+<span class="fc" id="L54">	assertEquals(&quot;1&quot;, utils.parseRechargeQueryString(&quot; 1&quot;));</span>
+<span class="fc" id="L55">	assertEquals(&quot;1&quot;, utils.parseRechargeQueryString(&quot;1 &quot;));</span>
+<span class="fc" id="L56">	assertEquals(&quot;1&quot;, utils.parseRechargeQueryString(&quot;1        &quot;));</span>
+<span class="fc" id="L57">	assertEquals(&quot;0&quot;, utils.parseRechargeQueryString(&quot;1   3     &quot;));</span>
+<span class="fc" id="L58">	assertEquals(&quot;0&quot;, utils.parseRechargeQueryString(null));</span>
+<span class="fc" id="L59">  }</span>
+
+  @Test
+  public void setBodyRequestUniqueTransactionIdSuccessful() {
+
+<span class="fc" id="L64">	when(datosSesion.findElement(Mockito.anyString())).thenReturn(element);</span>
+<span class="fc" id="L65">	String idSesion = &quot;1234567890&quot;;</span>
+<span class="fc" id="L66">	when(element.getText()).thenReturn(idSesion);</span>
+
+<span class="fc" id="L68">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L69">	String result = utils.setBodyRequestSessionId(datosSesion, bodyRequest);</span>
+<span class="fc" id="L70">	assertEquals(bodyRequest.getIdSesion(), result);</span>
+<span class="fc" id="L71">  }</span>
+
+  @Test
+  public void initiateUniqueTransactionIdWhenSuccessful() {
+
+<span class="fc" id="L76">	Utils utilsOriginal = new Utils();</span>
+<span class="fc" id="L77">	Utils utils = Mockito.spy(utilsOriginal);</span>
+<span class="fc" id="L78">	String idSesion = &quot;1234567890123&quot;;</span>
+
+	Mockito
+<span class="fc" id="L81">	    .doReturn(idSesion)</span>
+<span class="fc" id="L82">	    .when(utils)</span>
+<span class="fc" id="L83">	    .setSafelySessionVariableItem(Mockito.any(IXml.class),</span>
+<span class="fc" id="L84">	        Mockito.anyString(), Mockito.anyString());</span>
+
+	// when(datosSesion.findElement(Mockito.anyString())).thenReturn(element);
+	// Mockito.doNothing().when(element).setText(Mockito.anyString());
+	// when(element.getText()).thenReturn(idSesion);
+	// assertEquals(idSesion, utils.initiateUniqueTransactionId(datosSesion));
+	// Mockito.verify(utils).setSafelySessionVariableItem(Mockito.any(IXml.class),
+	// Mockito.anyString(), idSesionGenerated.capture());
+
+<span class="fc" id="L93">	String result = utils.startAndSaveSessionID(datosSesion);</span>
+<span class="fc" id="L94">	log.info(&quot;result: &quot; + result);</span>
+<span class="fc" id="L95">	assertNotNull(result);</span>
+	// assertEquals(idSesionGenerated.getValue(), result);
+
+<span class="fc" id="L98">  }</span>
+
+  @Test
+  public void getSafelySessionVariableItemWhenFoundElementIsNullReturnsEmptyString() {
+
+<span class="fc" id="L103">	when(datosSesion.findElement(Mockito.anyString())).thenReturn(null);</span>
+<span class="fc" id="L104">	String idSesion = &quot;1234567890&quot;;</span>
+<span class="fc" id="L105">	assertEquals(Constantes.VALOR_VACIO, utils.getSafelySessionVariableItem(</span>
+<span class="fc" id="L106">	    datosSesion, Constantes.SES_ID_TRANSACCION_UNICO));</span>
+<span class="fc" id="L107">  }</span>
+
+  @Test
+  public void getSafelySessionVariableItemWhenSuccessful() {
+
+<span class="fc" id="L112">	when(datosSesion.findElement(Mockito.anyString())).thenReturn(element);</span>
+<span class="fc" id="L113">	String idSesion = &quot;1234567890&quot;;</span>
+<span class="fc" id="L114">	when(element.getText()).thenReturn(idSesion);</span>
+<span class="fc" id="L115">	assertEquals(idSesion, utils.getSafelySessionVariableItem(datosSesion,</span>
+<span class="fc" id="L116">	    Constantes.SES_ID_TRANSACCION_UNICO));</span>
+<span class="fc" id="L117">  }</span>
+
+  @Test
+  public void getSafelySessionVariableItemWhenDatosSesionNullReturnsEmptyString() {
+<span class="fc" id="L121">	assertEquals(Constantes.VALOR_VACIO, utils.getSafelySessionVariableItem(</span>
+<span class="fc" id="L122">	    null, Constantes.SES_ID_TRANSACCION_UNICO));</span>
+<span class="fc" id="L123">  }</span>
+
+  @Test
+  public void setSafelySessionVariableItemWhenSuccessful() {
+
+<span class="fc" id="L128">	when(datosSesion.findElement(Mockito.anyString())).thenReturn(element);</span>
+<span class="fc" id="L129">	Mockito.doNothing().when(element).setText(Mockito.anyString());</span>
+<span class="fc" id="L130">	String idSesion = &quot;1234567890&quot;;</span>
+<span class="fc" id="L131">	when(element.getText()).thenReturn(idSesion);</span>
+<span class="fc" id="L132">	assertEquals(idSesion, utils.setSafelySessionVariableItem(datosSesion,</span>
+<span class="fc" id="L133">	    Constantes.SES_ID_TRANSACCION_UNICO, idSesion));</span>
+<span class="fc" id="L134">  }</span>
+
+  @Test
+  public void setSafelySessionVariableItemWhenDatosSesionElementIsNotFound() {
+
+<span class="fc" id="L139">	when(datosSesion.findElement(Mockito.anyString())).thenReturn(null);</span>
+<span class="fc" id="L140">	String idSesion = &quot;1234567890&quot;;</span>
+<span class="fc" id="L141">	assertEquals(Constantes.VALOR_VACIO, utils.setSafelySessionVariableItem(</span>
+<span class="fc" id="L142">	    datosSesion, Constantes.SES_ID_TRANSACCION_UNICO, idSesion));</span>
+<span class="fc" id="L143">  }</span>
+
+  @Test
+  public void storeOriginalLine_Success() throws IOException {
+
+<span class="fc" id="L148">	when(datosSesion.findElement(Mockito.anyString())).thenReturn(element);</span>
+<span class="fc" id="L149">	Mockito.doNothing().when(element).setText(Mockito.anyString());</span>
+
+<span class="fc" id="L151">	Utils utils = new Utils();</span>
+
+<span class="fc" id="L153">	String msisdnHeader = &quot;51974794467&quot;;</span>
+<span class="fc" id="L154">	String msisdnHeader2 = &quot;&quot;;</span>
+<span class="fc" id="L155">	when(element.getText()).thenReturn(&quot;1234567&quot;, msisdnHeader);</span>
+
+<span class="fc" id="L157">	assertEquals(msisdnHeader,</span>
+<span class="fc" id="L158">	    utils.storeOriginalLine(datosSesion, msisdnHeader, msisdnHeader2));</span>
+
+<span class="fc" id="L160">	msisdnHeader = &quot;574794467&quot;;</span>
+<span class="fc" id="L161">	msisdnHeader2 = &quot;51974794478&quot;;</span>
+<span class="fc" id="L162">	when(element.getText()).thenReturn(&quot;46b6c36e-d830-4c63-ad8d-195a51e5261d&quot;,</span>
+<span class="fc" id="L163">	    msisdnHeader2);</span>
+<span class="fc" id="L164">	assertEquals(msisdnHeader2,</span>
+<span class="fc" id="L165">	    utils.storeOriginalLine(datosSesion, msisdnHeader, msisdnHeader2));</span>
+
+<span class="fc" id="L167">	msisdnHeader = &quot;31&quot;;</span>
+<span class="fc" id="L168">	msisdnHeader2 = &quot;456&quot;;</span>
+<span class="fc" id="L169">	when(element.getText()).thenReturn(&quot;46b6c36e-d830-4c63-ad8d-195a51e5261d&quot;,</span>
+<span class="fc" id="L170">	    Constantes.VALOR_VACIO);</span>
+
+<span class="fc" id="L172">	assertEquals(Constantes.VALOR_VACIO,</span>
+<span class="fc" id="L173">	    utils.storeOriginalLine(datosSesion, msisdnHeader, msisdnHeader2));</span>
+
+<span class="fc" id="L175">	msisdnHeader = &quot;&quot;;</span>
+<span class="fc" id="L176">	msisdnHeader2 = &quot;&quot;;</span>
+<span class="fc" id="L177">	when(element.getText()).thenReturn(&quot;23243-d830-4c63-ad8d-195a51e5261d&quot;,</span>
+<span class="fc" id="L178">	    Constantes.VALOR_VACIO);</span>
+
+<span class="fc" id="L180">	assertEquals(Constantes.VALOR_VACIO,</span>
+<span class="fc" id="L181">	    utils.storeOriginalLine(datosSesion, msisdnHeader, msisdnHeader2));</span>
+
+<span class="fc" id="L183">	msisdnHeader = null;</span>
+<span class="fc" id="L184">	msisdnHeader2 = null;</span>
+<span class="fc" id="L185">	when(element.getText()).thenReturn(&quot;43434-d830-4c63-ad8d-195a51e5261d&quot;,</span>
+<span class="fc" id="L186">	    Constantes.VALOR_VACIO);</span>
+<span class="fc" id="L187">	assertEquals(Constantes.VALOR_VACIO,</span>
+<span class="fc" id="L188">	    utils.storeOriginalLine(datosSesion, msisdnHeader, msisdnHeader2));</span>
+<span class="fc" id="L189">  }</span>
+
+  @Test
+  public void storeOriginalLine_Error() throws IOException {
+
+<span class="fc" id="L194">	when(datosSesion.findElement(Mockito.anyString())).thenReturn(null);</span>
+
+<span class="fc" id="L196">	Utils utils = new Utils();</span>
+
+<span class="fc" id="L198">	String msisdnHeader = &quot;51974794467&quot;;</span>
+<span class="fc" id="L199">	String msisdnHeader2 = &quot;&quot;;</span>
+
+<span class="fc" id="L201">	assertEquals(Constantes.VALOR_VACIO,</span>
+<span class="fc" id="L202">	    utils.storeOriginalLine(datosSesion, msisdnHeader, msisdnHeader2));</span>
+
+<span class="fc" id="L204">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

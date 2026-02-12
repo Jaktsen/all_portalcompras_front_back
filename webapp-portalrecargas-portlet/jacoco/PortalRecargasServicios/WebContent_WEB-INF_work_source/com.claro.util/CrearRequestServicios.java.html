@@ -1,0 +1,953 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>CrearRequestServicios.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.util</a> &gt; <span class="el_source">CrearRequestServicios.java</span></div><h1>CrearRequestServicios.java</h1><pre class="source lang-java linenums">package com.claro.util;
+
+import java.io.Serializable;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+
+import javax.naming.NamingException;
+
+import org.apache.log4j.Logger;
+import com.bowstreet.util.IXml;
+import com.bowstreet.webapp.WebAppAccess;
+import com.claro.domain.BodyAuditoria;
+import com.claro.domain.BodyIdentificadorUsuario;
+import com.claro.domain.BodyNotificaciones;
+import com.claro.domain.BodyRequest;
+import com.claro.domain.ParamComprasyPagos;
+import com.claro.domain.ParamValidaciones;
+import com.claro.domain.ParamValidarUsuario;
+import com.claro.domain.ProductoParam;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+<span class="fc" id="L22">public class CrearRequestServicios implements Serializable {</span>
+<span class="fc" id="L23">  private Utils utils = new Utils();</span>
+
+  private static final long serialVersionUID = 1L;
+<span class="fc" id="L26">  private static final ObjectMapper mapper = new ObjectMapper();</span>
+<span class="fc" id="L27">  private static final Logger log = Logger</span>
+<span class="fc" id="L28">	  .getLogger(CrearRequestServicios.class);</span>
+
+  public BodyIdentificadorUsuario requestIdentificadorUsuario(
+	  WebAppAccess webAppAccess) {
+<span class="fc" id="L32">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L33">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="fc" id="L34">	BodyIdentificadorUsuario bodyUsuario = new BodyIdentificadorUsuario();</span>
+<span class="fc" id="L35">	String email = datosSession.findElement(Constantes.SES_EMAIL_CLARO)</span>
+<span class="fc" id="L36">	    .getText();</span>
+<span class="fc" id="L37">	String tipoDocumento = datosSession.findElement(Constantes.SES_TIPO_DOC)</span>
+<span class="fc" id="L38">	    .getText();</span>
+<span class="fc" id="L39">	String numeroDocumento = datosSession.findElement(</span>
+<span class="fc" id="L40">	    Constantes.SES_NUM_DOCUMENTO).getText();</span>
+<span class="fc" id="L41">	bodyUsuario.setEmail(email);</span>
+<span class="fc" id="L42">	bodyUsuario.setNumeroDocumento(numeroDocumento);</span>
+<span class="fc" id="L43">	bodyUsuario.setTipoDocumento(tipoDocumento);</span>
+
+<span class="fc" id="L45">	return bodyUsuario;</span>
+  }
+
+  public BodyNotificaciones requestNotificaciones(
+	  ParamComprasyPagos paramComprasyPagos) {
+<span class="nc" id="L50">	BodyNotificaciones bodyNotificaciones = new BodyNotificaciones();</span>
+
+<span class="nc bnc" id="L52" title="All 2 branches missed.">	String mensaje = paramComprasyPagos.getMensaje() != null ? paramComprasyPagos</span>
+<span class="nc" id="L53">	    .getMensaje() : &quot;&quot;;</span>
+<span class="nc bnc" id="L54" title="All 2 branches missed.">	String nombreComprador = paramComprasyPagos.getNombreComprador() != null ? paramComprasyPagos</span>
+<span class="nc" id="L55">	    .getNombreComprador() : &quot;&quot;;</span>
+<span class="nc bnc" id="L56" title="All 2 branches missed.">	String flagCopiaComprador = paramComprasyPagos.getFlagCopiaComprador() != null ? paramComprasyPagos</span>
+<span class="nc" id="L57">	    .getFlagCopiaComprador() : &quot;&quot;;</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">	String emailBeneficiario = paramComprasyPagos.getEmailBeneficiario() != null ? paramComprasyPagos</span>
+<span class="nc" id="L59">	    .getEmailBeneficiario() : &quot;&quot;;</span>
+<span class="nc bnc" id="L60" title="All 2 branches missed.">	String nombreBeneficiario = paramComprasyPagos.getNombreBeneficiario() != null ? paramComprasyPagos</span>
+<span class="nc" id="L61">	    .getNombreBeneficiario() : &quot;&quot;;</span>
+
+<span class="nc" id="L63">	bodyNotificaciones.setMensaje(mensaje);</span>
+<span class="nc" id="L64">	bodyNotificaciones.setNombreComprador(nombreComprador);</span>
+<span class="nc" id="L65">	bodyNotificaciones.setFlagCopiaComprador(flagCopiaComprador);</span>
+<span class="nc" id="L66">	bodyNotificaciones.setEmailBeneficiario(emailBeneficiario);</span>
+<span class="nc" id="L67">	bodyNotificaciones.setNombreBeneficiario(nombreBeneficiario);</span>
+
+<span class="nc" id="L69">	return bodyNotificaciones;</span>
+  }
+
+  public BodyRequest bodyRequestCategoria(WebAppAccess webAppAccess) {
+<span class="fc" id="L73">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L74">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="fc" id="L75">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L76">	String tipoLinea = datosSession.findElement(Constantes.SES_TIPO_LINEA)</span>
+<span class="fc" id="L77">	    .getText();</span>
+<span class="fc" id="L78">	String tmcode = datosSession.findElement(Constantes.SES_COD_PLAN_TARIFARIO)</span>
+<span class="fc" id="L79">	    .getText();</span>
+<span class="fc" id="L80">	String prepagoCode = datosSession.findElement(</span>
+<span class="fc" id="L81">	    Constantes.SES_COD_PLAN_COMERCIAL).getText();</span>
+<span class="fc" id="L82">	bodyRequest.setTipoLinea(tipoLinea);</span>
+<span class="fc" id="L83">	bodyRequest.setTmCode(tmcode);</span>
+<span class="fc" id="L84">	bodyRequest.setPrepagoCode(prepagoCode);</span>
+<span class="fc" id="L85">	bodyRequest.setCodigoCanal(Constantes.VALOR_ID_APLICACION_SOLICITANTE);</span>
+
+<span class="fc" id="L87">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+
+<span class="fc" id="L89">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyRequestCategoriasXproducto(WebAppAccess webAppAccess,
+	  String requestJson) {
+<span class="fc" id="L94">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L95">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="fc" id="L96">	log.info(&quot;Categoriaxprod requestJson bodyRequestCategoriasXproducto :&quot;);</span>
+<span class="fc" id="L97">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L98">	String idProducto = &quot;&quot;;</span>
+<span class="pc bpc" id="L99" title="1 of 2 branches missed.">	if (datosSession.findElement(Constantes.SES_CANAL).getText() == &quot;3&quot;) {</span>
+<span class="fc" id="L100">	  idProducto = datosSession.findElement(Constantes.SES_ID_PRODUCTO)</span>
+<span class="fc" id="L101">		  .getText();</span>
+<span class="fc" id="L102">	  log.info(&quot;Categoriaxprod requestJson bodyRequestCategoriasXproducto :&quot;</span>
+<span class="fc" id="L103">		  + idProducto);</span>
+
+<span class="fc" id="L105">	} else {</span>
+	  try {
+<span class="nc" id="L107">		ProductoParam param = mapper</span>
+<span class="nc" id="L108">		    .readValue(requestJson, ProductoParam.class);</span>
+<span class="nc" id="L109">		idProducto = param.getIdProducto();</span>
+<span class="nc" id="L110">	  } catch (Exception e) {</span>
+<span class="nc" id="L111">		log.info(&quot;error mapeo parï¿½metros :&quot; + e);</span>
+
+	  }
+
+	  // JSONObject jsonObj = new JSONObject(jsonString.toString());
+
+	}
+
+	// String idSesion =
+	// datosSession.findElement(Constantes.SES_ID_SESION).getText();
+<span class="fc" id="L121">	bodyRequest.setIdProducto(idProducto);</span>
+<span class="fc" id="L122">	log.info(&quot;Categoriaxprod requestJson :&quot; + idProducto);</span>
+	// bodyRequest.setIdSesion(idSesion);
+	// log.info(&quot;Categoriaxprod requestJson :&quot; + idSesion);
+<span class="fc" id="L125">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+
+<span class="fc" id="L127">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyRequestProductos(WebAppAccess webAppAccess,
+	  ParamComprasyPagos paramComprasyPagos) {
+<span class="fc" id="L132">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L133">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="fc" id="L134">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L135">	String idCategoria = paramComprasyPagos.getIdCategoria();</span>
+<span class="fc" id="L136">	String codigoCategoria = paramComprasyPagos.getCodigoCategoria();</span>
+<span class="fc" id="L137">	String tmcode = datosSession.findElement(Constantes.SES_COD_PLAN_TARIFARIO)</span>
+<span class="fc" id="L138">	    .getText();</span>
+<span class="fc" id="L139">	String prepagoCode = datosSession.findElement(</span>
+<span class="fc" id="L140">	    Constantes.SES_COD_PLAN_COMERCIAL).getText();</span>
+<span class="fc" id="L141">	String idContrato = datosSession</span>
+<span class="fc" id="L142">	    .findElement(Constantes.SES_CONTRACT_NUMBER).getText();</span>
+
+<span class="fc" id="L144">	String numLinea = datosSession.findElement(Constantes.SES_NUM_LINEA)</span>
+<span class="fc" id="L145">	    .getText();</span>
+
+<span class="fc" id="L147">	bodyRequest.setPrepagoCode(prepagoCode);</span>
+<span class="fc" id="L148">	bodyRequest.setTmCode(tmcode);</span>
+<span class="fc" id="L149">	bodyRequest.setIdCategoria(idCategoria);</span>
+<span class="fc" id="L150">	bodyRequest.setCodigoCategoria(codigoCategoria);</span>
+<span class="fc" id="L151">	bodyRequest.setIdContrato(idContrato);</span>
+<span class="pc bpc" id="L152" title="1 of 2 branches missed.">	bodyRequest.setNumeroLinea(numLinea != Constantes.VALOR_VACIO ? numLinea</span>
+<span class="nc" id="L153">	    : Constantes.VALOR_VACIO);</span>
+
+<span class="fc" id="L155">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+
+<span class="fc" id="L157">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyRequestMetodosPago(WebAppAccess webAppAccess,
+	  ParamComprasyPagos paramComprasyPagos) {
+<span class="fc" id="L162">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L163">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="pc bpc" id="L164" title="1 of 2 branches missed.">	String idProductoDeCompra = paramComprasyPagos.getIdProductoDeCompra() != null ? paramComprasyPagos</span>
+<span class="pc" id="L165">	    .getIdProductoDeCompra() : &quot;&quot;;</span>
+<span class="fc" id="L166">	String tipoDocumento = datosSession.findElement(Constantes.SES_TIPO_DOC)</span>
+<span class="fc" id="L167">	    .getText();</span>
+<span class="fc" id="L168">	String tipoLinea = datosSession.findElement(Constantes.SES_TIPO_LINEA)</span>
+<span class="fc" id="L169">	    .getText();</span>
+<span class="fc" id="L170">	String idProductoServicio = datosSession.findElement(</span>
+<span class="fc" id="L171">	    Constantes.SES_ID_PRODUCTO_SERVICIO).getText();</span>
+<span class="fc" id="L172">	String numeroDocumento = datosSession.findElement(</span>
+<span class="fc" id="L173">	    Constantes.SES_NUM_DOCUMENTO).getText();</span>
+<span class="pc bpc" id="L174" title="1 of 2 branches missed.">	String codTipoLinea = paramComprasyPagos.getCodTipoLinea() != null ? paramComprasyPagos</span>
+<span class="pc" id="L175">	    .getCodTipoLinea() : &quot;&quot;;</span>
+<span class="pc bpc" id="L176" title="1 of 2 branches missed.">	String flagAdmin = paramComprasyPagos.getAdmin() != null ? paramComprasyPagos</span>
+<span class="pc" id="L177">	    .getAdmin() : &quot;0&quot;;</span>
+<span class="fc" id="L178">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L179">	bodyRequest.setIdProductoDeCompra(idProductoDeCompra);</span>
+<span class="fc" id="L180">	bodyRequest.setTipoDocumento(tipoDocumento);</span>
+<span class="fc" id="L181">	bodyRequest.setTipoLinea(tipoLinea);</span>
+<span class="fc" id="L182">	bodyRequest.setIdProductoServicio(idProductoServicio);</span>
+<span class="fc" id="L183">	bodyRequest.setNumeroDocumento(numeroDocumento);</span>
+<span class="fc" id="L184">	bodyRequest.setCodTipoLinea(codTipoLinea);</span>
+<span class="fc" id="L185">	bodyRequest.setAdmin(flagAdmin);</span>
+<span class="fc" id="L186">	bodyRequest.setCanal(datosSession.findElement(Constantes.SES_CANAL)</span>
+<span class="fc" id="L187">	    .getText());</span>
+
+<span class="pc bpc" id="L189" title="1 of 2 branches missed.">	String idContrato = paramComprasyPagos.getIdContrato() != null ? paramComprasyPagos</span>
+<span class="pc" id="L190">	    .getIdContrato() : &quot;&quot;;</span>
+<span class="pc bpc" id="L191" title="1 of 2 branches missed.">	String coIdPub = paramComprasyPagos.getCoIdPub() != null ? paramComprasyPagos</span>
+<span class="pc" id="L192">	    .getCoIdPub() : &quot;&quot;;</span>
+<span class="pc bpc" id="L193" title="1 of 2 branches missed.">	String csId = paramComprasyPagos.getCsId() != null ? paramComprasyPagos</span>
+<span class="pc" id="L194">	    .getCsId() : &quot;&quot;;</span>
+<span class="pc bpc" id="L195" title="1 of 2 branches missed.">	String contractIdPub = paramComprasyPagos.getContractIdPub() != null ? paramComprasyPagos</span>
+<span class="pc" id="L196">	    .getContractIdPub() : &quot;&quot;;</span>
+
+<span class="fc" id="L198">	bodyRequest.setIdContrato(idContrato);</span>
+<span class="fc" id="L199">	bodyRequest.setCoIdPub(coIdPub);</span>
+<span class="fc" id="L200">	bodyRequest.setCsId(csId);</span>
+<span class="fc" id="L201">	bodyRequest.setContractIdPub(contractIdPub);</span>
+
+<span class="fc" id="L203">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+<span class="fc" id="L204">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyRequestBase(WebAppAccess webAppAccess) {
+<span class="fc" id="L208">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L209">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="fc" id="L210">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L211">	bodyRequest.setIdCuenta(datosSession.findElement(Constantes.SES_ID_CUENTA)</span>
+<span class="fc" id="L212">	    .getText());</span>
+<span class="fc" id="L213">	bodyRequest.setIdRecibo(datosSession.findElement(Constantes.SES_ID_RECIBO)</span>
+<span class="fc" id="L214">	    .getText());</span>
+<span class="fc" id="L215">	bodyRequest.setIdProductoServicio(datosSession.findElement(</span>
+<span class="fc" id="L216">	    Constantes.SES_ID_PRODUCTO_SERVICIO).getText());</span>
+<span class="fc" id="L217">	bodyRequest.setTipoCliente(datosSession.findElement(</span>
+<span class="fc" id="L218">	    Constantes.SES_TIPO_CLIENTE).getText());</span>
+<span class="fc" id="L219">	bodyRequest.setTipoLinea(datosSession</span>
+<span class="fc" id="L220">	    .findElement(Constantes.SES_TIPO_LINEA).getText());</span>
+<span class="fc" id="L221">	bodyRequest.setTipoPermiso(datosSession.findElement(</span>
+<span class="fc" id="L222">	    Constantes.SES_TIPO_PERMISO).getText());</span>
+
+<span class="fc" id="L224">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+
+<span class="fc" id="L226">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyRequestBaseAlterno(WebAppAccess webAppAccess) {
+<span class="fc" id="L230">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L231">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="fc" id="L232">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="fc" id="L233">	bodyRequest.setIdCuenta(datosSession.findElement(Constantes.SES_ID_CUENTA)</span>
+<span class="fc" id="L234">	    .getText());</span>
+<span class="fc" id="L235">	bodyRequest.setIdRecibo(datosSession.findElement(Constantes.SES_ID_RECIBO)</span>
+<span class="fc" id="L236">	    .getText());</span>
+<span class="fc" id="L237">	bodyRequest.setIdProductoServicio(datosSession.findElement(</span>
+<span class="fc" id="L238">	    Constantes.SES_ID_PRODUCTO_SERVICIO).getText());</span>
+<span class="fc" id="L239">	bodyRequest.setTipoCliente(datosSession.findElement(</span>
+<span class="fc" id="L240">	    Constantes.SES_TIPO_CLIENTE).getText());</span>
+<span class="fc" id="L241">	bodyRequest.setTipoPermiso(datosSession.findElement(</span>
+<span class="fc" id="L242">	    Constantes.SES_TIPO_PERMISO).getText());</span>
+<span class="fc" id="L243">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyRequestRoaming(WebAppAccess webAppAccess) {
+<span class="fc" id="L247">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L248">	    Constantes.VAR_DATOS_SESION);</span>
+
+<span class="fc" id="L250">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="fc" id="L251">	BodyRequest bodyRequest = crearRequestServicios</span>
+<span class="fc" id="L252">	    .bodyRequestBase(webAppAccess);</span>
+<span class="fc" id="L253">	bodyRequest.setIdLinea(&quot;2&quot;);</span>
+<span class="fc" id="L254">	bodyRequest.setTipoUsuario(Constantes.VALOR_TIPO_PERMISO);</span>
+<span class="fc" id="L255">	bodyRequest.setTipoCuenta(&quot;P&quot;);</span>
+<span class="fc" id="L256">	bodyRequest.setCodPerfil(&quot;P&quot;);</span>
+<span class="fc" id="L257">	bodyRequest.setSystem(&quot;&quot;);</span>
+<span class="fc" id="L258">	bodyRequest.setWsIp(Constantes.VALOR_WSIP_PAGAR);</span>
+<span class="fc" id="L259">	bodyRequest</span>
+<span class="fc" id="L260">	    .setIdAplicacionSolicitante(Constantes.VALOR_ID_APLICACION_SOLICITANTE);</span>
+
+<span class="fc" id="L262">	log.info(&quot;flagPivot Valores de Session: &quot;</span>
+<span class="fc" id="L263">	    + utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L264">	        Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="fc" id="L265">	bodyRequest.setflagPivot(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L266">	    Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="fc" id="L267">	log.info(&quot;flagPivot - BodyRequest:&quot; + bodyRequest.getflagPivot());</span>
+
+<span class="fc" id="L269">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyPagarProducto(WebAppAccess webAppAccess,
+	  BodyRequest bodyRequest, ParamComprasyPagos paramComprasyPagos) {
+	try {
+<span class="fc" id="L275">	  IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L276">		  Constantes.VAR_DATOS_SESION);</span>
+<span class="fc" id="L277">	  String tipoLineaSes = datosSession.findElement(Constantes.SES_TIPO_LINEA)</span>
+<span class="fc" id="L278">		  .getText();</span>
+<span class="fc" id="L279">	  String tipoLinea = Utilitarios.getValueOrEmptyString(paramComprasyPagos</span>
+<span class="fc" id="L280">		  .getCodTipoLinea());</span>
+<span class="fc" id="L281">	  String claroPuntosCliente = Utilitarios</span>
+<span class="fc" id="L282">		  .getValueOrEmptyString(paramComprasyPagos.getClaroPuntosCliente());</span>
+<span class="fc" id="L283">	  String idProductoDeCompra = Utilitarios</span>
+<span class="fc" id="L284">		  .getValueOrEmptyString(paramComprasyPagos.getIdProductoDeCompra());</span>
+
+<span class="fc" id="L286">	  String idCategoriaDeCompra = Utilitarios</span>
+<span class="fc" id="L287">		  .getValueOrEmptyString(paramComprasyPagos.getIdCategoriaDeCompra());</span>
+<span class="fc" id="L288">	  String idMetodoPago = Utilitarios</span>
+<span class="fc" id="L289">		  .getValueOrEmptyString(paramComprasyPagos.getIdMetodoPago());</span>
+
+<span class="fc" id="L291">	  String urlNotificacionImage = Utilitarios</span>
+<span class="fc" id="L292">		  .getValueOrEmptyString(paramComprasyPagos.getNotificacionURLImage());</span>
+<span class="fc" id="L293">	  String fechaSorteoCanje = Utilitarios</span>
+<span class="fc" id="L294">		  .getValueOrEmptyString(paramComprasyPagos.getFechaSorteoCanje());</span>
+<span class="fc" id="L295">	  String asuntoCorreoCanje = Utilitarios</span>
+<span class="fc" id="L296">		  .getValueOrEmptyString(paramComprasyPagos.getAsuntoCorreoCanje());</span>
+<span class="fc" id="L297">	  String textoNotificacionCorreoCanje = Utilitarios</span>
+<span class="fc" id="L298">		  .getValueOrEmptyString(paramComprasyPagos</span>
+<span class="fc" id="L299">		      .getTextoNotificacionCorreoCanje());</span>
+<span class="fc" id="L300">	  String linkCondicionesSorteo = Utilitarios</span>
+<span class="fc" id="L301">		  .getValueOrEmptyString(paramComprasyPagos.getLinkCondicionesSorteo());</span>
+<span class="fc" id="L302">	  String flagFavorito = Utilitarios</span>
+<span class="fc" id="L303">		  .getValueOrEmptyString(paramComprasyPagos.getFlagFavorito());</span>
+
+<span class="fc" id="L305">	  bodyRequest.setTipoLinea(tipoLinea);</span>
+<span class="fc" id="L306">	  bodyRequest.setIdCategoriaDeCompra(idCategoriaDeCompra);</span>
+<span class="fc" id="L307">	  bodyRequest.setClaroPuntosCliente(claroPuntosCliente);</span>
+<span class="fc" id="L308">	  bodyRequest.setIdProductoDeCompra(idProductoDeCompra);</span>
+<span class="fc" id="L309">	  bodyRequest.setIdMetodoPago(idMetodoPago);</span>
+<span class="fc" id="L310">	  bodyRequest.setOrigen(datosSession.findElement(Constantes.SES_ORIGEN)</span>
+<span class="fc" id="L311">		  .getText());</span>
+<span class="fc" id="L312">	  bodyRequest.setCodCliente(datosSession.findElement(</span>
+<span class="fc" id="L313">		  Constantes.SES_COD_CLIENTE).getText());</span>
+<span class="fc" id="L314">	  bodyRequest</span>
+<span class="fc" id="L315">		  .setIdAplicacionSolicitante(Constantes.VALOR_ID_APLICACION_SOLICITANTE);</span>
+<span class="fc" id="L316">	  bodyRequest.setIdContrato(datosSession.findElement(</span>
+<span class="fc" id="L317">		  Constantes.SES_CONTRACT_NUMBER).getText());</span>
+<span class="fc bfc" id="L318" title="All 2 branches covered.">	  if (Integer.parseInt(tipoLineaSes) == 1) {</span>
+<span class="fc" id="L319">		bodyRequest.setCustCode(Constantes.VALOR_TIPO_LINEA_PREPAGO);</span>
+<span class="fc" id="L320">	  } else {</span>
+<span class="fc" id="L321">		bodyRequest.setCustCode(datosSession.findElement(</span>
+<span class="fc" id="L322">		    Constantes.SES_CUST_CODE).getText());</span>
+	  }
+<span class="fc" id="L324">	  bodyRequest.setEmailNotificacion(datosSession.findElement(</span>
+<span class="fc" id="L325">		  Constantes.SES_EMAIL_NOTIFICACION).getText());</span>
+<span class="fc" id="L326">	  bodyRequest.setTmCode(datosSession.findElement(</span>
+<span class="fc" id="L327">		  Constantes.SES_COD_PLAN_TARIFARIO).getText());</span>
+<span class="fc" id="L328">	  bodyRequest.setPrepagoCode(datosSession.findElement(</span>
+<span class="fc" id="L329">		  Constantes.SES_COD_PLAN_COMERCIAL).getText());</span>
+<span class="fc" id="L330">	  bodyRequest.setCodigoCanal(Constantes.VALOR_ID_APLICACION_SOLICITANTE);</span>
+<span class="fc" id="L331">	  bodyRequest.setProductoServicioBeneficiario(datosSession.findElement(</span>
+<span class="fc" id="L332">		  Constantes.SES_ID_PRODUCTO_SERVICIO).getText());</span>
+<span class="fc" id="L333">	  setLineaOriginal(bodyRequest, datosSession,</span>
+<span class="fc" id="L334">		  bodyRequest.getProductoServicioBeneficiario());</span>
+<span class="fc" id="L335">	  bodyRequest.setNotificacionURLImage(urlNotificacionImage);</span>
+<span class="fc" id="L336">	  bodyRequest.setFechaSorteoCanje(fechaSorteoCanje);</span>
+<span class="fc" id="L337">	  bodyRequest.setAsuntoCorreoCanje(asuntoCorreoCanje);</span>
+<span class="fc" id="L338">	  bodyRequest.setTextoNotificacionCorreoCanje(textoNotificacionCorreoCanje);</span>
+<span class="fc" id="L339">	  bodyRequest.setLinkCondicionesSorteo(linkCondicionesSorteo);</span>
+<span class="fc" id="L340">	  bodyRequest.setFlagFavorito(flagFavorito);</span>
+
+<span class="fc" id="L342">	  log.info(&quot;flagPivot Valores de Session: &quot;</span>
+<span class="fc" id="L343">		  + utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L344">		      Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="fc" id="L345">	  bodyRequest.setflagPivot(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L346">		  Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="fc" id="L347">	  log.info(&quot;flagPivot - BodyRequest:&quot; + bodyRequest.getflagPivot());</span>
+
+<span class="fc" id="L349">	  bodyRequest.setCsIdPub(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L350">		  Constantes.SES_CSIDPUB));</span>
+<span class="fc" id="L351">	  log.info(&quot;CsIdPub - BodyRequest:&quot; + bodyRequest.getCsIdPub());</span>
+
+<span class="fc" id="L353">	  utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+
+<span class="fc" id="L355">	  bodyRequest.setMarketActivity(paramComprasyPagos.getMarketActivity());</span>
+
+<span class="pc" id="L357">	} catch (Exception e) {</span>
+<span class="nc" id="L358">	  log.info(&quot;error controlado al preparar request bodyPagarProducto&quot; + e);</span>
+	}
+
+<span class="fc" id="L361">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyRegistrarPago(WebAppAccess webAppAccess,
+	  BodyRequest bodyRequest, ParamComprasyPagos paramComprasyPagos) {
+
+<span class="nc" id="L367">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L368">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc bnc" id="L369" title="All 2 branches missed.">	String idProductoDeCompra = paramComprasyPagos.getIdProductoDeCompra() != null ? paramComprasyPagos</span>
+<span class="nc" id="L370">	    .getIdProductoDeCompra() : &quot;&quot;;</span>
+<span class="nc bnc" id="L371" title="All 2 branches missed.">	String idCategoriaDeCompra = paramComprasyPagos.getIdCategoriaDeCompra() != null ? paramComprasyPagos</span>
+<span class="nc" id="L372">	    .getIdCategoriaDeCompra() : &quot;&quot;;</span>
+<span class="nc bnc" id="L373" title="All 2 branches missed.">	String tipoLinea = paramComprasyPagos.getCodTipoLinea() != null ? paramComprasyPagos</span>
+<span class="nc" id="L374">	    .getCodTipoLinea() : &quot;&quot;;</span>
+
+<span class="nc" id="L376">	bodyRequest.setTipoLinea(tipoLinea);</span>
+<span class="nc" id="L377">	bodyRequest</span>
+<span class="nc" id="L378">	    .setIdAplicacionSolicitante(Constantes.VALOR_ID_APLICACION_SOLICITANTE);</span>
+<span class="nc" id="L379">	bodyRequest.setCodCliente(datosSession.findElement(</span>
+<span class="nc" id="L380">	    Constantes.SES_COD_CLIENTE).getText());</span>
+<span class="nc" id="L381">	bodyRequest.setOrigen(datosSession.findElement(Constantes.SES_ORIGEN)</span>
+<span class="nc" id="L382">	    .getText());</span>
+
+<span class="nc" id="L384">	bodyRequest.setTipoTransaccion(Constantes.VALOR_TIPO_TRANSACCION);</span>
+
+<span class="nc" id="L386">	bodyRequest.setCategoria(Constantes.VALOR_CATEGORIA);</span>
+<span class="nc" id="L387">	bodyRequest.setIdDireccion(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L388">	bodyRequest.setIdServicioPrincipalFijo(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L389">	bodyRequest.setImportePago(Double.parseDouble(paramComprasyPagos</span>
+<span class="nc" id="L390">	    .getImportePago()));</span>
+<span class="nc" id="L391">	bodyRequest.setCodigoMoneda(Constantes.VALOR_CODIGO_MONEDA);</span>
+<span class="nc" id="L392">	bodyRequest.setIdProductoDeCompra(idProductoDeCompra);</span>
+<span class="nc" id="L393">	bodyRequest.setIdCategoriaDeCompra(idCategoriaDeCompra);</span>
+
+	// MOTOR DE PAGOS
+	try {
+<span class="nc" id="L397">	  bodyRequest.setCodigoPortal(VariablesWas.getCodigoPortalMotorPagos());</span>
+<span class="nc" id="L398">	} catch (NamingException e) {</span>
+<span class="nc" id="L399">	  log.error(e);</span>
+	}
+	// Nuevos campos
+<span class="nc" id="L402">	bodyRequest.setTmCode(datosSession.findElement(</span>
+<span class="nc" id="L403">	    Constantes.SES_COD_PLAN_TARIFARIO).getText());</span>
+<span class="nc" id="L404">	bodyRequest.setPrepagoCode(datosSession.findElement(</span>
+<span class="nc" id="L405">	    Constantes.SES_COD_PLAN_COMERCIAL).getText());</span>
+<span class="nc" id="L406">	log.info(&quot;flagPivot pagarDocumento: &quot;</span>
+<span class="nc" id="L407">	    + utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L408">	        Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="nc" id="L409">	bodyRequest.setflagPivot(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L410">	    Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="nc" id="L411">	bodyRequest.setCsIdPub(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L412">	    Constantes.SES_CSIDPUB));</span>
+<span class="nc" id="L413">	bodyRequest.setProductoServicioBeneficiario(datosSession.findElement(</span>
+<span class="nc" id="L414">	    Constantes.SES_ID_PRODUCTO_SERVICIO).getText());</span>
+
+<span class="nc" id="L416">	bodyRequest.setNombres(datosSession.findElement(Constantes.SES_NOMBRES)</span>
+<span class="nc" id="L417">	    .getText());</span>
+<span class="nc" id="L418">	bodyRequest.setApellidos(datosSession.findElement(Constantes.SES_APELLIDOS)</span>
+<span class="nc" id="L419">	    .getText());</span>
+<span class="nc" id="L420">	bodyRequest.setEmailNotificacion(datosSession.findElement(</span>
+<span class="nc" id="L421">	    Constantes.SES_EMAIL_NOTIFICACION).getText());</span>
+<span class="nc" id="L422">	bodyRequest.setRazonSocial(datosSession.findElement(</span>
+<span class="nc" id="L423">	    Constantes.SES_RAZON_SOCIAL).getText());</span>
+<span class="nc" id="L424">	bodyRequest.setIsPaymentEngine(paramComprasyPagos.getIsPaymentEngine());</span>
+	// MOTOR DE PAGOS
+<span class="nc" id="L426">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+
+<span class="nc" id="L428">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyPagarDocumento(WebAppAccess webAppAccess,
+	  ParamComprasyPagos paramComprasyPagos) {
+<span class="fc" id="L433">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L434">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="fc" id="L435">	BodyRequest bodyRequest = new BodyRequest();</span>
+
+<span class="fc" id="L437">	String idProductoDeCompra = Utilitarios</span>
+<span class="fc" id="L438">	    .getValueOrEmptyString(paramComprasyPagos.getIdProductoDeCompra());</span>
+<span class="fc" id="L439">	String idCategoriaDeCompra = Utilitarios</span>
+<span class="fc" id="L440">	    .getValueOrEmptyString(paramComprasyPagos.getIdCategoriaDeCompra());</span>
+<span class="fc" id="L441">	String idMetodoPago = Utilitarios.getValueOrEmptyString(paramComprasyPagos</span>
+<span class="fc" id="L442">	    .getIdMetodoPago());</span>
+<span class="fc" id="L443">	String objeto = Utilitarios.getValueOrEmptyString(paramComprasyPagos</span>
+<span class="fc" id="L444">	    .getObjeto());</span>
+<span class="fc" id="L445">	String numeroOrden = Utilitarios.getValueOrEmptyString(paramComprasyPagos</span>
+<span class="fc" id="L446">	    .getNumeroOrden());</span>
+<span class="fc" id="L447">	String flagFavorito = Utilitarios.getValueOrEmptyString(paramComprasyPagos</span>
+<span class="fc" id="L448">	    .getFlagFavorito());</span>
+
+<span class="fc" id="L450">	String emailSesion = datosSession.findElement(</span>
+<span class="fc" id="L451">	    Constantes.SES_EMAIL_NOTIFICACION).getText();</span>
+
+<span class="fc" id="L453">	bodyRequest.setNumeroOrden(numeroOrden);</span>
+<span class="fc" id="L454">	bodyRequest.setObjeto(objeto);</span>
+<span class="fc" id="L455">	bodyRequest</span>
+<span class="fc bfc" id="L456" title="All 2 branches covered.">	    .setEmailNotificacion(Utilitarios.isEmailValid(emailSesion) ? emailSesion</span>
+<span class="fc" id="L457">	        : paramComprasyPagos.getEmailNotificacion());</span>
+<span class="fc" id="L458">	bodyRequest.setTmCode(datosSession.findElement(</span>
+<span class="fc" id="L459">	    Constantes.SES_COD_PLAN_TARIFARIO).getText());</span>
+<span class="fc" id="L460">	bodyRequest.setPrepagoCode(datosSession.findElement(</span>
+<span class="fc" id="L461">	    Constantes.SES_COD_PLAN_COMERCIAL).getText());</span>
+<span class="fc" id="L462">	bodyRequest.setCodigoCanal(Constantes.VALOR_ID_APLICACION_SOLICITANTE);</span>
+<span class="fc" id="L463">	bodyRequest.setIdProductoDeCompra(idProductoDeCompra);</span>
+<span class="fc" id="L464">	bodyRequest.setIdCategoriaDeCompra(idCategoriaDeCompra);</span>
+<span class="fc" id="L465">	bodyRequest.setIdMetodoPago(idMetodoPago);</span>
+
+<span class="fc" id="L467">	bodyRequest.setProductoServicioBeneficiario(datosSession.findElement(</span>
+<span class="fc" id="L468">	    Constantes.SES_ID_PRODUCTO_SERVICIO).getText());</span>
+<span class="fc" id="L469">	setLineaOriginal(bodyRequest, datosSession,</span>
+<span class="fc" id="L470">	    bodyRequest.getProductoServicioBeneficiario());</span>
+<span class="fc" id="L471">	bodyRequest.setNombres(datosSession.findElement(Constantes.SES_NOMBRES)</span>
+<span class="fc" id="L472">	    .getText());</span>
+<span class="fc" id="L473">	bodyRequest.setApellidos(datosSession.findElement(Constantes.SES_APELLIDOS)</span>
+<span class="fc" id="L474">	    .getText());</span>
+<span class="fc" id="L475">	bodyRequest.setRazonSocial(datosSession.findElement(</span>
+<span class="fc" id="L476">	    Constantes.SES_RAZON_SOCIAL).getText());</span>
+<span class="fc" id="L477">	bodyRequest.setDireccion(datosSession.findElement(Constantes.SES_DIRECCION)</span>
+<span class="fc" id="L478">	    .getText());</span>
+<span class="fc" id="L479">	bodyRequest.setCiudad(datosSession.findElement(Constantes.SES_CIUDAD)</span>
+<span class="fc" id="L480">	    .getText());</span>
+<span class="fc" id="L481">	bodyRequest.setFlagFavorito(flagFavorito);</span>
+	// MOTOR DE PAGOS
+<span class="fc" id="L483">	bodyRequest.setIsPaymentEngine(paramComprasyPagos.getIsPaymentEngine());</span>
+	// MOTOR DE PAGOS
+<span class="fc" id="L485">	log.info(&quot;flagPivot pagarDocumento: &quot;</span>
+<span class="fc" id="L486">	    + utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L487">	        Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="fc" id="L488">	bodyRequest.setflagPivot(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L489">	    Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="fc" id="L490">	log.info(&quot;flagPivot - pagarDocumento BodyRequest:&quot;</span>
+<span class="fc" id="L491">	    + bodyRequest.getflagPivot());</span>
+<span class="fc" id="L492">	bodyRequest.setCodCliente(datosSession.findElement(</span>
+<span class="fc" id="L493">	    Constantes.SES_COD_CLIENTE).getText());</span>
+<span class="fc" id="L494">	bodyRequest.setCsIdPub(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L495">	    Constantes.SES_CSIDPUB));</span>
+<span class="fc" id="L496">	log.info(&quot;CsIdPub - BodyRequest:&quot; + bodyRequest.getCsIdPub());</span>
+<span class="fc" id="L497">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+
+<span class="fc" id="L499">	bodyRequest.setMarketActivity(paramComprasyPagos.getMarketActivity());</span>
+
+<span class="fc" id="L501">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyValidarProductoCompra(WebAppAccess webAppAccess,
+	  BodyRequest bodyRequest, ParamComprasyPagos paramComprasyPagos) {
+
+<span class="nc" id="L507">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L508">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc bnc" id="L509" title="All 2 branches missed.">	String idProductoDeCompra = paramComprasyPagos.getIdProductoDeCompra() != null ? paramComprasyPagos</span>
+<span class="nc" id="L510">	    .getIdProductoDeCompra() : &quot;&quot;;</span>
+<span class="nc bnc" id="L511" title="All 2 branches missed.">	String idCategoriaDeCompra = paramComprasyPagos.getIdCategoriaDeCompra() != null ? paramComprasyPagos</span>
+<span class="nc" id="L512">	    .getIdCategoriaDeCompra() : &quot;&quot;;</span>
+<span class="nc bnc" id="L513" title="All 2 branches missed.">	String tipoValidacion = paramComprasyPagos.getTipoValidacion() != null ? paramComprasyPagos</span>
+<span class="nc" id="L514">	    .getTipoValidacion() : &quot;&quot;;</span>
+<span class="nc bnc" id="L515" title="All 2 branches missed.">	String vigenciaProducto = paramComprasyPagos.getVigenciaProducto() != null ? paramComprasyPagos</span>
+<span class="nc" id="L516">	    .getVigenciaProducto() : &quot;&quot;;</span>
+
+<span class="nc" id="L518">	bodyRequest.setTipoValidacion(tipoValidacion);</span>
+<span class="nc" id="L519">	bodyRequest.setVigenciaProducto(vigenciaProducto);</span>
+<span class="nc" id="L520">	bodyRequest.setIdCategoriaDeCompra(idCategoriaDeCompra);</span>
+<span class="nc" id="L521">	bodyRequest.setIdProductoDeCompra(idProductoDeCompra);</span>
+<span class="nc" id="L522">	bodyRequest.setIdContrato(datosSession.findElement(</span>
+<span class="nc" id="L523">	    Constantes.SES_CONTRACT_NUMBER).getText());</span>
+
+<span class="nc" id="L525">	log.info(&quot;flagPivot ValidarProductoCompra: &quot;</span>
+<span class="nc" id="L526">	    + utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L527">	        Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="nc" id="L528">	bodyRequest.setflagPivot(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L529">	    Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="nc" id="L530">	log.info(&quot;flagPivot - ValidarProductoCompra BodyRequest:&quot;</span>
+<span class="nc" id="L531">	    + bodyRequest.getflagPivot());</span>
+
+<span class="nc" id="L533">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyEnviarValidarToken(WebAppAccess webAppAccess,
+	  String requestJson, BodyRequest bodyRequest, int tipoRequest) {
+<span class="nc" id="L538">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L539">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L540">	ParamValidarUsuario param = new ParamValidarUsuario();</span>
+
+	try {
+<span class="nc" id="L543">	  param = mapper.readValue(requestJson, ParamValidarUsuario.class);</span>
+
+<span class="nc" id="L545">	} catch (Exception e) {</span>
+<span class="nc" id="L546">	  log.info(&quot;error mapeo parï¿½metros :&quot; + e);</span>
+	}
+
+<span class="nc" id="L549">	String tipoDocumento = datosSession.findElement(Constantes.SES_TIPO_DOC)</span>
+<span class="nc" id="L550">	    .getText();</span>
+<span class="nc" id="L551">	String numeroDocumento = datosSession.findElement(</span>
+<span class="nc" id="L552">	    Constantes.SES_NUM_DOCUMENTO).getText();</span>
+<span class="nc" id="L553">	String iporigen = datosSession.findElement(Constantes.SES_WS_IP).getText();</span>
+<span class="nc" id="L554">	String mailCelEnvio = param.getMailCelEnvio();</span>
+
+<span class="nc" id="L556">	bodyRequest.setTipoDocumento(tipoDocumento);</span>
+<span class="nc" id="L557">	bodyRequest.setNumeroDocumento(numeroDocumento);</span>
+
+	// Sobreescribir el numero enviado por el front
+<span class="nc" id="L560">	bodyRequest.setMailCelEnvio(datosSession.findElement(</span>
+<span class="nc" id="L561">	    Constantes.SES_ID_PRODUCTO_SERVICIO).getText());</span>
+
+<span class="nc bnc" id="L563" title="All 2 branches missed.">	if (tipoRequest == Constantes.TOKEN_SMS_ENVIAR) {</span>
+<span class="nc" id="L564">	  bodyRequest.setIporigen(iporigen);</span>
+<span class="nc" id="L565">	} else {</span>
+<span class="nc" id="L566">	  String codigoSecreto = param.getCodigoSecreto();</span>
+<span class="nc" id="L567">	  bodyRequest.setCodigoSecreto(codigoSecreto);</span>
+	}
+
+<span class="nc" id="L570">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyEnviarNotificaciones(WebAppAccess webAppAccess,
+	  String requestJson) {
+<span class="nc" id="L575">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L576">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L577">	ParamValidarUsuario param = new ParamValidarUsuario();</span>
+<span class="nc" id="L578">	BodyRequest bodyRequest = new BodyRequest();</span>
+	try {
+<span class="nc" id="L580">	  param = mapper.readValue(requestJson, ParamValidarUsuario.class);</span>
+
+<span class="nc" id="L582">	} catch (Exception e) {</span>
+<span class="nc" id="L583">	  log.info(&quot;error mapeo parï¿½metros :&quot; + e);</span>
+	}
+
+<span class="nc" id="L586">	String mailNotificacion = param.getEmail();</span>
+<span class="nc" id="L587">	String flagEstadoMail = param.getFlagEstadoMail();</span>
+<span class="nc" id="L588">	String idTransaccionCompra = param.getIdTransaccionCompra();</span>
+<span class="nc bnc" id="L589" title="All 2 branches missed.">	String urlNotificacionImage = param.getNotificacionURLImage() != null ? param</span>
+<span class="nc" id="L590">	    .getNotificacionURLImage() : &quot;&quot;;</span>
+<span class="nc bnc" id="L591" title="All 2 branches missed.">	String fechaSorteoCanje = param.getFechaSorteoCanje() != null ? param</span>
+<span class="nc" id="L592">	    .getFechaSorteoCanje() : &quot;&quot;;</span>
+<span class="nc bnc" id="L593" title="All 2 branches missed.">	String asuntoCorreoCanje = param.getAsuntoCorreoCanje() != null ? param</span>
+<span class="nc" id="L594">	    .getAsuntoCorreoCanje() : &quot;&quot;;</span>
+<span class="nc bnc" id="L595" title="All 2 branches missed.">	String textoNotificacionCorreoCanje = param</span>
+<span class="nc" id="L596">	    .getTextoNotificacionCorreoCanje() != null ? param</span>
+<span class="nc" id="L597">	    .getTextoNotificacionCorreoCanje() : &quot;&quot;;</span>
+<span class="nc bnc" id="L598" title="All 2 branches missed.">	String linkCondicionesSorteo = param.getLinkCondicionesSorteo() != null ? param</span>
+<span class="nc" id="L599">	    .getLinkCondicionesSorteo() : &quot;&quot;;</span>
+<span class="nc bnc" id="L600" title="All 2 branches missed.">	String codigoCategoria = param.getCodigoCategoria() != null ? param</span>
+<span class="nc" id="L601">	    .getCodigoCategoria() : &quot;&quot;;</span>
+
+<span class="nc" id="L603">	bodyRequest.setEmail(mailNotificacion);</span>
+<span class="nc" id="L604">	bodyRequest.setFlagEstadoMail(flagEstadoMail);</span>
+<span class="nc" id="L605">	bodyRequest.setIdTransaccionCompra(idTransaccionCompra);</span>
+<span class="nc" id="L606">	bodyRequest.setIdProductoServicio(datosSession.findElement(</span>
+<span class="nc" id="L607">	    Constantes.SES_ID_PRODUCTO_SERVICIO).getText());</span>
+<span class="nc" id="L608">	bodyRequest.setNotificacionURLImage(urlNotificacionImage);</span>
+<span class="nc" id="L609">	bodyRequest.setFechaSorteoCanje(fechaSorteoCanje);</span>
+<span class="nc" id="L610">	bodyRequest.setAsuntoCorreoCanje(asuntoCorreoCanje);</span>
+<span class="nc" id="L611">	bodyRequest.setTextoNotificacionCorreoCanje(textoNotificacionCorreoCanje);</span>
+<span class="nc" id="L612">	bodyRequest.setLinkCondicionesSorteo(linkCondicionesSorteo);</span>
+<span class="nc" id="L613">	bodyRequest.setCodigoCategoria(codigoCategoria);</span>
+<span class="nc" id="L614">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+<span class="nc" id="L615">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyValidacionesLDAP(WebAppAccess webAppAccess,
+	  String requestJson, int tipoRequest) {
+<span class="nc" id="L620">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L621">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L622">	ParamValidarUsuario param = new ParamValidarUsuario();</span>
+<span class="nc" id="L623">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="nc" id="L624">	BodyAuditoria bodyAuditoria = new BodyAuditoria();</span>
+
+	try {
+<span class="nc" id="L627">	  param = mapper.readValue(requestJson, ParamValidarUsuario.class);</span>
+
+<span class="nc" id="L629">	} catch (Exception e) {</span>
+<span class="nc" id="L630">	  log.info(&quot;error mapeo parï¿½metros :&quot; + e);</span>
+	}
+<span class="nc" id="L632">	String mail = param.getMail();</span>
+<span class="nc" id="L633">	String contrasena = param.getContrasena();</span>
+
+<span class="nc" id="L635">	bodyAuditoria.setIdTransaccional(datosSession.findElement(</span>
+<span class="nc" id="L636">	    Constantes.SES_ID_TRANSACCION).getText());</span>
+<span class="nc" id="L637">	bodyAuditoria</span>
+<span class="nc" id="L638">	    .setIdAplicacionSolicitante(Constantes.VALOR_ID_APLICACION_SOLICITANTE);</span>
+<span class="nc" id="L639">	bodyAuditoria.setUsuarioLogueado(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L640">	bodyAuditoria.setFecha(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L641">	bodyAuditoria.setHora(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L642">	bodyAuditoria.setIpOrigen(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L643">	bodyAuditoria.setNombrePC(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L644">	bodyAuditoria.setUsuarioDueno(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L645">	bodyAuditoria.setUsuarioVinculado(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L646">	bodyAuditoria.setUsuarioLogueado(mail);</span>
+<span class="nc" id="L647">	bodyRequest.setBodyAuditoria(bodyAuditoria);</span>
+<span class="nc" id="L648">	bodyRequest.setMail(mail);</span>
+<span class="nc bnc" id="L649" title="All 2 branches missed.">	if (tipoRequest == 1) {</span>
+<span class="nc" id="L650">	  bodyRequest.setContrasena(contrasena);</span>
+<span class="nc bnc" id="L651" title="All 2 branches missed.">	} else if (tipoRequest == 2) {</span>
+<span class="nc" id="L652">	  bodyRequest.setFlagValidarCuentaBloqueada(Constantes.VALOR_FALSE);</span>
+	}
+
+<span class="nc" id="L655">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyValidarLineaCompra(WebAppAccess webAppAccess,
+	  String requestJson) {
+<span class="nc" id="L660">	log.info(&quot;1 : bodyValidarLineaCompra :&quot; + requestJson);</span>
+<span class="nc" id="L661">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L662">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L663">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="nc" id="L664">	BodyAuditoria bodyAuditoria = new BodyAuditoria();</span>
+<span class="nc" id="L665">	ParamValidarUsuario param = new ParamValidarUsuario();</span>
+
+	try {
+<span class="nc" id="L668">	  param = mapper.readValue(requestJson, ParamValidarUsuario.class);</span>
+
+<span class="nc" id="L670">	} catch (Exception e) {</span>
+<span class="nc" id="L671">	  log.info(&quot;error mapeo parï¿½metros :&quot; + e);</span>
+	}
+
+<span class="nc bnc" id="L674" title="All 2 branches missed.">	String email = param.getMail() != null ? param.getMail() : &quot;&quot;;</span>
+
+<span class="nc" id="L676">	BodyIdentificadorUsuario bodyUsuario = new BodyIdentificadorUsuario();</span>
+<span class="nc" id="L677">	bodyUsuario.setEmail(email);</span>
+<span class="nc" id="L678">	bodyUsuario.setNumeroDocumento(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L679">	bodyUsuario.setTipoDocumento(Constantes.VALOR_VACIO);</span>
+
+<span class="nc" id="L681">	String idCuenta = datosSession.findElement(Constantes.SES_ID_CUENTA)</span>
+<span class="nc" id="L682">	    .getText();</span>
+<span class="nc" id="L683">	String idRecibo = datosSession.findElement(Constantes.SES_ID_RECIBO)</span>
+<span class="nc" id="L684">	    .getText();</span>
+<span class="nc" id="L685">	String idProductoServicio = datosSession.findElement(</span>
+<span class="nc" id="L686">	    Constantes.SES_ID_PRODUCTO_SERVICIO).getText();</span>
+<span class="nc" id="L687">	String tipoCliente = datosSession.findElement(Constantes.SES_TIPO_CLIENTE)</span>
+<span class="nc" id="L688">	    .getText();</span>
+<span class="nc" id="L689">	String tipoLinea = datosSession.findElement(Constantes.SES_TIPO_LINEA)</span>
+<span class="nc" id="L690">	    .getText();</span>
+
+<span class="nc" id="L692">	bodyAuditoria.setIdTransaccional(datosSession.findElement(</span>
+<span class="nc" id="L693">	    Constantes.SES_ID_TRANSACCION).getText());</span>
+<span class="nc" id="L694">	bodyAuditoria</span>
+<span class="nc" id="L695">	    .setIdAplicacionSolicitante(Constantes.VALOR_ID_APLICACION_SOLICITANTE);</span>
+<span class="nc" id="L696">	bodyAuditoria.setUsuarioLogueado(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L697">	bodyAuditoria.setFecha(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L698">	bodyAuditoria.setHora(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L699">	bodyAuditoria.setIpOrigen(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L700">	bodyAuditoria.setNombrePC(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L701">	bodyAuditoria.setUsuarioDueno(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L702">	bodyAuditoria.setUsuarioLogueado(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L703">	bodyRequest.setBodyAuditoria(bodyAuditoria);</span>
+<span class="nc" id="L704">	bodyRequest.setBodyIdentificadorUsuario(bodyUsuario);</span>
+<span class="nc" id="L705">	bodyRequest.setCategoria(Constantes.VALOR_CATEGORIA);</span>
+<span class="nc" id="L706">	bodyRequest.setTipoLinea(Constantes.VALOR_TIPO_LINEA_TODOS);</span>
+<span class="nc" id="L707">	bodyRequest.setTipoCliente(datosSession.findElement(</span>
+<span class="nc" id="L708">	    Constantes.SES_TIPO_CLIENTE).getText());</span>
+<span class="nc" id="L709">	bodyRequest.setTipoPermiso(Constantes.VALOR_TIPO_PERMISO_TODOS);</span>
+<span class="nc" id="L710">	bodyRequest.setTitularidadServicio(Constantes.VALOR_TITULARIDAD);</span>
+<span class="nc" id="L711">	bodyRequest.setPagina(Constantes.VALOR_PAGINA);</span>
+<span class="nc" id="L712">	bodyRequest.setCantResultadosPagina(Constantes.VALOR_CANTIDAD_PAGINA);</span>
+<span class="nc" id="L713">	bodyRequest.setProductoPrincipalXidRecibo(Constantes.VALOR_FALSE);</span>
+<span class="nc" id="L714">	bodyRequest.setAfiliadoCorporativo(Constantes.VALOR_FALSE);</span>
+<span class="nc" id="L715">	bodyRequest.setIdCuenta(idCuenta);</span>
+<span class="nc" id="L716">	bodyRequest.setIdRecibo(idRecibo);</span>
+<span class="nc" id="L717">	bodyRequest.setIdProductoServicio(idProductoServicio);</span>
+<span class="nc" id="L718">	bodyRequest.setTipoCliente(tipoCliente);</span>
+<span class="nc" id="L719">	bodyRequest.setTipoLinea(tipoLinea);</span>
+<span class="nc" id="L720">	bodyRequest.setIdDireccion(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L721">	bodyRequest.setNombreProducto(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L722">	bodyRequest.setIdAplicacionSolicitante(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L723">	bodyRequest.setWsIp(Constantes.VALOR_VACIO);</span>
+
+<span class="nc" id="L725">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyRequestConfirmarAdelanto(WebAppAccess webAppAccess,
+	  ParamValidaciones confirmarAdelantoRequest) {
+<span class="nc" id="L730">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="nc" id="L731">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L732">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L733">	String numLinea = datosSession.findElement(Constantes.SES_NUM_LINEA)</span>
+<span class="nc" id="L734">	    .getText();</span>
+
+<span class="nc" id="L736">	bodyRequest.setTmCode(datosSession.findElement(</span>
+<span class="nc" id="L737">	    Constantes.SES_COD_PLAN_TARIFARIO).getText());</span>
+<span class="nc" id="L738">	bodyRequest.setPrepagoCode(datosSession.findElement(</span>
+<span class="nc" id="L739">	    Constantes.SES_COD_PLAN_COMERCIAL).getText());</span>
+
+<span class="nc" id="L741">	setLineaOriginal(</span>
+<span class="nc" id="L742">	    bodyRequest,</span>
+<span class="nc" id="L743">	    datosSession,</span>
+<span class="nc bnc" id="L744" title="All 2 branches missed.">	    (numLinea != Constantes.VALOR_VACIO ? numLinea : Constantes.VALOR_VACIO));</span>
+
+<span class="nc bnc" id="L746" title="All 2 branches missed.">	bodyRequest.setNumeroLinea(numLinea != Constantes.VALOR_VACIO ? numLinea</span>
+<span class="nc" id="L747">	    : Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L748">	bodyRequest.setIdProductoDeCompra(Utilitarios</span>
+<span class="nc" id="L749">	    .getValueOrDefaultString(confirmarAdelantoRequest.getProductId()));</span>
+<span class="nc" id="L750">	bodyRequest.setEmailNotificacion(Utilitarios</span>
+<span class="nc" id="L751">	    .getValueOrDefaultString(datosSession.findElement(</span>
+<span class="nc" id="L752">	        Constantes.SES_EMAIL_NOTIFICACION).getText()));</span>
+<span class="nc" id="L753">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+
+<span class="nc" id="L755">	return bodyRequest;</span>
+  }
+
+  public String setLineaOriginal(BodyRequest bodyRequest, IXml datosSession,
+	  String lineaBeneficiaria) {
+	try {
+<span class="fc" id="L761">	  String lineaPagadora = Constantes.VALOR_VACIO;</span>
+<span class="fc" id="L762">	  String lineaOriginalPrepagoCode = Constantes.VALOR_VACIO;</span>
+<span class="fc" id="L763">	  String lineaOriginalTMCode = Constantes.VALOR_VACIO;</span>
+
+<span class="fc" id="L765">	  if (datosSession.findElement(Constantes.SES_CANAL).getText()</span>
+<span class="fc bfc" id="L766" title="All 2 branches covered.">		  .equals(Constantes.MICLAROWEB_CANAL)) {</span>
+<span class="fc" id="L767">		lineaPagadora = lineaBeneficiaria;</span>
+<span class="fc" id="L768">		log.info(&quot;Linea pagadora para Portal Compras en MiClaroWeb: &quot;</span>
+<span class="fc" id="L769">		    + lineaPagadora);</span>
+<span class="fc" id="L770">		lineaOriginalPrepagoCode = bodyRequest.getPrepagoCode();</span>
+<span class="fc" id="L771">		lineaOriginalTMCode = bodyRequest.getTmCode();</span>
+<span class="fc" id="L772">	  } else {</span>
+<span class="fc" id="L773">		lineaPagadora = datosSession.findElement(Constantes.LINEA_ORIGINAL)</span>
+<span class="fc" id="L774">		    .getText();</span>
+<span class="fc" id="L775">		lineaOriginalPrepagoCode = datosSession.findElement(</span>
+<span class="fc" id="L776">		    Constantes.LINEA_ORIGINAL_PLAN_PREPAGO).getText();</span>
+<span class="fc" id="L777">		lineaOriginalTMCode = datosSession.findElement(</span>
+<span class="fc" id="L778">		    Constantes.LINEA_ORIGINAL_PLAN_TMCODE).getText();</span>
+<span class="fc" id="L779">		log.info(&quot;Linea pagadora para Portal Compras Otros Canales (No MiClaroWeb): &quot;</span>
+<span class="fc" id="L780">		    + lineaPagadora);</span>
+<span class="fc bfc" id="L781" title="All 2 branches covered.">		if (lineaPagadora == null</span>
+<span class="fc bfc" id="L782" title="All 2 branches covered.">		    || lineaPagadora.trim().equals(Constantes.VALOR_VACIO)) {</span>
+<span class="fc" id="L783">		  lineaPagadora = lineaBeneficiaria;</span>
+<span class="fc" id="L784">		  lineaOriginalPrepagoCode = bodyRequest.getPrepagoCode();</span>
+<span class="fc" id="L785">		  lineaOriginalTMCode = bodyRequest.getTmCode();</span>
+<span class="fc" id="L786">		  log.info(&quot;Linea pagadora para Portal Compras Otros Canales (No MiClaroWeb) Backup:  &quot;</span>
+<span class="fc" id="L787">			  + lineaPagadora);</span>
+		}
+	  }
+<span class="fc" id="L790">	  bodyRequest.setProductoServicioPagador(lineaPagadora);</span>
+<span class="fc" id="L791">	  bodyRequest.setPrepagoCodePagador(lineaOriginalPrepagoCode);</span>
+<span class="fc" id="L792">	  bodyRequest.setTmCodePagador(lineaOriginalTMCode);</span>
+<span class="fc" id="L793">	  return lineaPagadora;</span>
+<span class="fc" id="L794">	} catch (Exception e) {</span>
+<span class="fc" id="L795">	  bodyRequest.setProductoServicioPagador(lineaBeneficiaria);</span>
+<span class="fc" id="L796">	  bodyRequest.setPrepagoCodePagador(bodyRequest.getPrepagoCode());</span>
+<span class="fc" id="L797">	  bodyRequest.setTmCodePagador(bodyRequest.getTmCode());</span>
+<span class="fc" id="L798">	  return lineaBeneficiaria;</span>
+	}
+  }
+
+  public BodyRequest bodyRequestFavoritos(WebAppAccess webAppAccess,
+	  ParamComprasyPagos paramComprasyPagos) {
+<span class="nc" id="L804">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L805">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L806">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="nc" id="L807">	String idProductoFavorito = paramComprasyPagos.getIdProducto();</span>
+<span class="nc" id="L808">	String accion = paramComprasyPagos.getAccion();</span>
+<span class="nc" id="L809">	String idMetodoPago = paramComprasyPagos.getIdMetodoPago();</span>
+
+<span class="nc" id="L811">	String numLinea = datosSession.findElement(Constantes.SES_NUM_LINEA)</span>
+<span class="nc" id="L812">	    .getText();</span>
+
+<span class="nc bnc" id="L814" title="All 2 branches missed.">	bodyRequest.setNumeroLinea(numLinea != Constantes.VALOR_VACIO ? numLinea</span>
+<span class="nc" id="L815">	    : Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L816">	bodyRequest.setIdProducto(idProductoFavorito);</span>
+<span class="nc" id="L817">	bodyRequest.setAccion(accion);</span>
+<span class="nc" id="L818">	bodyRequest.setIdMetodoPago(idMetodoPago);</span>
+
+<span class="nc" id="L820">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+
+<span class="nc" id="L822">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyRegistrarRecargaTC(WebAppAccess webAppAccess,
+	  BodyRequest bodyRequest, ParamComprasyPagos paramComprasyPagos) {
+
+<span class="nc" id="L828">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L829">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc bnc" id="L830" title="All 2 branches missed.">	String idProductoDeCompra = paramComprasyPagos.getIdProductoDeCompra() != null ? paramComprasyPagos</span>
+<span class="nc" id="L831">	    .getIdProductoDeCompra() : &quot;&quot;;</span>
+<span class="nc bnc" id="L832" title="All 2 branches missed.">	String idCategoriaDeCompra = paramComprasyPagos.getIdCategoriaDeCompra() != null ? paramComprasyPagos</span>
+<span class="nc" id="L833">	    .getIdCategoriaDeCompra() : &quot;&quot;;</span>
+<span class="nc bnc" id="L834" title="All 2 branches missed.">	String codTipoLinea = paramComprasyPagos.getCodTipoLinea() != null ? paramComprasyPagos</span>
+<span class="nc" id="L835">	    .getCodTipoLinea() : &quot;&quot;;</span>
+<span class="nc" id="L836">	String idMetodoPago = Utilitarios.getValueOrEmptyString(paramComprasyPagos</span>
+<span class="nc" id="L837">	    .getIdMetodoPago());</span>
+<span class="nc" id="L838">	bodyRequest.setTipoTransaccion(Constantes.VALOR_TIPO_TRANSACCION_RECARGA);</span>
+<span class="nc" id="L839">	bodyRequest.setCodCliente(datosSession.findElement(</span>
+<span class="nc" id="L840">	    Constantes.SES_COD_CLIENTE).getText());</span>
+<span class="nc" id="L841">	bodyRequest</span>
+<span class="nc" id="L842">	    .setIdAplicacionSolicitante(Constantes.VALOR_ID_APLICACION_SOLICITANTE);</span>
+<span class="nc" id="L843">	bodyRequest.setOrigen(datosSession.findElement(Constantes.SES_ORIGEN)</span>
+<span class="nc" id="L844">	    .getText());</span>
+	// bodyRequest.setTipoLinea(tipoLinea);
+<span class="nc" id="L846">	bodyRequest.setCodTipoLinea(codTipoLinea);</span>
+<span class="nc" id="L847">	bodyRequest.setCodigoMoneda(Constantes.VALOR_CODIGO_MONEDA);</span>
+<span class="nc" id="L848">	bodyRequest.setIdCategoriaDeCompra(idCategoriaDeCompra);</span>
+<span class="nc" id="L849">	bodyRequest.setIdProductoDeCompra(idProductoDeCompra);</span>
+<span class="nc" id="L850">	bodyRequest.setIdMetodoPago(idMetodoPago);</span>
+
+<span class="nc" id="L852">	bodyRequest.setCategoria(Constantes.VALOR_CATEGORIA);</span>
+<span class="nc" id="L853">	bodyRequest.setIdDireccion(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L854">	bodyRequest.setIdServicioPrincipalFijo(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L855">	bodyRequest.setImportePago(Double.parseDouble(paramComprasyPagos</span>
+<span class="nc" id="L856">	    .getImportePago()));</span>
+
+<span class="nc" id="L858">	bodyRequest.setNombres(datosSession.findElement(Constantes.SES_NOMBRES)</span>
+<span class="nc" id="L859">	    .getText());</span>
+<span class="nc" id="L860">	bodyRequest.setApellidos(datosSession.findElement(Constantes.SES_APELLIDOS)</span>
+<span class="nc" id="L861">	    .getText());</span>
+<span class="nc" id="L862">	bodyRequest.setEmailNotificacion(datosSession.findElement(</span>
+<span class="nc" id="L863">	    Constantes.SES_EMAIL_NOTIFICACION).getText());</span>
+<span class="nc" id="L864">	bodyRequest.setRazonSocial(datosSession.findElement(</span>
+<span class="nc" id="L865">	    Constantes.SES_RAZON_SOCIAL).getText());</span>
+
+	// MOTOR DE PAGOS
+	try {
+<span class="nc" id="L869">	  bodyRequest.setCodigoPortal(VariablesWas.getCodigoPortalMotorPagos());</span>
+<span class="nc" id="L870">	} catch (NamingException e) {</span>
+<span class="nc" id="L871">	  log.error(e);</span>
+	}
+
+<span class="nc" id="L874">	bodyRequest.setIsPaymentEngine(paramComprasyPagos.getIsPaymentEngine());</span>
+	// MOTOR DE PAGOS
+<span class="nc" id="L876">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+
+<span class="nc" id="L878">	return bodyRequest;</span>
+  }
+
+  public BodyRequest bodyFinalizarRecargaTC(WebAppAccess webAppAccess,
+	  ParamComprasyPagos paramComprasyPagos) {
+<span class="nc" id="L883">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L884">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L885">	BodyRequest bodyRequest = new BodyRequest();</span>
+
+<span class="nc" id="L887">	String idProductoDeCompra = Utilitarios</span>
+<span class="nc" id="L888">	    .getValueOrEmptyString(paramComprasyPagos.getIdProductoDeCompra());</span>
+<span class="nc" id="L889">	String idCategoriaDeCompra = Utilitarios</span>
+<span class="nc" id="L890">	    .getValueOrEmptyString(paramComprasyPagos.getIdCategoriaDeCompra());</span>
+<span class="nc" id="L891">	String idMetodoPago = Utilitarios.getValueOrEmptyString(paramComprasyPagos</span>
+<span class="nc" id="L892">	    .getIdMetodoPago());</span>
+<span class="nc" id="L893">	String objeto = Utilitarios.getValueOrEmptyString(paramComprasyPagos</span>
+<span class="nc" id="L894">	    .getObjeto());</span>
+<span class="nc" id="L895">	String numeroOrden = Utilitarios.getValueOrEmptyString(paramComprasyPagos</span>
+<span class="nc" id="L896">	    .getNumeroOrden());</span>
+<span class="nc" id="L897">	String flagFavorito = Utilitarios.getValueOrEmptyString(paramComprasyPagos</span>
+<span class="nc" id="L898">	    .getFlagFavorito());</span>
+
+<span class="nc" id="L900">	String emailSesion = datosSession.findElement(</span>
+<span class="nc" id="L901">	    Constantes.SES_EMAIL_NOTIFICACION).getText();</span>
+
+<span class="nc" id="L903">	bodyRequest.setNumeroOrden(numeroOrden);</span>
+<span class="nc" id="L904">	bodyRequest.setObjeto(objeto);</span>
+<span class="nc" id="L905">	bodyRequest</span>
+<span class="nc bnc" id="L906" title="All 2 branches missed.">	    .setEmailNotificacion(Utilitarios.isEmailValid(emailSesion) ? emailSesion</span>
+<span class="nc" id="L907">	        : paramComprasyPagos.getEmailNotificacion());</span>
+<span class="nc" id="L908">	bodyRequest.setTmCode(datosSession.findElement(</span>
+<span class="nc" id="L909">	    Constantes.SES_COD_PLAN_TARIFARIO).getText());</span>
+<span class="nc" id="L910">	bodyRequest.setPrepagoCode(datosSession.findElement(</span>
+<span class="nc" id="L911">	    Constantes.SES_COD_PLAN_COMERCIAL).getText());</span>
+<span class="nc" id="L912">	bodyRequest.setCodigoCanal(Constantes.VALOR_ID_APLICACION_SOLICITANTE);</span>
+<span class="nc" id="L913">	bodyRequest.setIdProductoDeCompra(idProductoDeCompra);</span>
+<span class="nc" id="L914">	bodyRequest.setIdCategoriaDeCompra(idCategoriaDeCompra);</span>
+<span class="nc" id="L915">	bodyRequest.setIdMetodoPago(idMetodoPago);</span>
+
+<span class="nc" id="L917">	bodyRequest.setProductoServicioBeneficiario(datosSession.findElement(</span>
+<span class="nc" id="L918">	    Constantes.SES_ID_PRODUCTO_SERVICIO).getText());</span>
+<span class="nc" id="L919">	setLineaOriginal(bodyRequest, datosSession,</span>
+<span class="nc" id="L920">	    bodyRequest.getProductoServicioBeneficiario());</span>
+<span class="nc" id="L921">	bodyRequest.setNombres(datosSession.findElement(Constantes.SES_NOMBRES)</span>
+<span class="nc" id="L922">	    .getText());</span>
+<span class="nc" id="L923">	bodyRequest.setApellidos(datosSession.findElement(Constantes.SES_APELLIDOS)</span>
+<span class="nc" id="L924">	    .getText());</span>
+<span class="nc" id="L925">	bodyRequest.setRazonSocial(datosSession.findElement(</span>
+<span class="nc" id="L926">	    Constantes.SES_RAZON_SOCIAL).getText());</span>
+<span class="nc" id="L927">	bodyRequest.setDireccion(datosSession.findElement(Constantes.SES_DIRECCION)</span>
+<span class="nc" id="L928">	    .getText());</span>
+<span class="nc" id="L929">	bodyRequest.setCiudad(datosSession.findElement(Constantes.SES_CIUDAD)</span>
+<span class="nc" id="L930">	    .getText());</span>
+<span class="nc" id="L931">	bodyRequest.setFlagFavorito(flagFavorito);</span>
+	// MOTOR DE PAGOS
+<span class="nc" id="L933">	bodyRequest.setIsPaymentEngine(paramComprasyPagos.getIsPaymentEngine());</span>
+	// MOTOR DE PAGOS
+<span class="nc" id="L935">	log.info(&quot;flagPivot pagarDocumento: &quot;</span>
+<span class="nc" id="L936">	    + utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L937">	        Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="nc" id="L938">	bodyRequest.setflagPivot(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L939">	    Constantes.QUERY_PIVOT_LINETYPE));</span>
+<span class="nc" id="L940">	log.info(&quot;flagPivot - pagarDocumento BodyRequest:&quot;</span>
+<span class="nc" id="L941">	    + bodyRequest.getflagPivot());</span>
+<span class="nc" id="L942">	bodyRequest.setCodCliente(datosSession.findElement(</span>
+<span class="nc" id="L943">	    Constantes.SES_COD_CLIENTE).getText());</span>
+<span class="nc" id="L944">	bodyRequest.setCsIdPub(utils.getSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L945">	    Constantes.SES_CSIDPUB));</span>
+<span class="nc" id="L946">	log.info(&quot;CsIdPub - BodyRequest:&quot; + bodyRequest.getCsIdPub());</span>
+<span class="nc" id="L947">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+
+<span class="nc" id="L949">	bodyRequest.setMarketActivity(paramComprasyPagos.getMarketActivity());</span>
+<span class="nc" id="L950">	return bodyRequest;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

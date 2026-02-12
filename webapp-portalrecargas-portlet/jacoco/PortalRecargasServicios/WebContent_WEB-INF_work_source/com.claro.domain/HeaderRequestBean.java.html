@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>HeaderRequestBean.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.domain</a> &gt; <span class="el_source">HeaderRequestBean.java</span></div><h1>HeaderRequestBean.java</h1><pre class="source lang-java linenums">package com.claro.domain;
+
+import java.util.List;
+
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize.Inclusion;
+
+@JsonSerialize(include = Inclusion.NON_NULL)
+<span class="fc" id="L9">public class HeaderRequestBean {</span>
+
+  private String country;
+  private String language;
+  private String consumer;
+  private String system;
+  private String modulo;
+  private String pid;
+  private String userId;
+  private String dispositivo;
+  private String wsIp;
+  private String operation;
+  private String timestamp;
+  private String msgType;
+  private String canal;
+  private String idTransaccion;
+  private VarArg varArg;
+
+  public VarArg getVarArg() {
+<span class="fc" id="L28">	return varArg;</span>
+  }
+
+  public void setVarArg(VarArg varArg) {
+<span class="fc" id="L32">	this.varArg = varArg;</span>
+<span class="fc" id="L33">  }</span>
+
+  public String getWsIp() {
+<span class="fc" id="L36">	return wsIp;</span>
+  }
+
+  public void setWsIp(String wsIp) {
+<span class="fc" id="L40">	this.wsIp = wsIp;</span>
+<span class="fc" id="L41">  }</span>
+
+  public String getCanal() {
+<span class="fc" id="L44">	return canal;</span>
+  }
+
+  public void setCanal(String canal) {
+<span class="fc" id="L48">	this.canal = canal;</span>
+<span class="fc" id="L49">  }</span>
+
+  public String getTimestamp() {
+<span class="fc" id="L52">	return timestamp;</span>
+  }
+
+  public void setTimestamp(String timestamp) {
+<span class="fc" id="L56">	this.timestamp = timestamp;</span>
+<span class="fc" id="L57">  }</span>
+
+  public String getUserId() {
+<span class="fc" id="L60">	return userId;</span>
+  }
+
+  public void setUserId(String userId) {
+<span class="fc" id="L64">	this.userId = userId;</span>
+<span class="fc" id="L65">  }</span>
+
+  public String getSystem() {
+<span class="fc" id="L68">	return system;</span>
+  }
+
+  public void setSystem(String system) {
+<span class="fc" id="L72">	this.system = system;</span>
+<span class="fc" id="L73">  }</span>
+
+  public String getModulo() {
+<span class="fc" id="L76">	return modulo;</span>
+  }
+
+  public void setModulo(String modulo) {
+<span class="fc" id="L80">	this.modulo = modulo;</span>
+<span class="fc" id="L81">  }</span>
+
+  public String getOperation() {
+<span class="fc" id="L84">	return operation;</span>
+  }
+
+  public void setOperation(String operation) {
+<span class="fc" id="L88">	this.operation = operation;</span>
+<span class="fc" id="L89">  }</span>
+
+  public String getConsumer() {
+<span class="fc" id="L92">	return consumer;</span>
+  }
+
+  public void setConsumer(String consumer) {
+<span class="fc" id="L96">	this.consumer = consumer;</span>
+<span class="fc" id="L97">  }</span>
+
+  public String getCountry() {
+<span class="fc" id="L100">	return country;</span>
+  }
+
+  public void setCountry(String country) {
+<span class="fc" id="L104">	this.country = country;</span>
+<span class="fc" id="L105">  }</span>
+
+  public String getDispositivo() {
+<span class="fc" id="L108">	return dispositivo;</span>
+  }
+
+  public void setDispositivo(String dispositivo) {
+<span class="fc" id="L112">	this.dispositivo = dispositivo;</span>
+<span class="fc" id="L113">  }</span>
+
+  public String getLanguage() {
+<span class="fc" id="L116">	return language;</span>
+  }
+
+  public void setLanguage(String language) {
+<span class="fc" id="L120">	this.language = language;</span>
+<span class="fc" id="L121">  }</span>
+
+  public String getMsgType() {
+<span class="fc" id="L124">	return msgType;</span>
+  }
+
+  public void setMsgType(String msgType) {
+<span class="fc" id="L128">	this.msgType = msgType;</span>
+<span class="fc" id="L129">  }</span>
+
+  public String getPid() {
+<span class="fc" id="L132">	return pid;</span>
+  }
+
+  public void setPid(String pid) {
+<span class="fc" id="L136">	this.pid = pid;</span>
+<span class="fc" id="L137">  }</span>
+
+  public String getIdTransaccion() {
+<span class="fc" id="L140">	return idTransaccion;</span>
+  }
+
+  public void setIdTransaccion(String idTransaccion) {
+<span class="fc" id="L144">	this.idTransaccion = idTransaccion;</span>
+<span class="fc" id="L145">  }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

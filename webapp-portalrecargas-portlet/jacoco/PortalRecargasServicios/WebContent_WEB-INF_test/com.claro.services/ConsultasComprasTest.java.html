@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>ConsultasComprasTest.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/test</a> &gt; <a href="index.source.html" class="el_package">com.claro.services</a> &gt; <span class="el_source">ConsultasComprasTest.java</span></div><h1>ConsultasComprasTest.java</h1><pre class="source lang-java linenums">package com.claro.services;
+
+import static org.junit.Assert.*;
+
+import org.apache.log4j.BasicConfigurator;
+import org.apache.log4j.Logger;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.Spy;
+import org.mockito.junit.MockitoJUnitRunner;
+
+import com.bowstreet.util.IXml;
+import com.bowstreet.webapp.Variables;
+import com.bowstreet.webapp.WebAppAccess;
+import com.claro.domain.ParamComprasyPagos;
+import com.claro.util.Constantes;
+import static org.mockito.Mockito.when;
+
+@RunWith(MockitoJUnitRunner.class)
+<span class="fc" id="L23">public class ConsultasComprasTest {</span>
+<span class="fc" id="L24">  Logger log = Logger.getLogger(ComprasRootTest.class);</span>
+
+  ConsultasCompras consultasCompras;
+
+  @Mock
+  WebAppAccess webAppAccess;
+  @Mock
+  Variables variables;
+  @Spy
+  IXml datosSesionElement;
+  @Spy
+  IXml lineaActualElement;
+
+  @Test
+  public void printTriplica_CasoExitoso() {
+<span class="fc" id="L39">	consultasCompras = new ConsultasCompras();</span>
+<span class="fc" id="L40">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+<span class="fc" id="L41">	when(variables.getXml(Mockito.anyString())).thenReturn(datosSesionElement);</span>
+<span class="fc" id="L42">	when(datosSesionElement.findElement(Mockito.anyString())).thenReturn(</span>
+<span class="fc" id="L43">	    lineaActualElement);</span>
+<span class="fc" id="L44">	String lineaActual = &quot;974794467&quot;;</span>
+<span class="fc" id="L45">	when(lineaActualElement.getText()).thenReturn(lineaActual);</span>
+<span class="fc" id="L46">	String triplica = &quot;Triplica3&quot;;</span>
+<span class="fc" id="L47">	assertEquals(String.format(&quot;tiene triplica: linea %s tiene %s&quot;,</span>
+<span class="fc" id="L48">	    lineaActual, triplica), consultasCompras.printTriplica(webAppAccess,</span>
+<span class="fc" id="L49">	    triplica));</span>
+<span class="fc" id="L50">  }</span>
+
+  @Test
+  public void printTriplica_CasoCuandoRetornaNul() {
+<span class="fc" id="L54">	consultasCompras = new ConsultasCompras();</span>
+<span class="fc" id="L55">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+<span class="fc" id="L56">	when(variables.getXml(Mockito.anyString())).thenReturn(null);</span>
+<span class="fc" id="L57">	assertEquals(Constantes.VALOR_VACIO,</span>
+<span class="fc" id="L58">	    consultasCompras.printTriplica(webAppAccess, &quot;Triplica3&quot;));</span>
+<span class="fc" id="L59">  }</span>
+
+  @Test
+  public void printTriplica_CasoExitoso_EmptyStringLineaActual() {
+<span class="fc" id="L63">	consultasCompras = new ConsultasCompras();</span>
+<span class="fc" id="L64">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+<span class="fc" id="L65">	when(variables.getXml(Mockito.anyString())).thenReturn(datosSesionElement);</span>
+<span class="fc" id="L66">	when(datosSesionElement.findElement(Mockito.anyString())).thenReturn(null);</span>
+<span class="fc" id="L67">	String triplica = &quot;Triplica3&quot;;</span>
+<span class="fc" id="L68">	consultasCompras.printTriplica(webAppAccess, triplica);</span>
+<span class="fc" id="L69">	assertEquals(String.format(&quot;tiene triplica: linea %s tiene %s&quot;,</span>
+<span class="fc" id="L70">	    Constantes.VALOR_VACIO, triplica), consultasCompras.printTriplica(</span>
+<span class="fc" id="L71">	    webAppAccess, triplica));</span>
+
+<span class="fc" id="L73">  }</span>
+
+  @Test
+  public void fillRecomendadosRequestParams() {
+<span class="fc" id="L77">	consultasCompras = new ConsultasCompras();</span>
+<span class="fc" id="L78">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="fc" id="L79">	consultasCompras.fillRecomendadosRequestParams(</span>
+<span class="fc" id="L80">	    Constantes.PONTIS_ENABLED_FLAG, paramComprasyPagos,</span>
+<span class="fc" id="L81">	    Constantes.VALOR_BUSQUEDA_TRIPLICA);</span>
+<span class="fc" id="L82">	assertEquals(String.valueOf(Constantes.VALOR_BUSQUEDA_PONTIS),</span>
+<span class="fc" id="L83">	    paramComprasyPagos.getIdCategoria());</span>
+<span class="fc" id="L84">	assertEquals(String.valueOf(Constantes.VALOR_BUSQUEDA_TRIPLICA),</span>
+<span class="fc" id="L85">	    paramComprasyPagos.getCodigoCategoria());</span>
+
+<span class="fc" id="L87">	consultasCompras.fillRecomendadosRequestParams(</span>
+<span class="fc" id="L88">	    Constantes.PONTIS_ENABLED_FLAG, paramComprasyPagos,</span>
+<span class="fc" id="L89">	    Constantes.VALOR_BUSQUEDA_SOLO_OFERTAS);</span>
+<span class="fc" id="L90">	assertEquals(String.valueOf(Constantes.VALOR_BUSQUEDA_PONTIS),</span>
+<span class="fc" id="L91">	    paramComprasyPagos.getIdCategoria());</span>
+<span class="fc" id="L92">	assertEquals(String.valueOf(Constantes.VALOR_BUSQUEDA_SOLO_OFERTAS),</span>
+<span class="fc" id="L93">	    paramComprasyPagos.getCodigoCategoria());</span>
+
+<span class="fc" id="L95">	consultasCompras.fillRecomendadosRequestParams(</span>
+<span class="fc" id="L96">	    Constantes.PONTIS_ENABLED_FLAG + &quot;xxx&quot;, paramComprasyPagos,</span>
+<span class="fc" id="L97">	    Constantes.VALOR_BUSQUEDA_SOLO_OFERTAS);</span>
+<span class="fc" id="L98">	assertEquals(String.valueOf(Constantes.VALOR_BUSQUEDA_SOLO_OFERTAS),</span>
+<span class="fc" id="L99">	    paramComprasyPagos.getIdCategoria());</span>
+<span class="fc" id="L100">	assertEquals(String.valueOf(Constantes.VALOR_BUSQUEDA_SOLO_OFERTAS),</span>
+<span class="fc" id="L101">	    paramComprasyPagos.getCodigoCategoria());</span>
+
+<span class="fc" id="L103">	consultasCompras.fillRecomendadosRequestParams(</span>
+<span class="fc" id="L104">	    Constantes.PONTIS_ENABLED_FLAG + &quot;xxx&quot;, paramComprasyPagos,</span>
+<span class="fc" id="L105">	    Constantes.VALOR_BUSQUEDA_TRIPLICA);</span>
+<span class="fc" id="L106">	assertEquals(String.valueOf(Constantes.VALOR_BUSQUEDA_TRIPLICA),</span>
+<span class="fc" id="L107">	    paramComprasyPagos.getIdCategoria());</span>
+<span class="fc" id="L108">	assertEquals(String.valueOf(Constantes.VALOR_BUSQUEDA_TRIPLICA),</span>
+<span class="fc" id="L109">	    paramComprasyPagos.getCodigoCategoria());</span>
+
+<span class="fc" id="L111">	consultasCompras.fillRecomendadosRequestParams(null, paramComprasyPagos,</span>
+<span class="fc" id="L112">	    Constantes.VALOR_BUSQUEDA_TRIPLICA);</span>
+<span class="fc" id="L113">	assertEquals(String.valueOf(Constantes.VALOR_BUSQUEDA_TRIPLICA),</span>
+<span class="fc" id="L114">	    paramComprasyPagos.getIdCategoria());</span>
+<span class="fc" id="L115">	assertEquals(String.valueOf(Constantes.VALOR_BUSQUEDA_TRIPLICA),</span>
+<span class="fc" id="L116">	    paramComprasyPagos.getCodigoCategoria());</span>
+
+<span class="fc" id="L118">	consultasCompras.fillRecomendadosRequestParams(&quot;&quot;, paramComprasyPagos,</span>
+<span class="fc" id="L119">	    Constantes.VALOR_BUSQUEDA_SOLO_OFERTAS);</span>
+<span class="fc" id="L120">	assertEquals(String.valueOf(Constantes.VALOR_BUSQUEDA_SOLO_OFERTAS),</span>
+<span class="fc" id="L121">	    paramComprasyPagos.getIdCategoria());</span>
+<span class="fc" id="L122">	assertEquals(String.valueOf(Constantes.VALOR_BUSQUEDA_SOLO_OFERTAS),</span>
+<span class="fc" id="L123">	    paramComprasyPagos.getCodigoCategoria());</span>
+<span class="fc" id="L124">  }</span>
+
+  @Test
+  public void getPontisEnabledStatus() {
+<span class="fc" id="L128">	consultasCompras = new ConsultasCompras();</span>
+<span class="fc" id="L129">	String mensajeLog = &quot;[Tx=111]&quot;;</span>
+	// isPontisEnabled viene con flag 1 activo
+<span class="fc" id="L131">	String requestJson = &quot;{\&quot;msisdn\&quot;:\&quot;51973584793\&quot;,\&quot;codigocaptcha\&quot;:null,\&quot;fuenteIngreso\&quot;:null,\&quot;autenticado\&quot;:null,\&quot;isPontisEnabled\&quot;:\&quot;1\&quot;}&quot;;</span>
+<span class="fc" id="L132">	String pontisEnabledStatus = consultasCompras.getPontisEnabledStatus(</span>
+<span class="fc" id="L133">	    requestJson, mensajeLog);</span>
+<span class="fc" id="L134">	assertEquals(Constantes.PONTIS_ENABLED_FLAG, pontisEnabledStatus);</span>
+	// isPontisEnabled viene con flag 0 apagado
+<span class="fc" id="L136">	requestJson = &quot;{\&quot;msisdn\&quot;:\&quot;51973584793\&quot;,\&quot;codigocaptcha\&quot;:null,\&quot;fuenteIngreso\&quot;:null,\&quot;autenticado\&quot;:null,\&quot;isPontisEnabled\&quot;:\&quot;0\&quot;}&quot;;</span>
+<span class="fc" id="L137">	assertEquals(Constantes.PONTIS_DISABLED_FLAG,</span>
+<span class="fc" id="L138">	    consultasCompras.getPontisEnabledStatus(requestJson, mensajeLog));</span>
+	// isPontisEnabled viene con flag diferente a 0 y 1
+<span class="fc" id="L140">	requestJson = &quot;{\&quot;msisdn\&quot;:\&quot;51973584793\&quot;,\&quot;codigocaptcha\&quot;:null,\&quot;fuenteIngreso\&quot;:null,\&quot;autenticado\&quot;:null,\&quot;isPontisEnabled\&quot;:\&quot;434\&quot;}&quot;;</span>
+<span class="fc" id="L141">	assertEquals(Constantes.PONTIS_DISABLED_FLAG,</span>
+<span class="fc" id="L142">	    consultasCompras.getPontisEnabledStatus(requestJson, mensajeLog));</span>
+	// isPontisEnabled viene con otro nombre
+<span class="fc" id="L144">	requestJson = &quot;{\&quot;msisdn\&quot;:\&quot;51973584793\&quot;,\&quot;codigocaptcha\&quot;:null,\&quot;fuenteIngreso\&quot;:null,\&quot;autenticado\&quot;:null,\&quot;isPontisEndabled\&quot;:\&quot;1\&quot;}&quot;;</span>
+<span class="fc" id="L145">	assertEquals(Constantes.PONTIS_DISABLED_FLAG,</span>
+<span class="fc" id="L146">	    consultasCompras.getPontisEnabledStatus(requestJson, mensajeLog));</span>
+	// isPontisEnabled no aparece en json
+<span class="fc" id="L148">	requestJson = &quot;{\&quot;msisdn\&quot;:\&quot;51973584793\&quot;,\&quot;codigocaptcha\&quot;:null,\&quot;fuenteIngreso\&quot;:null,\&quot;autenticado\&quot;:null}&quot;;</span>
+<span class="fc" id="L149">	assertEquals(Constantes.PONTIS_DISABLED_FLAG,</span>
+<span class="fc" id="L150">	    consultasCompras.getPontisEnabledStatus(requestJson, mensajeLog));</span>
+
+	// isPontisEnabled null
+<span class="fc" id="L153">	requestJson = &quot;{\&quot;msisdn\&quot;:\&quot;51973584793\&quot;,\&quot;codigocaptcha\&quot;:null,\&quot;fuenteIngreso\&quot;:null,\&quot;autenticado\&quot;:null,\&quot;isPontisEnabled\&quot;:null}&quot;;</span>
+<span class="fc" id="L154">	assertEquals(Constantes.PONTIS_DISABLED_FLAG,</span>
+<span class="fc" id="L155">	    consultasCompras.getPontisEnabledStatus(requestJson, mensajeLog));</span>
+<span class="fc" id="L156">	assertEquals(Constantes.PONTIS_DISABLED_FLAG,</span>
+<span class="fc" id="L157">	    consultasCompras.getPontisEnabledStatus(requestJson, mensajeLog));</span>
+
+<span class="fc" id="L159">  }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

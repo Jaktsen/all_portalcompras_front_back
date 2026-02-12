@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>BodyAuditoria.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.domain</a> &gt; <span class="el_source">BodyAuditoria.java</span></div><h1>BodyAuditoria.java</h1><pre class="source lang-java linenums">package com.claro.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize.Inclusion;
+
+@JsonSerialize(include = Inclusion.NON_NULL)
+<span class="nc" id="L7">public class BodyAuditoria {</span>
+
+  private String idTransaccional;
+  private String idAplicacionSolicitante;
+  private String usuarioLogueado;
+  private String fecha;
+  private String hora;
+  private String ipOrigen;
+  private String usuarioDueno;
+  private String usuarioVinculado;
+  private String nombrePC;
+
+  public String getNombrePC() {
+<span class="nc" id="L20">	return nombrePC;</span>
+  }
+
+  public void setNombrePC(String nombrePC) {
+<span class="nc" id="L24">	this.nombrePC = nombrePC;</span>
+<span class="nc" id="L25">  }</span>
+
+  public String getIdTransaccional() {
+<span class="nc" id="L28">	return idTransaccional;</span>
+  }
+
+  public void setIdTransaccional(String idTransaccional) {
+<span class="nc" id="L32">	this.idTransaccional = idTransaccional;</span>
+<span class="nc" id="L33">  }</span>
+
+  public String getIdAplicacionSolicitante() {
+<span class="nc" id="L36">	return idAplicacionSolicitante;</span>
+  }
+
+  public void setIdAplicacionSolicitante(String idAplicacionSolicitante) {
+<span class="nc" id="L40">	this.idAplicacionSolicitante = idAplicacionSolicitante;</span>
+<span class="nc" id="L41">  }</span>
+
+  public String getUsuarioLogueado() {
+<span class="nc" id="L44">	return usuarioLogueado;</span>
+  }
+
+  public void setUsuarioLogueado(String usuarioLogueado) {
+<span class="nc" id="L48">	this.usuarioLogueado = usuarioLogueado;</span>
+<span class="nc" id="L49">  }</span>
+
+  public String getFecha() {
+<span class="nc" id="L52">	return fecha;</span>
+  }
+
+  public void setFecha(String fecha) {
+<span class="nc" id="L56">	this.fecha = fecha;</span>
+<span class="nc" id="L57">  }</span>
+
+  public String getHora() {
+<span class="nc" id="L60">	return hora;</span>
+  }
+
+  public void setHora(String hora) {
+<span class="nc" id="L64">	this.hora = hora;</span>
+<span class="nc" id="L65">  }</span>
+
+  public String getIpOrigen() {
+<span class="nc" id="L68">	return ipOrigen;</span>
+  }
+
+  public void setIpOrigen(String ipOrigen) {
+<span class="nc" id="L72">	this.ipOrigen = ipOrigen;</span>
+<span class="nc" id="L73">  }</span>
+
+  public String getUsuarioDueno() {
+<span class="nc" id="L76">	return usuarioDueno;</span>
+  }
+
+  public void setUsuarioDueno(String usuarioDueno) {
+<span class="nc" id="L80">	this.usuarioDueno = usuarioDueno;</span>
+<span class="nc" id="L81">  }</span>
+
+  public String getUsuarioVinculado() {
+<span class="nc" id="L84">	return usuarioVinculado;</span>
+  }
+
+  public void setUsuarioVinculado(String usuarioVinculado) {
+<span class="nc" id="L88">	this.usuarioVinculado = usuarioVinculado;</span>
+<span class="nc" id="L89">  }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

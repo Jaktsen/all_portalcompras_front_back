@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>SetearVariablesSession.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.util</a> &gt; <span class="el_source">SetearVariablesSession.java</span></div><h1>SetearVariablesSession.java</h1><pre class="source lang-java linenums">package com.claro.util;
+
+import java.io.IOException;
+import java.io.Serializable;
+
+import javax.naming.NamingException;
+
+import org.apache.log4j.Logger;
+import com.bowstreet.util.IXml;
+import com.bowstreet.webapp.WebAppAccess;
+import com.claro.domain.ParamRequest;
+import com.claro.services.ComprasyPagos;
+
+<span class="fc" id="L14">public class SetearVariablesSession implements Serializable {</span>
+
+  private static final long serialVersionUID = 1L;
+<span class="fc" id="L17">  private static Utils utils = new Utils();</span>
+
+<span class="fc" id="L19">  private static final Logger log = Logger</span>
+<span class="fc" id="L20">	  .getLogger(SetearVariablesSession.class);</span>
+
+  public void setearDatosLineaSession(WebAppAccess webAppAccess,
+	  IXml xmlDatosLinea) {
+<span class="nc" id="L24">	log.info(&quot;Inicio setearDatosLineaSession&quot;);</span>
+	try {
+<span class="nc" id="L26">	  IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L27">		  Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L28">	  IXml datosdeLinea = xmlDatosLinea</span>
+<span class="nc" id="L29">		  .findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L30">		  .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L31">		  .findElement(Constantes.RESPONSE_DATOS_LINEA);</span>
+
+<span class="nc" id="L33">	  saveOriginLineAdditionalData(datosSession, datosdeLinea);</span>
+
+<span class="nc" id="L35">	  setSessionVariableDatosLineaToDatosSesionSafely(datosSession,</span>
+<span class="nc" id="L36">		  datosdeLinea, Constantes.SES_COD_PLAN_TARIFARIO);</span>
+
+<span class="nc" id="L38">	  setSessionVariableDatosLineaToDatosSesionSafely(datosSession,</span>
+<span class="nc" id="L39">		  datosdeLinea, Constantes.SES_DESC_PLAN_TARIFARIO);</span>
+
+<span class="nc" id="L41">	  String idCuenta = datosdeLinea.findElement(Constantes.SES_ID_CUENTA)</span>
+<span class="nc" id="L42">		  .getText();</span>
+<span class="nc" id="L43">	  datosSession.findElement(Constantes.SES_ID_CUENTA).setText(idCuenta);</span>
+<span class="nc" id="L44">	  String idRecibo = datosdeLinea.findElement(Constantes.SES_ID_RECIBO)</span>
+<span class="nc" id="L45">		  .getText();</span>
+<span class="nc" id="L46">	  datosSession.findElement(Constantes.SES_ID_RECIBO).setText(idRecibo);</span>
+<span class="nc" id="L47">	  String codcliente = datosdeLinea.findElement(Constantes.SES_COD_CLIENTE)</span>
+<span class="nc" id="L48">		  .getText();</span>
+<span class="nc" id="L49">	  datosSession.findElement(Constantes.SES_COD_CLIENTE).setText(codcliente);</span>
+<span class="nc" id="L50">	  String contractNumber = datosdeLinea.findElement(</span>
+<span class="nc" id="L51">		  Constantes.SES_CONTRACT_NUMBER).getText();</span>
+<span class="nc" id="L52">	  datosSession.findElement(Constantes.SES_CONTRACT_NUMBER).setText(</span>
+<span class="nc" id="L53">		  contractNumber);</span>
+
+<span class="nc" id="L55">	  String custCode = datosdeLinea.findElement(Constantes.SES_CUST_CODE)</span>
+<span class="nc" id="L56">		  .getText();</span>
+<span class="nc" id="L57">	  log.info(&quot;custCode  : &quot; + custCode);</span>
+<span class="nc" id="L58">	  datosSession.findElement(Constantes.SES_CUST_CODE).setText(custCode);</span>
+
+	  try {
+<span class="nc" id="L61">		String emailNotificacion = datosdeLinea.findElement(</span>
+<span class="nc" id="L62">		    Constantes.SES_EMAIL_NOTIFICACION).getText();</span>
+<span class="nc" id="L63">		datosSession.findElement(Constantes.SES_EMAIL_NOTIFICACION).setText(</span>
+<span class="nc" id="L64">		    emailNotificacion);</span>
+<span class="nc" id="L65">	  } catch (Exception e) {</span>
+<span class="nc" id="L66">		log.error(&quot;Error seteando emailNotificacion&quot;);</span>
+	  }
+
+<span class="nc" id="L69">	  String customerStatus = datosdeLinea.findElement(</span>
+<span class="nc" id="L70">		  Constantes.SES_CUSTOMER_STATUS).getText();</span>
+<span class="nc" id="L71">	  datosSession.findElement(Constantes.SES_CUSTOMER_STATUS).setText(</span>
+<span class="nc" id="L72">		  customerStatus);</span>
+<span class="nc" id="L73">	  String descTipoDoc = datosdeLinea.findElement(</span>
+<span class="nc" id="L74">		  Constantes.SES_DESC_TIPO_DOC).getText();</span>
+<span class="nc" id="L75">	  datosSession.findElement(Constantes.SES_DESC_TIPO_DOC).setText(</span>
+<span class="nc" id="L76">		  descTipoDoc);</span>
+<span class="nc" id="L77">	  String emailAnonimo = datosdeLinea.findElement(</span>
+<span class="nc" id="L78">		  Constantes.SES_EMAIL_ANONIMO).getText();</span>
+<span class="nc" id="L79">	  datosSession.findElement(Constantes.SES_EMAIL_ANONIMO).setText(</span>
+<span class="nc" id="L80">		  emailAnonimo);</span>
+<span class="nc" id="L81">	  String emailClaro = datosdeLinea.findElement(Constantes.SES_EMAIL_CLARO)</span>
+<span class="nc" id="L82">		  .getText();</span>
+<span class="nc" id="L83">	  datosSession.findElement(Constantes.SES_EMAIL_CLARO).setText(emailClaro);</span>
+<span class="nc" id="L84">	  String idCustomer = datosdeLinea.findElement(Constantes.SES_ID_CUSTOMER)</span>
+<span class="nc" id="L85">		  .getText();</span>
+<span class="nc" id="L86">	  datosSession.findElement(Constantes.SES_ID_CUSTOMER).setText(idCustomer);</span>
+<span class="nc" id="L87">	  String idUsuClaro = datosdeLinea.findElement(</span>
+<span class="nc" id="L88">		  Constantes.SES_ID_USUARIO_CLARO).getText();</span>
+<span class="nc" id="L89">	  datosSession.findElement(Constantes.SES_ID_USUARIO_CLARO).setText(</span>
+<span class="nc" id="L90">		  idUsuClaro);</span>
+<span class="nc" id="L91">	  String numDocUsuarioClaro = datosdeLinea.findElement(</span>
+<span class="nc" id="L92">		  Constantes.SES_NUM_DOC_USUARIO_CLARO).getText();</span>
+<span class="nc" id="L93">	  datosSession.findElement(Constantes.SES_NUM_DOC_USUARIO_CLARO).setText(</span>
+<span class="nc" id="L94">		  numDocUsuarioClaro);</span>
+<span class="nc" id="L95">	  String numLinea = datosdeLinea.findElement(Constantes.SES_NUM_LINEA)</span>
+<span class="nc" id="L96">		  .getText();</span>
+<span class="nc" id="L97">	  datosSession.findElement(Constantes.SES_NUM_LINEA).setText(numLinea);</span>
+<span class="nc" id="L98">	  String origen = datosdeLinea.findElement(Constantes.SES_ORIGEN).getText();</span>
+<span class="nc" id="L99">	  datosSession.findElement(Constantes.SES_ORIGEN).setText(origen);</span>
+<span class="nc" id="L100">	  String numDoc = datosdeLinea.findElement(Constantes.SES_NUM_DOCUMENTO)</span>
+<span class="nc" id="L101">		  .getText();</span>
+<span class="nc" id="L102">	  datosSession.findElement(Constantes.SES_NUM_DOCUMENTO).setText(numDoc);</span>
+<span class="nc" id="L103">	  String tipoDoc = datosdeLinea.findElement(Constantes.SES_TIPO_DOC)</span>
+<span class="nc" id="L104">		  .getText();</span>
+<span class="nc" id="L105">	  datosSession.findElement(Constantes.SES_TIPO_DOC).setText(tipoDoc);</span>
+<span class="nc" id="L106">	  String tipoUsuaior = datosdeLinea.findElement(</span>
+<span class="nc" id="L107">		  Constantes.SES_TIPO_USUARIO_CLARO).getText();</span>
+	  
+<span class="nc" id="L109">	  setSessionVariableDatosLineaToDatosSesionSafely(datosSession,datosdeLinea, Constantes.SES_CODIGO_TIPO_LINEA);</span>
+<span class="nc" id="L110">	  setSessionVariableDatosLineaToDatosSesionSafely(datosSession,datosdeLinea, Constantes.SES_CODIGO_TIPO_PLAN);</span>
+	  
+<span class="nc" id="L112">	  datosSession.findElement(Constantes.SES_TIPO_USUARIO_CLARO).setText(</span>
+<span class="nc" id="L113">		  tipoUsuaior);</span>
+
+<span class="nc" id="L115">	  setSessionVariableDatosLineaToDatosSesionSafely(datosSession,</span>
+<span class="nc" id="L116">		  datosdeLinea, Constantes.SES_COD_PLAN_COMERCIAL);</span>
+
+<span class="nc" id="L118">	  setSessionVariableDatosLineaToDatosSesionSafely(datosSession,</span>
+<span class="nc" id="L119">		  datosdeLinea, Constantes.SES_PLAN);</span>
+
+<span class="nc" id="L121">	  String nombres = datosdeLinea.findElement(Constantes.SES_NOMBRES)</span>
+<span class="nc" id="L122">		  .getText();</span>
+<span class="nc" id="L123">	  datosSession.findElement(Constantes.SES_NOMBRES).setText(nombres);</span>
+
+<span class="nc" id="L125">	  String apellidos = datosdeLinea.findElement(Constantes.SES_APELLIDOS)</span>
+<span class="nc" id="L126">		  .getText();</span>
+<span class="nc" id="L127">	  datosSession.findElement(Constantes.SES_APELLIDOS).setText(apellidos);</span>
+
+<span class="nc" id="L129">	  String razonSocial = datosdeLinea</span>
+<span class="nc" id="L130">		  .findElement(Constantes.SES_RAZON_SOCIAL).getText();</span>
+<span class="nc" id="L131">	  datosSession.findElement(Constantes.SES_RAZON_SOCIAL)</span>
+<span class="nc" id="L132">		  .setText(razonSocial);</span>
+
+<span class="nc" id="L134">	  String direccion = datosdeLinea.findElement(Constantes.SES_DIRECCION)</span>
+<span class="nc" id="L135">		  .getText();</span>
+<span class="nc" id="L136">	  datosSession.findElement(Constantes.SES_DIRECCION).setText(direccion);</span>
+
+<span class="nc" id="L138">	  setSessionVariableDatosLineaToDatosSesionSafely(datosSession,</span>
+<span class="nc" id="L139">		  datosdeLinea, Constantes.SES_CIUDAD);</span>
+<span class="nc" id="L140">	  setSessionVariableDatosLineaToDatosSesionSafely(datosSession,</span>
+<span class="nc" id="L141">		  datosdeLinea, Constantes.SES_CODIGO_BLOQUEO);</span>
+
+<span class="nc" id="L143">	} catch (Exception e) {</span>
+	  // TODO: handle exception
+<span class="nc" id="L145">	  log.info(&quot;Error al setearDatosLineaSession:&quot; + e);</span>
+	}
+
+<span class="nc" id="L148">  }</span>
+
+  public String setSessionVariableDatosLineaToDatosSesionSafely(
+	  IXml datosSession, IXml datosdeLinea, String variableLabel) {
+	try {
+<span class="fc" id="L153">	  IXml element = datosdeLinea.findElement(variableLabel);</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">	  String variableItemValue = (element != null) ? element.getText()</span>
+<span class="fc" id="L155">		  : Constantes.VALOR_VACIO;</span>
+<span class="fc" id="L156">	  datosSession.findElement(variableLabel).setText(variableItemValue);</span>
+<span class="fc" id="L157">	  return variableItemValue;</span>
+<span class="nc" id="L158">	} catch (Exception e) {</span>
+<span class="nc" id="L159">	  log.error(&quot;Ocurrio excepcion al setear variable &quot; + variableLabel</span>
+<span class="nc" id="L160">		  + &quot; controlada: &quot; + e);</span>
+<span class="nc" id="L161">	  datosSession.findElement(variableLabel).setText(Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L162">	  return Constantes.VALOR_VACIO;</span>
+	}
+  }
+
+  public String saveOriginLineAdditionalData(IXml datosSession,
+	  IXml datosdeLinea) {
+	try {
+<span class="fc" id="L169">	  IXml lineaOriginalDatosSessionElement = datosSession</span>
+<span class="fc" id="L170">		  .findElement(Constantes.LINEA_ORIGINAL);</span>
+<span class="fc bfc" id="L171" title="All 2 branches covered.">	  String lineaOrigen = (lineaOriginalDatosSessionElement == null) ? Constantes.VALOR_VACIO</span>
+<span class="fc" id="L172">		  : lineaOriginalDatosSessionElement.getText();</span>
+<span class="fc" id="L173">	  IXml lineaActualDatosSessionElement = datosSession</span>
+<span class="fc" id="L174">		  .findElement(Constantes.SES_ID_PRODUCTO_SERVICIO);</span>
+<span class="fc bfc" id="L175" title="All 2 branches covered.">	  String lineaActual = (lineaActualDatosSessionElement == null) ? Constantes.VALOR_VACIO</span>
+<span class="fc" id="L176">		  : lineaActualDatosSessionElement.getText();</span>
+<span class="fc" id="L177">	  log.info(&quot;saveOriginLineAdditionalData&quot;);</span>
+<span class="fc" id="L178">	  log.info(&quot;Guardando datos adicionales &gt; linea de origen: &quot; + lineaOrigen);</span>
+<span class="fc" id="L179">	  log.info(&quot;Guardando datos adicionales &gt; linea actual: &quot; + lineaActual);</span>
+
+<span class="fc bfc" id="L181" title="All 2 branches covered.">	  if (!lineaOrigen.equals(Constantes.VALOR_VACIO)</span>
+<span class="fc bfc" id="L182" title="All 2 branches covered.">		  &amp;&amp; !lineaActual.equals(Constantes.VALOR_VACIO)</span>
+<span class="fc bfc" id="L183" title="All 2 branches covered.">		  &amp;&amp; lineaOrigen.trim().equals(lineaActual.trim())) {</span>
+<span class="fc" id="L184">		IXml planPrepagoDatosLineaElement = datosdeLinea</span>
+<span class="fc" id="L185">		    .findElement(Constantes.SES_COD_PLAN_COMERCIAL);</span>
+<span class="fc bfc" id="L186" title="All 2 branches covered.">		String planPrepago = planPrepagoDatosLineaElement == null ? Constantes.VALOR_VACIO</span>
+<span class="fc" id="L187">		    : planPrepagoDatosLineaElement.getText();</span>
+<span class="fc" id="L188">		datosSession.findElement(Constantes.LINEA_ORIGINAL_PLAN_PREPAGO)</span>
+<span class="fc" id="L189">		    .setText(planPrepago);</span>
+
+<span class="fc" id="L191">		IXml planTMCodeDatosLineaElement = datosdeLinea</span>
+<span class="fc" id="L192">		    .findElement(Constantes.SES_COD_PLAN_TARIFARIO);</span>
+<span class="fc bfc" id="L193" title="All 2 branches covered.">		String planTMCode = planTMCodeDatosLineaElement == null ? Constantes.VALOR_VACIO</span>
+<span class="fc" id="L194">		    : planTMCodeDatosLineaElement.getText();</span>
+<span class="fc" id="L195">		datosSession.findElement(Constantes.LINEA_ORIGINAL_PLAN_TMCODE)</span>
+<span class="fc" id="L196">		    .setText(planTMCode);</span>
+
+<span class="fc" id="L198">		String result = planPrepago + Constantes.SEPARADOR_COMMA + planTMCode;</span>
+<span class="fc" id="L199">		log.info(&quot;saveOriginLineAdditionalData result: [&quot; + result + &quot;]&quot;);</span>
+<span class="fc" id="L200">		return result;</span>
+	  } else {
+<span class="fc" id="L202">		log.info(&quot;saveOriginLineAdditionalData, linea actual no es la original. result: [&quot;</span>
+		    + Constantes.VALOR_VACIO + &quot;]&quot;);
+<span class="fc" id="L204">		return Constantes.VALOR_VACIO;</span>
+	  }
+<span class="fc" id="L206">	} catch (Exception e) {</span>
+<span class="fc" id="L207">	  log.error(</span>
+<span class="fc" id="L208">		  &quot;Ocurrio excepcion guardando datos originales de linea original (plan prepago code y/o plan tmcode)&quot;,</span>
+<span class="fc" id="L209">		  e);</span>
+<span class="fc" id="L210">	  log.error(&quot;saveOriginLineAdditionalData result: [&quot;</span>
+		  + Constantes.VALOR_VACIO + &quot;]&quot;);
+<span class="fc" id="L212">	  return Constantes.VALOR_VACIO;</span>
+	}
+  }
+
+  public static void setearResponseIdentificarUsuario(
+	  WebAppAccess webAppAccess, ParamRequest param) {
+<span class="nc" id="L218">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L219">	    Constantes.VAR_DATOS_SESION);</span>
+
+<span class="nc" id="L221">	String numeroConsulta = param.getMsisdn();</span>
+<span class="nc" id="L222">	String fuenteIngreso = param.getFuenteIngreso();</span>
+<span class="nc" id="L223">	boolean autenticado = param.isAutenticado();</span>
+<span class="nc" id="L224">	log.info(&quot;numeroConsulta  : &quot; + numeroConsulta);</span>
+<span class="nc" id="L225">	log.info(&quot;fuenteIngreso  : &quot; + fuenteIngreso);</span>
+<span class="nc" id="L226">	log.info(&quot;autenticado  : &quot; + autenticado);</span>
+<span class="nc" id="L227">	datosSession.findElement(Constantes.SES_FUENTE_INGRESO).setText(</span>
+<span class="nc" id="L228">	    fuenteIngreso);</span>
+<span class="nc bnc" id="L229" title="All 2 branches missed.">	if (autenticado == true) {</span>
+<span class="nc" id="L230">	  datosSession.findElement(Constantes.SES_AUTENTICADO).setText(</span>
+<span class="nc" id="L231">		  Constantes.VALOR_TRUE);</span>
+<span class="nc" id="L232">	} else {</span>
+<span class="nc" id="L233">	  datosSession.findElement(Constantes.SES_AUTENTICADO).setText(</span>
+<span class="nc" id="L234">		  Constantes.VALOR_FALSE);</span>
+	}
+
+<span class="nc" id="L237">  }</span>
+
+  public IXml setearResponseDatosLinea(WebAppAccess webAppAccess,
+	  IXml datosLinea, String numeroConsulta) throws IOException,
+	  NamingException {
+<span class="nc" id="L242">	log.info(&quot;5.1 : Inicio setearResponseDatosLinea&quot;);</span>
+<span class="nc" id="L243">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L244">	    Constantes.VAR_DATOS_SESION);</span>
+
+<span class="nc" id="L246">	ComprasyPagos comprasyPagos = new ComprasyPagos();</span>
+<span class="nc" id="L247">	IXml resultadoDatosLinea = null;</span>
+<span class="nc" id="L248">	IXml resultDatosLinea = null;</span>
+
+<span class="nc" id="L250">	IXml xmlBody = Utilitarios.obtenerBodyResponseIdentificarUsuario(</span>
+<span class="nc" id="L251">	    webAppAccess, datosLinea);</span>
+
+<span class="nc" id="L253">	String tipoClienteResp = xmlBody.findElement(</span>
+<span class="nc" id="L254">	    Constantes.RESPONSE_TIPO_CLIENTE).getText();</span>
+<span class="nc" id="L255">	datosSession.findElement(Constantes.SES_TIPO_PERMISO).setText(</span>
+<span class="nc" id="L256">	    Constantes.VALOR_TIPO_PERMISO);</span>
+<span class="nc" id="L257">	log.info(&quot;LEA-522 xmlBody:&quot; + xmlBody);</span>
+<span class="nc" id="L258">	log.info(&quot;LEA-522 tipoClienteResp:&quot; + tipoClienteResp);</span>
+<span class="nc" id="L259">	log.info(&quot;LEA-522 datosLinea:&quot; + datosLinea);</span>
+<span class="nc" id="L260">	log.info(&quot;LEA-522 numeroConsulta:&quot; + numeroConsulta);</span>
+
+<span class="nc bnc" id="L262" title="All 2 branches missed.">	if (tipoClienteResp.equalsIgnoreCase(Constantes.VALOR_CLIENTE_MASIVO)) {</span>
+<span class="nc" id="L263">	  log.info(&quot;5.2 : Es cliente Masivo&quot;);</span>
+<span class="nc" id="L264">	  datosSession.findElement(Constantes.SES_TIPO_CLIENTE).setText(</span>
+<span class="nc" id="L265">		  Constantes.VALOR_TIPO_CLIENTE_MASIVO);</span>
+<span class="nc" id="L266">	  datosSession.findElement(Constantes.SES_TIPO_LINEA).setText(</span>
+<span class="nc" id="L267">		  Constantes.VALOR_TIPO_LINEA_POSTPAGO);</span>
+
+<span class="nc" id="L269">	} else if (tipoClienteResp</span>
+<span class="nc bnc" id="L270" title="All 2 branches missed.">	    .equalsIgnoreCase(Constantes.VALOR_CLIENTE_CORPORATIVO)) {</span>
+<span class="nc" id="L271">	  log.info(&quot;5.3 : Es cliente corporativo&quot;);</span>
+<span class="nc" id="L272">	  datosSession.findElement(Constantes.SES_TIPO_CLIENTE).setText(</span>
+<span class="nc" id="L273">		  Constantes.VALOR_TIPO_CLIENTE_CORPORATIVO);</span>
+<span class="nc" id="L274">	  datosSession.findElement(Constantes.SES_TIPO_LINEA).setText(</span>
+<span class="nc" id="L275">		  Constantes.VALOR_TIPO_LINEA_POSTPAGO);</span>
+<span class="nc" id="L276">	} else {</span>
+<span class="nc" id="L277">	  log.info(&quot;5.4 : Es cliente prepago&quot;);</span>
+<span class="nc" id="L278">	  datosSession.findElement(Constantes.SES_TIPO_CLIENTE).setText(</span>
+<span class="nc" id="L279">		  Constantes.VALOR_TIPO_CLIENTE_MASIVO);</span>
+<span class="nc" id="L280">	  datosSession.findElement(Constantes.SES_TIPO_LINEA).setText(</span>
+<span class="nc" id="L281">		  Constantes.VALOR_TIPO_LINEA_PREPAGO);</span>
+
+	}
+<span class="nc" id="L284">	datosSession.findElement(Constantes.SES_NOMBRE_TIPO_CLIENTE).setText(</span>
+<span class="nc" id="L285">	    tipoClienteResp);</span>
+<span class="nc" id="L286">	String campoFlagMigrado = xmlBody</span>
+<span class="nc" id="L287">	    .findElement(Constantes.CAMPO_OBJETOOPCIONAL)</span>
+<span class="nc" id="L288">	    .findElement(Constantes.CAMPO_FLAGMIGRADO).getText();</span>
+<span class="nc" id="L289">	String valorFlagMigrado = xmlBody</span>
+<span class="nc" id="L290">	    .findElement(Constantes.CAMPO_OBJETOOPCIONAL)</span>
+<span class="nc" id="L291">	    .findElement(Constantes.VALOR_FLAGMIGRADO).getText();</span>
+<span class="nc" id="L292">	String newFlagPivot = &quot;0&quot;;</span>
+<span class="nc" id="L293">	log.info(&quot;5.4.1 campoFlagMigrado: &quot; + campoFlagMigrado</span>
+<span class="nc" id="L294">	    + &quot; valorFlagMigrado: &quot; + valorFlagMigrado);</span>
+
+<span class="nc bnc" id="L296" title="All 2 branches missed.">	if (campoFlagMigrado != null</span>
+<span class="nc bnc" id="L297" title="All 2 branches missed.">	    &amp;&amp; campoFlagMigrado.equals(Constantes.PARAM_FLAGMIGRADO)) {</span>
+<span class="nc bnc" id="L298" title="All 2 branches missed.">	  if (valorFlagMigrado != null</span>
+<span class="nc bnc" id="L299" title="All 2 branches missed.">		  &amp;&amp; valorFlagMigrado.equals(Constantes.VALOR_TRUE)) {</span>
+<span class="nc" id="L300">		newFlagPivot = &quot;1&quot;;</span>
+	  }
+	}
+<span class="nc" id="L303">	log.info(&quot;5.4.2 newFlagPivot: &quot; + newFlagPivot);</span>
+
+<span class="nc" id="L305">	utils.setSafelySessionVariableItem(datosSession,</span>
+<span class="nc" id="L306">	    Constantes.QUERY_PIVOT_LINETYPE, newFlagPivot);</span>
+
+<span class="nc" id="L308">	resultDatosLinea = comprasyPagos.obtenerDatosLinea(webAppAccess,</span>
+<span class="nc" id="L309">	    numeroConsulta);</span>
+<span class="nc" id="L310">	String statusHeader = Utilitarios.obtenerHeaderResponseStatus(webAppAccess,</span>
+<span class="nc" id="L311">	    resultDatosLinea);</span>
+<span class="nc" id="L312">	String statusLinea = Utilitarios.obtenerBodyResponseDefaultID(webAppAccess,</span>
+<span class="nc" id="L313">	    resultDatosLinea);</span>
+
+<span class="nc" id="L315">	log.info(&quot;5.5 : statusLinea :&quot; + statusLinea + &quot; statusHeader :&quot;</span>
+<span class="nc" id="L316">	    + statusHeader);</span>
+
+<span class="nc bnc" id="L318" title="All 4 branches missed.">	if (resultDatosLinea != null &amp;&amp; Integer.parseInt(statusHeader) == 0) {</span>
+<span class="nc bnc" id="L319" title="All 2 branches missed.">	  if (Integer.parseInt(statusLinea) == 0) {</span>
+<span class="nc" id="L320">		setearDatosLineaSession(webAppAccess, resultDatosLinea);</span>
+<span class="nc" id="L321">		resultadoDatosLinea = Utilitarios.setearErrorControladoOtrosMetodos(</span>
+<span class="nc" id="L322">		    webAppAccess, resultDatosLinea);</span>
+<span class="nc" id="L323">	  } else {</span>
+<span class="nc" id="L324">		resultadoDatosLinea = Utilitarios.setearErrorControladoOtrosMetodos(</span>
+<span class="nc" id="L325">		    webAppAccess, resultDatosLinea);</span>
+	  }
+<span class="nc" id="L327">	} else {</span>
+<span class="nc" id="L328">	  log.info(&quot;5.5.1 :resultDatosLinea :&quot; + resultDatosLinea);</span>
+<span class="nc" id="L329">	  resultadoDatosLinea = Utilitarios.setearErrorGeneral(webAppAccess,</span>
+<span class="nc" id="L330">		  Constantes.HEADER_OPERACION_OBTENER_DATOS_CLIENTE);</span>
+	}
+<span class="nc" id="L332">	log.info(&quot;5.6 : resultadoDatosLinea :&quot; + resultadoDatosLinea);</span>
+<span class="nc" id="L333">	return resultadoDatosLinea;</span>
+  }
+
+  public IXml setearValoresAlResponse(WebAppAccess webAppAccess,
+	  IXml resultado, String respuestaDatosLinea) {
+<span class="nc" id="L338">	log.info(&quot;1 : setearValoresAlResponse :&quot;);</span>
+
+<span class="nc" id="L340">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L341">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L342">	String tipoCliente = datosSession.findElement(Constantes.SES_TIPO_CLIENTE)</span>
+<span class="nc" id="L343">	    .getText();</span>
+<span class="nc" id="L344">	String tipoLinea = datosSession.findElement(Constantes.SES_TIPO_LINEA)</span>
+<span class="nc" id="L345">	    .getText();</span>
+<span class="nc" id="L346">	String correoClaro = datosSession.findElement(Constantes.SES_EMAIL_CLARO)</span>
+<span class="nc" id="L347">	    .getText();</span>
+<span class="nc" id="L348">	String plan = datosSession.findElement(Constantes.SES_PLAN).getText();</span>
+<span class="nc" id="L349">	boolean esClaro = false;</span>
+
+<span class="nc bnc" id="L351" title="All 4 branches missed.">	if (correoClaro != null &amp;&amp; !correoClaro.equalsIgnoreCase(&quot;&quot;)</span>
+<span class="nc bnc" id="L352" title="All 2 branches missed.">	    &amp;&amp; !correoClaro.isEmpty()) {</span>
+<span class="nc" id="L353">	  esClaro = true;</span>
+	}
+
+<span class="nc" id="L356">	resultado.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L357">	    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L358">	    .findElement(Constantes.RESPONSE_OBTENER_TIPO_CLIENTE)</span>
+<span class="nc" id="L359">	    .addChildWithText(Constantes.RESPONSE_TIPOCLIENTE_SES, tipoCliente);</span>
+
+<span class="nc" id="L361">	resultado</span>
+<span class="nc" id="L362">	    .findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L363">	    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L364">	    .findElement(Constantes.RESPONSE_OBTENER_TIPO_CLIENTE)</span>
+<span class="nc" id="L365">	    .addChildWithText(Constantes.RESPONSE_ES_MICLARO,</span>
+<span class="nc" id="L366">	        String.valueOf(esClaro));</span>
+
+<span class="nc" id="L368">	resultado.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L369">	    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L370">	    .findElement(Constantes.RESPONSE_OBTENER_TIPO_CLIENTE)</span>
+<span class="nc" id="L371">	    .addChildWithText(Constantes.RESPONSE_TIPO_LINEA, tipoLinea);</span>
+
+<span class="nc" id="L373">	resultado.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L374">	    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L375">	    .findElement(Constantes.RESPONSE_OBTENER_TIPO_CLIENTE)</span>
+<span class="nc" id="L376">	    .addChildWithText(Constantes.RESPONSE_PLAN_ROAMING, plan);</span>
+
+<span class="nc" id="L378">	resultado</span>
+<span class="nc" id="L379">	    .findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L380">	    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L381">	    .findElement(Constantes.RESPONSE_RESPONSE_STATUS)</span>
+<span class="nc" id="L382">	    .addChildWithText(</span>
+<span class="nc" id="L383">	        Constantes.RESPONSE_BODY_CODIGO_RESPUESTA_DATOS_LINEA,</span>
+<span class="nc" id="L384">	        respuestaDatosLinea);</span>
+
+<span class="nc" id="L386">	return resultado;</span>
+  }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

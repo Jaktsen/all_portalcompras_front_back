@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>SetearVariablesSessionTest.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/test</a> &gt; <a href="index.source.html" class="el_package">com.claro.util</a> &gt; <span class="el_source">SetearVariablesSessionTest.java</span></div><h1>SetearVariablesSessionTest.java</h1><pre class="source lang-java linenums">package com.claro.util;
+
+import static org.junit.Assert.*;
+import static org.mockito.Mockito.when;
+
+import org.apache.log4j.BasicConfigurator;
+import org.apache.log4j.Logger;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.Mockito;
+import org.mockito.Spy;
+import org.mockito.junit.MockitoJUnitRunner;
+
+import com.bowstreet.util.IXml;
+
+@RunWith(MockitoJUnitRunner.class)
+<span class="fc" id="L18">public class SetearVariablesSessionTest {</span>
+<span class="fc" id="L19">  Logger log = Logger.getLogger(SetearVariablesSessionTest.class);</span>
+
+  @Spy
+  IXml datosSesion;
+  @Spy
+  IXml datosdeLinea;
+
+  @Spy
+  IXml element;
+  @Spy
+  IXml elementCanal;
+  @Spy
+  IXml elementLineaBeneficiaria;
+  @Spy
+  IXml elementLineaPagadora;
+  @Spy
+  IXml elementIdProductoServicio;
+  @Spy
+  IXml datosLineaElementPrepagoCode;
+  @Spy
+  IXml datosLineaElementTMCode;
+  @Spy
+  IXml datosSesionElementPrepagoCode;
+  @Spy
+  IXml datosSesionElementTMCode;
+  @Spy
+  IXml datosSesionGenericElement;
+  @Spy
+  IXml datosLineaGenericElement;
+
+<span class="fc" id="L49">  SetearVariablesSession setearVariablesSession = new SetearVariablesSession();</span>
+
+  String lineaPagadoraSesion;
+  String lineaActualSesion;
+  String datosLineaElementPrepagoCodeText;
+  String datosLineaElementTMCodeText;
+
+  public void prepareMocks(boolean makeError) {
+<span class="fc" id="L57">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL)).thenReturn(</span>
+<span class="fc" id="L58">	    elementLineaPagadora);</span>
+<span class="fc" id="L59">	when(elementLineaPagadora.getText()).thenReturn(lineaPagadoraSesion);</span>
+<span class="fc" id="L60">	when(datosSesion.findElement(Constantes.SES_ID_PRODUCTO_SERVICIO))</span>
+<span class="fc" id="L61">	    .thenReturn(elementIdProductoServicio);</span>
+<span class="fc" id="L62">	when(elementIdProductoServicio.getText()).thenReturn(lineaActualSesion);</span>
+
+<span class="fc" id="L64">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_PREPAGO))</span>
+<span class="fc" id="L65">	    .thenReturn(datosSesionElementPrepagoCode);</span>
+<span class="fc" id="L66">	Mockito.doNothing().when(datosSesionElementPrepagoCode)</span>
+<span class="fc" id="L67">	    .setText(Mockito.anyString());</span>
+
+<span class="fc" id="L69">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL_PLAN_TMCODE))</span>
+<span class="fc" id="L70">	    .thenReturn(datosSesionElementTMCode);</span>
+<span class="fc" id="L71">	Mockito.doNothing().when(datosSesionElementTMCode)</span>
+<span class="fc" id="L72">	    .setText(Mockito.anyString());</span>
+
+<span class="fc" id="L74">	when(datosdeLinea.findElement(Constantes.SES_COD_PLAN_COMERCIAL))</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">	    .thenReturn(makeError ? null : datosLineaElementPrepagoCode);</span>
+<span class="fc" id="L76">	when(datosdeLinea.findElement(Constantes.SES_COD_PLAN_TARIFARIO))</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">	    .thenReturn(makeError ? null : datosLineaElementTMCode);</span>
+
+<span class="fc bfc" id="L79" title="All 2 branches covered.">	if (!makeError) {</span>
+<span class="fc" id="L80">	  when(datosLineaElementPrepagoCode.getText()).thenReturn(</span>
+<span class="fc" id="L81">		  datosLineaElementPrepagoCodeText);</span>
+<span class="fc" id="L82">	  when(datosLineaElementTMCode.getText()).thenReturn(</span>
+<span class="fc" id="L83">		  datosLineaElementTMCodeText);</span>
+	}
+<span class="fc" id="L85">  }</span>
+
+  // @Test
+  // public void
+  // setSessionVariableDatosLineaToDatosSesionWhenGeneralExceptionThenEmptyStringWillBeStored(){
+  // String MOCK_LABEL = &quot;MOCK_LABEL&quot;;
+  // assertEquals(Constantes.VALOR_VACIO,
+  // setearVariablesSession.setSessionVariableDatosLineaToDatosSesionSafely(datosSesion,
+  // null, MOCK_LABEL));
+  // }
+  @Test
+  public void setSessionVariableDatosLineaToDatosSesionWhenDatosLineaElementBringsDataThenItsValueWillBeStored() {
+<span class="fc" id="L97">	when(datosSesion.findElement(Mockito.anyString())).thenReturn(</span>
+<span class="fc" id="L98">	    datosSesionGenericElement);</span>
+<span class="fc" id="L99">	when(datosdeLinea.findElement(Mockito.anyString())).thenReturn(</span>
+<span class="fc" id="L100">	    datosLineaGenericElement);</span>
+<span class="fc" id="L101">	String MOCK_VALUE = &quot;MOCK_VALUE&quot;;</span>
+<span class="fc" id="L102">	when(datosLineaGenericElement.getText()).thenReturn(MOCK_VALUE);</span>
+<span class="fc" id="L103">	Mockito.doNothing().when(datosSesionGenericElement)</span>
+<span class="fc" id="L104">	    .setText(Mockito.anyString());</span>
+
+<span class="fc" id="L106">	String MOCK_LABEL = &quot;MOCK_LABEL&quot;;</span>
+<span class="fc" id="L107">	assertEquals(MOCK_VALUE,</span>
+<span class="fc" id="L108">	    setearVariablesSession.setSessionVariableDatosLineaToDatosSesionSafely(</span>
+<span class="fc" id="L109">	        datosSesion, datosdeLinea, MOCK_LABEL));</span>
+<span class="fc" id="L110">  }</span>
+
+  @Test
+  public void setSessionVariableDatosLineaToDatosSesionWhenDatosLineaElementIsNullThenEmptyStringWillBeStored() {
+<span class="fc" id="L114">	when(datosSesion.findElement(Mockito.anyString())).thenReturn(</span>
+<span class="fc" id="L115">	    datosSesionGenericElement);</span>
+<span class="fc" id="L116">	when(datosdeLinea.findElement(Mockito.anyString())).thenReturn(null);</span>
+<span class="fc" id="L117">	Mockito.doNothing().when(datosSesionGenericElement)</span>
+<span class="fc" id="L118">	    .setText(Mockito.anyString());</span>
+
+<span class="fc" id="L120">	String MOCK_LABEL = &quot;MOCK_LABEL&quot;;</span>
+<span class="fc" id="L121">	assertEquals(Constantes.VALOR_VACIO,</span>
+<span class="fc" id="L122">	    setearVariablesSession.setSessionVariableDatosLineaToDatosSesionSafely(</span>
+<span class="fc" id="L123">	        datosSesion, datosdeLinea, MOCK_LABEL));</span>
+<span class="fc" id="L124">  }</span>
+
+  @Test
+  public void saveOriginLineAdditionalDataWhenIsEqualToCurrentLineThenWeTakeValuesFromDatosDeLineaForPlanesPrepagoTMCode() {
+<span class="fc" id="L128">	datosLineaElementPrepagoCodeText = &quot;datosLineaElementPrepagoCodeText&quot;;</span>
+<span class="fc" id="L129">	datosLineaElementTMCodeText = &quot;datosLineaElementTMCodeText&quot;;</span>
+<span class="fc" id="L130">	lineaPagadoraSesion = &quot;51974794467&quot;;</span>
+<span class="fc" id="L131">	lineaActualSesion = &quot;51974794467&quot;;</span>
+<span class="fc" id="L132">	prepareMocks(false);</span>
+<span class="fc" id="L133">	String result = setearVariablesSession.saveOriginLineAdditionalData(</span>
+<span class="fc" id="L134">	    datosSesion, datosdeLinea);</span>
+<span class="fc" id="L135">	assertEquals(datosLineaElementPrepagoCodeText + Constantes.SEPARADOR_COMMA</span>
+<span class="fc" id="L136">	    + datosLineaElementTMCodeText, result);</span>
+<span class="fc" id="L137">  }</span>
+
+  @Test
+  public void saveOriginLineAdditionalDataWhenErrorGeneralThenDoesNothingAndReturnsEmptyString() {
+<span class="fc" id="L141">	datosLineaElementPrepagoCodeText = &quot;datosLineaElementPrepagoCodeText&quot;;</span>
+<span class="fc" id="L142">	datosLineaElementTMCodeText = &quot;datosLineaElementTMCodeText&quot;;</span>
+<span class="fc" id="L143">	lineaPagadoraSesion = &quot;51974794467&quot;;</span>
+<span class="fc" id="L144">	lineaActualSesion = &quot;51974794467&quot;;</span>
+<span class="fc" id="L145">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL)).thenReturn(</span>
+<span class="fc" id="L146">	    elementLineaPagadora);</span>
+<span class="fc" id="L147">	when(elementLineaPagadora.getText()).thenReturn(null);</span>
+<span class="fc" id="L148">	when(datosSesion.findElement(Constantes.SES_ID_PRODUCTO_SERVICIO))</span>
+<span class="fc" id="L149">	    .thenReturn(elementIdProductoServicio);</span>
+<span class="fc" id="L150">	when(elementIdProductoServicio.getText()).thenReturn(null);</span>
+
+<span class="fc" id="L152">	String result = setearVariablesSession.saveOriginLineAdditionalData(</span>
+<span class="fc" id="L153">	    datosSesion, datosdeLinea);</span>
+<span class="fc" id="L154">	assertEquals(Constantes.VALOR_VACIO, result);</span>
+<span class="fc" id="L155">  }</span>
+
+  @Test
+  public void saveOriginLineAdditionalDataWhenIsEqualToCurrentLineAndDatosLineaProducesErrorThenWeSaveEmptyPlanesPrepagoTMCode() {
+<span class="fc" id="L159">	datosLineaElementPrepagoCodeText = &quot;datosLineaElementPrepagoCodeText&quot;;</span>
+<span class="fc" id="L160">	datosLineaElementTMCodeText = &quot;datosLineaElementTMCodeText&quot;;</span>
+<span class="fc" id="L161">	lineaPagadoraSesion = &quot;51974794467&quot;;</span>
+<span class="fc" id="L162">	lineaActualSesion = &quot;51974794467&quot;;</span>
+<span class="fc" id="L163">	prepareMocks(true);</span>
+
+<span class="fc" id="L165">	String result = setearVariablesSession.saveOriginLineAdditionalData(</span>
+<span class="fc" id="L166">	    datosSesion, datosdeLinea);</span>
+<span class="fc" id="L167">	assertEquals(Constantes.SEPARADOR_COMMA, result);</span>
+<span class="fc" id="L168">  }</span>
+
+  @Test
+  public void saveOriginLineAdditionalDataWhenIsNotEqualToCurrentLineThenReturnsEmptyStringAndDoesNothing() {
+<span class="fc" id="L172">	datosLineaElementPrepagoCodeText = &quot;datosLineaElementPrepagoCodeText&quot;;</span>
+<span class="fc" id="L173">	datosLineaElementTMCodeText = &quot;datosLineaElementTMCodeText&quot;;</span>
+<span class="fc" id="L174">	lineaPagadoraSesion = &quot;51974794467&quot;;</span>
+<span class="fc" id="L175">	lineaActualSesion = &quot;51974794443&quot;;</span>
+<span class="fc" id="L176">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL)).thenReturn(</span>
+<span class="fc" id="L177">	    elementLineaPagadora);</span>
+<span class="fc" id="L178">	when(elementLineaPagadora.getText()).thenReturn(lineaPagadoraSesion);</span>
+<span class="fc" id="L179">	when(datosSesion.findElement(Constantes.SES_ID_PRODUCTO_SERVICIO))</span>
+<span class="fc" id="L180">	    .thenReturn(elementIdProductoServicio);</span>
+<span class="fc" id="L181">	when(elementIdProductoServicio.getText()).thenReturn(lineaActualSesion);</span>
+<span class="fc" id="L182">	String result = setearVariablesSession.saveOriginLineAdditionalData(</span>
+<span class="fc" id="L183">	    datosSesion, datosdeLinea);</span>
+<span class="fc" id="L184">	assertEquals(Constantes.VALOR_VACIO, result);</span>
+<span class="fc" id="L185">  }</span>
+
+  @Test
+  public void saveOriginLineAdditionalDataWhenLineaOriginalAndLineaActualsonNulasThenReturnsEmptyStringAndDoesNothing() {
+<span class="fc" id="L189">	datosLineaElementPrepagoCodeText = &quot;datosLineaElementPrepagoCodeText&quot;;</span>
+<span class="fc" id="L190">	datosLineaElementTMCodeText = &quot;datosLineaElementTMCodeText&quot;;</span>
+<span class="fc" id="L191">	lineaPagadoraSesion = &quot;51974794467&quot;;</span>
+<span class="fc" id="L192">	lineaActualSesion = &quot;51974794443&quot;;</span>
+<span class="fc" id="L193">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL)).thenReturn(null);</span>
+<span class="fc" id="L194">	when(datosSesion.findElement(Constantes.SES_ID_PRODUCTO_SERVICIO))</span>
+<span class="fc" id="L195">	    .thenReturn(null);</span>
+<span class="fc" id="L196">	String result = setearVariablesSession.saveOriginLineAdditionalData(</span>
+<span class="fc" id="L197">	    datosSesion, datosdeLinea);</span>
+<span class="fc" id="L198">	assertEquals(Constantes.VALOR_VACIO, result);</span>
+<span class="fc" id="L199">  }</span>
+
+  @Test
+  public void saveOriginLineAdditionalDataWhenLineaOriginalConValorAndLineaActualNulaThenReturnsEmptyStringAndDoesNothing() {
+<span class="fc" id="L203">	datosLineaElementPrepagoCodeText = &quot;datosLineaElementPrepagoCodeText&quot;;</span>
+<span class="fc" id="L204">	datosLineaElementTMCodeText = &quot;datosLineaElementTMCodeText&quot;;</span>
+<span class="fc" id="L205">	lineaPagadoraSesion = &quot;51974794467&quot;;</span>
+<span class="fc" id="L206">	lineaActualSesion = &quot;51974794443&quot;;</span>
+<span class="fc" id="L207">	when(datosSesion.findElement(Constantes.LINEA_ORIGINAL)).thenReturn(</span>
+<span class="fc" id="L208">	    elementLineaPagadora);</span>
+<span class="fc" id="L209">	when(elementLineaPagadora.getText()).thenReturn(lineaPagadoraSesion);</span>
+<span class="fc" id="L210">	when(datosSesion.findElement(Constantes.SES_ID_PRODUCTO_SERVICIO))</span>
+<span class="fc" id="L211">	    .thenReturn(null);</span>
+<span class="fc" id="L212">	String result = setearVariablesSession.saveOriginLineAdditionalData(</span>
+<span class="fc" id="L213">	    datosSesion, datosdeLinea);</span>
+<span class="fc" id="L214">	assertEquals(Constantes.VALOR_VACIO, result);</span>
+<span class="fc" id="L215">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

@@ -1,0 +1,373 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>UtilitariosTest.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/test</a> &gt; <a href="index.source.html" class="el_package">com.claro.util</a> &gt; <span class="el_source">UtilitariosTest.java</span></div><h1>UtilitariosTest.java</h1><pre class="source lang-java linenums"><span class="fc" id="L1">package com.claro.util;</span>
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+import static org.mockito.Mockito.when;
+
+import java.io.IOException;
+
+import org.apache.log4j.BasicConfigurator;
+import org.apache.log4j.Logger;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
+import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.Spy;
+import org.mockito.invocation.InvocationOnMock;
+import org.mockito.junit.MockitoJUnitRunner;
+import org.mockito.stubbing.Answer;
+
+import com.bowstreet.util.IXml;
+import com.bowstreet.webapp.Variables;
+import com.bowstreet.webapp.WebAppAccess;
+import com.claro.domain.MessageResponse;
+import com.fasterxml.jackson.core.JsonParseException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+@RunWith(MockitoJUnitRunner.class)
+<span class="fc" id="L35">public class UtilitariosTest {</span>
+<span class="fc" id="L36">  Logger log = Logger.getLogger(UtilitariosTest.class);</span>
+
+  @Captor
+  ArgumentCaptor&lt;String&gt; inputCapture;
+
+  @Mock
+  WebAppAccess webAppAccess;
+  @Mock
+  Variables variables;
+  @Spy
+  IXml datosSesion;
+  @Spy
+  IXml element;
+
+  @Mock
+  Utils utils;
+
+  @Test
+  public void obtenerMensajeLogWhenSessionIdExistsReturnsMessageLogWithIt() {
+<span class="fc" id="L55">	String operacion = &quot;read Btooom!&quot;;</span>
+<span class="fc" id="L56">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+<span class="fc" id="L57">	when(variables.getXml(Mockito.anyString())).thenReturn(datosSesion);</span>
+<span class="fc" id="L58">	when(datosSesion.findElement(Mockito.anyString())).thenReturn(element);</span>
+<span class="fc" id="L59">	when(element.getText()).thenReturn(&quot;b4f5f6fb-39b8-42cf-9f4e&quot;);</span>
+<span class="fc" id="L60">	String result = Utilitarios.obtenerMensajeLog(webAppAccess, operacion);</span>
+<span class="fc" id="L61">	log.info(result);</span>
+<span class="fc" id="L62">	assertNotNull(result);</span>
+
+<span class="fc" id="L64">  }</span>
+
+  @Test
+  public void testEncriptar() {
+
+<span class="fc" id="L69">	String codigoEncriptar = &quot;12|345|67&quot;;</span>
+<span class="fc" id="L70">	byte[] llaveDescencriptar = &quot;123456789123456789123456789&quot;.getBytes();</span>
+<span class="fc" id="L71">	String result = Utilitarios.encriptar(codigoEncriptar, llaveDescencriptar);</span>
+<span class="fc" id="L72">	String claro = Utilitarios.desencriptarEncode(result, llaveDescencriptar);</span>
+<span class="fc" id="L73">	assertEquals(codigoEncriptar, claro);</span>
+
+<span class="fc" id="L75">	codigoEncriptar = &quot;Oma|r Barb|oza&quot;;</span>
+<span class="fc" id="L76">	llaveDescencriptar = &quot;LlaveDesencriptacionPortalComprasClaro&quot;.getBytes();</span>
+<span class="fc" id="L77">	result = Utilitarios.encriptar(codigoEncriptar, llaveDescencriptar);</span>
+<span class="fc" id="L78">	claro = Utilitarios.desencriptarEncode(result, llaveDescencriptar);</span>
+<span class="fc" id="L79">	assertEquals(codigoEncriptar, claro);</span>
+
+<span class="fc" id="L81">  }</span>
+
+  @Test
+  public void testDesencriptar() {
+<span class="fc" id="L85">	String encrypted = &quot;U8DFWS2yXOjmZSd4OjP6Uw%3D%3D&quot;;</span>
+<span class="fc" id="L86">	String result = Utilitarios.desencriptarEncode(encrypted,</span>
+<span class="fc" id="L87">	    &quot;123456789123456789123456789&quot;.getBytes());</span>
+<span class="fc" id="L88">	assertEquals(result, &quot;Omar Barboza&quot;);</span>
+<span class="fc" id="L89">	log.info(&quot;result: &quot; + result);</span>
+
+<span class="fc" id="L91">	encrypted = &quot;kwY1L9X5r2Y5ckdSYWFcug%3D%3D&quot;;</span>
+<span class="fc" id="L92">	result = Utilitarios.desencriptarEncode(encrypted,</span>
+<span class="fc" id="L93">	    &quot;123456789123456789123456789&quot;.getBytes());</span>
+<span class="fc" id="L94">	assertEquals(result, &quot;M|51974794467|1&quot;);</span>
+<span class="fc" id="L95">	log.info(&quot;result: &quot; + result);</span>
+<span class="fc" id="L96">  }</span>
+
+  @Test(expected = RuntimeException.class)
+  public void testEncriptarErrorWrongKeySize() {
+<span class="fc" id="L100">	String codigoEncriptar = &quot;12|345|67&quot;;</span>
+<span class="fc" id="L101">	byte[] llaveDescencriptar = &quot;123456789&quot;.getBytes();</span>
+<span class="nc" id="L102">	String result = Utilitarios.encriptar(codigoEncriptar, llaveDescencriptar);</span>
+<span class="nc" id="L103">  }</span>
+
+  @Test
+  public void testDesEncriptarErrorException() {
+<span class="fc" id="L107">	String codigoDesEncriptar = null;</span>
+
+<span class="fc" id="L109">	byte[] llaveDescencriptar = &quot;\u0048\u0065\u006C\u006C\u006F&quot;.getBytes();</span>
+<span class="fc" id="L110">	String result = Utilitarios.desencriptarEncode(codigoDesEncriptar,</span>
+<span class="fc" id="L111">	    llaveDescencriptar);</span>
+<span class="fc" id="L112">	assertNull(result);</span>
+<span class="fc" id="L113">  }</span>
+
+  @Test
+  public void AESEncrypt() {
+<span class="fc" id="L117">	PincodeKeys keys = new PincodeKeys();</span>
+<span class="fc" id="L118">	keys.setKey(&quot;M1Cl4r021L0g1n&quot;);</span>
+<span class="fc" id="L119">	keys.setSalt(&quot;S@1TM1Cl4r02@21&quot;);</span>
+<span class="fc" id="L120">	String data = &quot;random text 2332332 2123123123&quot;;</span>
+<span class="fc" id="L121">	assertEquals(</span>
+<span class="fc" id="L122">	    data,</span>
+<span class="fc" id="L123">	    Utilitarios.desencriptarAES128(</span>
+<span class="fc" id="L124">	        Utilitarios.encriptarAES128(data, keys, &quot;&quot;), keys, &quot;&quot;));</span>
+<span class="fc" id="L125">	data = &quot;EZub5..KbDyj/4GcL=Z:giB?},8;-u&quot;;</span>
+<span class="fc" id="L126">	assertEquals(</span>
+<span class="fc" id="L127">	    data,</span>
+<span class="fc" id="L128">	    Utilitarios.desencriptarAES128(</span>
+<span class="fc" id="L129">	        Utilitarios.encriptarAES128(data, keys, &quot;&quot;), keys, &quot;&quot;));</span>
+<span class="fc" id="L130">	data = &quot;G#=%#yQX,?ierKB#32Yerv3!5KGh&amp;g&quot;;</span>
+<span class="fc" id="L131">	assertEquals(</span>
+<span class="fc" id="L132">	    data,</span>
+<span class="fc" id="L133">	    Utilitarios.desencriptarAES128(</span>
+<span class="fc" id="L134">	        Utilitarios.encriptarAES128(data, keys, &quot;&quot;), keys, &quot;&quot;));</span>
+<span class="fc" id="L135">	data = &quot;Xiq5w?:VAN}Rz,tKZzAV#.eE$cPLt{&quot;;</span>
+<span class="fc" id="L136">	assertEquals(</span>
+<span class="fc" id="L137">	    data,</span>
+<span class="fc" id="L138">	    Utilitarios.desencriptarAES128(</span>
+<span class="fc" id="L139">	        Utilitarios.encriptarAES128(data, keys, &quot;&quot;), keys, &quot;&quot;));</span>
+<span class="fc" id="L140">	data = &quot;9i=&amp;7CpbzcEfNt&amp;_FxBpPAv6r+Ee33&quot;;</span>
+<span class="fc" id="L141">	assertEquals(</span>
+<span class="fc" id="L142">	    data,</span>
+<span class="fc" id="L143">	    Utilitarios.desencriptarAES128(</span>
+<span class="fc" id="L144">	        Utilitarios.encriptarAES128(data, keys, &quot;&quot;), keys, &quot;&quot;));</span>
+<span class="fc" id="L145">	data = &quot;?3KDr?.fWd-gQi[$tbp#Ae3)hP4r9z&quot;;</span>
+<span class="fc" id="L146">	assertEquals(</span>
+<span class="fc" id="L147">	    data,</span>
+<span class="fc" id="L148">	    Utilitarios.desencriptarAES128(</span>
+<span class="fc" id="L149">	        Utilitarios.encriptarAES128(data, keys, &quot;&quot;), keys, &quot;&quot;));</span>
+<span class="fc" id="L150">	data = &quot;]w2AG%&amp;6S4}(v(HAMSJZ:hK}jV*3.u&quot;;</span>
+<span class="fc" id="L151">	assertEquals(</span>
+<span class="fc" id="L152">	    data,</span>
+<span class="fc" id="L153">	    Utilitarios.desencriptarAES128(</span>
+<span class="fc" id="L154">	        Utilitarios.encriptarAES128(data, keys, &quot;&quot;), keys, &quot;&quot;));</span>
+<span class="fc" id="L155">	data = &quot;n2%}7G%c!D/8n[K/}nAmny5Um-j_rb&quot;;</span>
+<span class="fc" id="L156">	assertEquals(</span>
+<span class="fc" id="L157">	    data,</span>
+<span class="fc" id="L158">	    Utilitarios.desencriptarAES128(</span>
+<span class="fc" id="L159">	        Utilitarios.encriptarAES128(data, keys, &quot;&quot;), keys, &quot;&quot;));</span>
+<span class="fc" id="L160">	data = &quot;g;8j4U&amp;+{a][pD7E;Q,5cj!/#WF&amp;,Z&quot;;</span>
+<span class="fc" id="L161">	assertEquals(</span>
+<span class="fc" id="L162">	    data,</span>
+<span class="fc" id="L163">	    Utilitarios.desencriptarAES128(</span>
+<span class="fc" id="L164">	        Utilitarios.encriptarAES128(data, keys, &quot;&quot;), keys, &quot;&quot;));</span>
+<span class="fc" id="L165">	data = &quot;96&amp;]&amp;nt_Xy3m*)#&amp;[VDm_/GPmhSDXj&quot;;</span>
+<span class="fc" id="L166">	assertEquals(</span>
+<span class="fc" id="L167">	    data,</span>
+<span class="fc" id="L168">	    Utilitarios.desencriptarAES128(</span>
+<span class="fc" id="L169">	        Utilitarios.encriptarAES128(data, keys, &quot;&quot;), keys, &quot;&quot;));</span>
+<span class="fc" id="L170">	data = &quot;@#8g,D*m[LcGf9g{LM#:4GC@Uw6z3n&quot;;</span>
+<span class="fc" id="L171">	assertEquals(</span>
+<span class="fc" id="L172">	    data,</span>
+<span class="fc" id="L173">	    Utilitarios.desencriptarAES128(</span>
+<span class="fc" id="L174">	        Utilitarios.encriptarAES128(data, keys, &quot;&quot;), keys, &quot;&quot;));</span>
+
+<span class="fc" id="L176">  }</span>
+
+  @Test
+  public void test() {
+<span class="fc" id="L180">	PincodeKeys keys = new PincodeKeys();</span>
+<span class="fc" id="L181">	keys.setKey(&quot;u65K#3Aa$627ac&quot;);</span>
+<span class="fc" id="L182">	keys.setSalt(&quot;x95Z@689q97w$de&quot;);</span>
+<span class="fc" id="L183">	String data = &quot;2389JXHU&quot;;</span>
+<span class="fc" id="L184">	String encriptado = Utilitarios.encriptarAES128(data, keys, &quot;&quot;);</span>
+<span class="fc" id="L185">	String clear = Utilitarios.desencriptarAES128(encriptado, keys, &quot;&quot;);</span>
+<span class="fc" id="L186">	assertEquals(data, clear);</span>
+<span class="fc" id="L187">	System.out.println(encriptado);</span>
+<span class="fc" id="L188">	System.out.println(data);</span>
+
+<span class="fc" id="L190">  }</span>
+
+  @Test
+  public void getValueOrEmptyString() {
+<span class="fc" id="L194">	String testValue = null;</span>
+<span class="fc" id="L195">	assertEquals(Constantes.VALOR_VACIO,</span>
+<span class="fc" id="L196">	    Utilitarios.getValueOrEmptyString(testValue));</span>
+<span class="fc" id="L197">	testValue = &quot;abc&quot;;</span>
+<span class="fc" id="L198">	assertEquals(testValue, Utilitarios.getValueOrEmptyString(testValue));</span>
+<span class="fc" id="L199">	testValue = &quot;  &quot;;</span>
+<span class="fc" id="L200">	assertEquals(testValue, Utilitarios.getValueOrEmptyString(testValue));</span>
+<span class="fc" id="L201">	testValue = &quot;&quot;;</span>
+<span class="fc" id="L202">	assertEquals(testValue, Utilitarios.getValueOrEmptyString(testValue));</span>
+<span class="fc" id="L203">  }</span>
+
+  @Test
+  public void isValid() {
+<span class="fc" id="L207">	assertFalse(Utilitarios.isValid(&quot;&quot;));</span>
+<span class="fc" id="L208">	assertFalse(Utilitarios.isValid(null));</span>
+<span class="fc" id="L209">	assertTrue(Utilitarios.isValid(&quot;xskakal&quot;));</span>
+<span class="fc" id="L210">  }</span>
+
+  @Test
+  public void isEmailValid() {
+<span class="fc" id="L214">	assertTrue(Utilitarios.isEmailValid(&quot;mail@gmail.com&quot;));</span>
+<span class="fc" id="L215">	assertFalse(Utilitarios.isEmailValid(&quot;mailgmail.com&quot;));</span>
+<span class="fc" id="L216">	assertFalse(Utilitarios.isEmailValid(null));</span>
+<span class="fc" id="L217">	assertFalse(Utilitarios.isEmailValid(&quot;   &quot;));</span>
+<span class="fc" id="L218">	assertFalse(Utilitarios.isEmailValid(&quot;&quot;));</span>
+<span class="fc" id="L219">  }</span>
+
+  @Test
+  public void setearResponseObtenerTipoCliente() throws JsonParseException,
+	  JsonMappingException, IOException {
+
+<span class="fc" id="L225">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+<span class="fc" id="L226">	when(variables.getXml(Mockito.anyString())).thenReturn(datosSesion);</span>
+
+<span class="fc" id="L228">	IXml resultElement = Mockito.mock(IXml.class);</span>
+<span class="fc" id="L229">	IXml msisdnContainerElement = Mockito.mock(IXml.class);</span>
+<span class="fc" id="L230">	IXml msisdnElement = Mockito.mock(IXml.class);</span>
+<span class="fc" id="L231">	IXml result = Mockito.mock(IXml.class);</span>
+<span class="fc" id="L232">	when(result.findElement(Mockito.anyString())).thenReturn(resultElement);</span>
+<span class="fc" id="L233">	when(resultElement.findElement(Mockito.anyString())).thenReturn(</span>
+<span class="fc" id="L234">	    resultElement);</span>
+<span class="fc" id="L235">	when(resultElement.cloneElement()).thenReturn(msisdnContainerElement);</span>
+
+<span class="fc" id="L237">	when(msisdnContainerElement.findElement(&quot;msisdn&quot;))</span>
+<span class="fc" id="L238">	    .thenReturn(msisdnElement);</span>
+<span class="fc" id="L239">	String msisdn = &quot;966789703&quot;;</span>
+<span class="fc" id="L240">	when(msisdnElement.getText()).thenReturn(msisdn);</span>
+
+<span class="fc" id="L242">	Answer&lt;String&gt; answer = new Answer&lt;String&gt;() {</span>
+	  public String answer(InvocationOnMock invocation) throws Throwable {
+<span class="fc" id="L244">		return invocation.getArgument(1);</span>
+	  }
+	};
+
+<span class="fc" id="L248">	Utils utilitario = Mockito.mock(Utils.class);</span>
+<span class="fc" id="L249">	IXml response = Mockito.mock(IXml.class);</span>
+<span class="fc" id="L250">	when(utilitario.convertJson2Xml(Mockito.anyString())).thenReturn(response);</span>
+<span class="fc" id="L251">	when(</span>
+<span class="fc" id="L252">	    utilitario.getSafelySessionVariableItem(Mockito.any(IXml.class),</span>
+<span class="fc" id="L253">	        Mockito.anyString())).thenAnswer(answer);</span>
+
+<span class="fc" id="L255">	String idRespuestaDatosLinea = &quot;0&quot;;</span>
+<span class="fc" id="L256">	IXml resultado = Utilitarios.setearResponseObtenerTipoCliente(webAppAccess,</span>
+<span class="fc" id="L257">	    result, idRespuestaDatosLinea, utilitario);</span>
+
+<span class="fc" id="L259">	Mockito.verify(utilitario).convertJson2Xml(inputCapture.capture());</span>
+
+<span class="fc" id="L261">	ObjectMapper mapper = new ObjectMapper();</span>
+<span class="fc" id="L262">	MessageResponse res = mapper.readValue(inputCapture.getValue(),</span>
+<span class="fc" id="L263">	    MessageResponse.class);</span>
+<span class="fc" id="L264">	assertEquals(Constantes.QUERY_PIVOT_LINETYPE, res.getBodyResponse()</span>
+<span class="fc" id="L265">	    .getBodyDefaultResponse().getBodyValueResponse().getPivot());</span>
+<span class="fc" id="L266">	assertEquals(msisdn, res.getBodyResponse().getBodyDefaultResponse()</span>
+<span class="fc" id="L267">	    .getBodyValueResponse().getMsisdn());</span>
+<span class="fc" id="L268">	assertEquals(Constantes.SES_PLAN, res.getBodyResponse()</span>
+<span class="fc" id="L269">	    .getBodyDefaultResponse().getBodyValueResponse().getPlanRoaming());</span>
+<span class="fc" id="L270">	assertEquals(Constantes.SES_TIPO_CLIENTE, res.getBodyResponse()</span>
+<span class="fc" id="L271">	    .getBodyDefaultResponse().getBodyValueResponse().getTipoCliente());</span>
+<span class="fc" id="L272">	assertEquals(Constantes.SES_TIPO_LINEA, res.getBodyResponse()</span>
+<span class="fc" id="L273">	    .getBodyDefaultResponse().getBodyValueResponse().getTipoLinea());</span>
+<span class="pc bpc" id="L274" title="1 of 2 branches missed.">	assertTrue(Integer.parseInt(idRespuestaDatosLinea) == res.getBodyResponse()</span>
+<span class="fc" id="L275">	    .getBodyDefaultResponse().getBodyValueResponse().getIdRespuesta());</span>
+<span class="fc" id="L276">	assertEquals(Constantes.SES_COD_PLAN_COMERCIAL, res.getBodyResponse()</span>
+<span class="fc" id="L277">	    .getBodyDefaultResponse().getBodyValueResponse()</span>
+<span class="fc" id="L278">	    .getCodigoPlanComercial());</span>
+<span class="fc" id="L279">	assertEquals(Constantes.SES_COD_PLAN_TARIFARIO, res.getBodyResponse()</span>
+<span class="fc" id="L280">	    .getBodyDefaultResponse().getBodyValueResponse()</span>
+<span class="fc" id="L281">	    .getCodigoPlanTarifario());</span>
+<span class="fc" id="L282">	assertEquals(Constantes.SES_CODIGO_BLOQUEO, res.getBodyResponse()</span>
+<span class="fc" id="L283">	    .getBodyDefaultResponse().getBodyValueResponse().getCodigoBloqueo());</span>
+<span class="fc" id="L284">	assertEquals(Constantes.SES_CSIDPUB, res.getBodyResponse()</span>
+<span class="fc" id="L285">	    .getBodyDefaultResponse().getBodyValueResponse().getCsIdPub());</span>
+<span class="fc" id="L286">	assertEquals(Constantes.VALOR_MENSAJE_EXITO, res.getBodyResponse()</span>
+<span class="fc" id="L287">	    .getBodyDefaultResponse().getBodyValueResponse().getMensaje());</span>
+<span class="fc" id="L288">	assertTrue(res.getBodyResponse().getBodyDefaultResponse()</span>
+<span class="fc" id="L289">	    .getBodyValueResponse().getEmailClaro());</span>
+<span class="fc" id="L290">	assertNotNull(resultado);</span>
+
+<span class="fc" id="L292">  }</span>
+
+  @Test
+  public void setearResponseObtenerTipoClienteCorreoClaroNull()
+	  throws JsonParseException, JsonMappingException, IOException {
+
+<span class="fc" id="L298">	when(webAppAccess.getVariables()).thenReturn(variables);</span>
+<span class="fc" id="L299">	when(variables.getXml(Mockito.anyString())).thenReturn(datosSesion);</span>
+
+<span class="fc" id="L301">	IXml resultElement = Mockito.mock(IXml.class);</span>
+<span class="fc" id="L302">	IXml msisdnContainerElement = Mockito.mock(IXml.class);</span>
+<span class="fc" id="L303">	IXml msisdnElement = Mockito.mock(IXml.class);</span>
+<span class="fc" id="L304">	IXml result = Mockito.mock(IXml.class);</span>
+<span class="fc" id="L305">	when(result.findElement(Mockito.anyString())).thenReturn(resultElement);</span>
+<span class="fc" id="L306">	when(resultElement.findElement(Mockito.anyString())).thenReturn(</span>
+<span class="fc" id="L307">	    resultElement);</span>
+<span class="fc" id="L308">	when(resultElement.cloneElement()).thenReturn(msisdnContainerElement);</span>
+
+<span class="fc" id="L310">	when(msisdnContainerElement.findElement(&quot;msisdn&quot;))</span>
+<span class="fc" id="L311">	    .thenReturn(msisdnElement);</span>
+<span class="fc" id="L312">	String msisdn = &quot;966789703&quot;;</span>
+<span class="fc" id="L313">	when(msisdnElement.getText()).thenReturn(msisdn);</span>
+
+<span class="fc" id="L315">	Answer&lt;String&gt; answer = new Answer&lt;String&gt;() {</span>
+	  public String answer(InvocationOnMock invocation) throws Throwable {
+<span class="fc" id="L317">		String itemLabel = invocation.getArgument(1);</span>
+<span class="fc" id="L318">		String result = itemLabel;</span>
+<span class="fc bfc" id="L319" title="All 2 branches covered.">		if (itemLabel.equalsIgnoreCase(Constantes.SES_EMAIL_CLARO)) {</span>
+<span class="fc" id="L320">		  result = null;</span>
+		}
+<span class="fc" id="L322">		return result;</span>
+	  }
+	};
+
+<span class="fc" id="L326">	Utils utilitario = Mockito.mock(Utils.class);</span>
+<span class="fc" id="L327">	IXml response = Mockito.mock(IXml.class);</span>
+<span class="fc" id="L328">	when(utilitario.convertJson2Xml(Mockito.anyString())).thenReturn(response);</span>
+<span class="fc" id="L329">	when(</span>
+<span class="fc" id="L330">	    utilitario.getSafelySessionVariableItem(Mockito.any(IXml.class),</span>
+<span class="fc" id="L331">	        Mockito.anyString())).thenAnswer(answer);</span>
+
+<span class="fc" id="L333">	String idRespuestaDatosLinea = &quot;0&quot;;</span>
+<span class="fc" id="L334">	IXml resultado = Utilitarios.setearResponseObtenerTipoCliente(webAppAccess,</span>
+<span class="fc" id="L335">	    result, idRespuestaDatosLinea, utilitario);</span>
+
+<span class="fc" id="L337">	Mockito.verify(utilitario).convertJson2Xml(inputCapture.capture());</span>
+
+<span class="fc" id="L339">	ObjectMapper mapper = new ObjectMapper();</span>
+<span class="fc" id="L340">	MessageResponse res = mapper.readValue(inputCapture.getValue(),</span>
+<span class="fc" id="L341">	    MessageResponse.class);</span>
+<span class="fc" id="L342">	assertEquals(Constantes.QUERY_PIVOT_LINETYPE, res.getBodyResponse()</span>
+<span class="fc" id="L343">	    .getBodyDefaultResponse().getBodyValueResponse().getPivot());</span>
+<span class="fc" id="L344">	assertEquals(msisdn, res.getBodyResponse().getBodyDefaultResponse()</span>
+<span class="fc" id="L345">	    .getBodyValueResponse().getMsisdn());</span>
+<span class="fc" id="L346">	assertEquals(Constantes.SES_PLAN, res.getBodyResponse()</span>
+<span class="fc" id="L347">	    .getBodyDefaultResponse().getBodyValueResponse().getPlanRoaming());</span>
+<span class="fc" id="L348">	assertEquals(Constantes.SES_TIPO_CLIENTE, res.getBodyResponse()</span>
+<span class="fc" id="L349">	    .getBodyDefaultResponse().getBodyValueResponse().getTipoCliente());</span>
+<span class="fc" id="L350">	assertEquals(Constantes.SES_TIPO_LINEA, res.getBodyResponse()</span>
+<span class="fc" id="L351">	    .getBodyDefaultResponse().getBodyValueResponse().getTipoLinea());</span>
+<span class="pc bpc" id="L352" title="1 of 2 branches missed.">	assertTrue(Integer.parseInt(idRespuestaDatosLinea) == res.getBodyResponse()</span>
+<span class="fc" id="L353">	    .getBodyDefaultResponse().getBodyValueResponse().getIdRespuesta());</span>
+<span class="fc" id="L354">	assertEquals(Constantes.SES_COD_PLAN_COMERCIAL, res.getBodyResponse()</span>
+<span class="fc" id="L355">	    .getBodyDefaultResponse().getBodyValueResponse()</span>
+<span class="fc" id="L356">	    .getCodigoPlanComercial());</span>
+<span class="fc" id="L357">	assertEquals(Constantes.SES_COD_PLAN_TARIFARIO, res.getBodyResponse()</span>
+<span class="fc" id="L358">	    .getBodyDefaultResponse().getBodyValueResponse()</span>
+<span class="fc" id="L359">	    .getCodigoPlanTarifario());</span>
+<span class="fc" id="L360">	assertEquals(Constantes.SES_CODIGO_BLOQUEO, res.getBodyResponse()</span>
+<span class="fc" id="L361">	    .getBodyDefaultResponse().getBodyValueResponse().getCodigoBloqueo());</span>
+<span class="fc" id="L362">	assertEquals(Constantes.SES_CSIDPUB, res.getBodyResponse()</span>
+<span class="fc" id="L363">	    .getBodyDefaultResponse().getBodyValueResponse().getCsIdPub());</span>
+<span class="fc" id="L364">	assertEquals(Constantes.VALOR_MENSAJE_EXITO, res.getBodyResponse()</span>
+<span class="fc" id="L365">	    .getBodyDefaultResponse().getBodyValueResponse().getMensaje());</span>
+<span class="fc" id="L366">	assertFalse(res.getBodyResponse().getBodyDefaultResponse()</span>
+<span class="fc" id="L367">	    .getBodyValueResponse().getEmailClaro());</span>
+<span class="fc" id="L368">	assertNotNull(resultado);</span>
+
+<span class="fc" id="L370">  }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

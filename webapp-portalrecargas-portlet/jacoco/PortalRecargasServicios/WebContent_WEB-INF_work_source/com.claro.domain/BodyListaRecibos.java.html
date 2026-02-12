@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>BodyListaRecibos.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.domain</a> &gt; <span class="el_source">BodyListaRecibos.java</span></div><h1>BodyListaRecibos.java</h1><pre class="source lang-java linenums">package com.claro.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize.Inclusion;
+
+@JsonSerialize(include = Inclusion.NON_NULL)
+<span class="nc" id="L7">public class BodyListaRecibos {</span>
+  private String idReciboProducto;
+  private String fechaEmision;
+  private String monto;
+  private String numeroRecibo;
+  private String tipoReciboDocumentoPago;
+
+  public String getIdReciboProducto() {
+<span class="nc" id="L15">	return idReciboProducto;</span>
+  }
+
+  public void setIdReciboProducto(String idReciboProducto) {
+<span class="nc" id="L19">	this.idReciboProducto = idReciboProducto;</span>
+<span class="nc" id="L20">  }</span>
+
+  public String getFechaEmision() {
+<span class="nc" id="L23">	return fechaEmision;</span>
+  }
+
+  public void setFechaEmision(String fechaEmision) {
+<span class="nc" id="L27">	this.fechaEmision = fechaEmision;</span>
+<span class="nc" id="L28">  }</span>
+
+  public String getMonto() {
+<span class="nc" id="L31">	return monto;</span>
+  }
+
+  public void setMonto(String monto) {
+<span class="nc" id="L35">	this.monto = monto;</span>
+<span class="nc" id="L36">  }</span>
+
+  public String getNumeroRecibo() {
+<span class="nc" id="L39">	return numeroRecibo;</span>
+  }
+
+  public void setNumeroRecibo(String numeroRecibo) {
+<span class="nc" id="L43">	this.numeroRecibo = numeroRecibo;</span>
+<span class="nc" id="L44">  }</span>
+
+  public String getTipoReciboDocumentoPago() {
+<span class="nc" id="L47">	return tipoReciboDocumentoPago;</span>
+  }
+
+  public void setTipoReciboDocumentoPago(String tipoReciboDocumentoPago) {
+<span class="nc" id="L51">	this.tipoReciboDocumentoPago = tipoReciboDocumentoPago;</span>
+<span class="nc" id="L52">  }</span>
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

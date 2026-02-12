@@ -1,0 +1,34 @@
+#Designer project properties for PortalRecargasServicios
+#Thu Nov 10 10:46:29 COT 2022
+bowstreet.designer.project.outputLocation=
+bowstreet.designer.project.targetfolder=WebContent
+build.deployment.war.builddir=C\:\\LESPEZUA\\PortalCompras\\Wef_PortalCompras
+bowstreet.designer.serverPort=9080
+defaultServableContentFolder_DATA_LAYOUT_TEMPLATES=data_layout_templates
+defaultNonServableContentFolder_THEMES=WEB-INF/themes
+bowstreet.designer.serverAppContext=PortalRecargasServicios
+wpf.servertype=IBM WebSphere Application Server Liberty Profile 8.5
+defaultServableContentFolder_IMAGES=images
+defaultServableContentFolder_PAGES=pages
+standAlone.config=Liberty
+link.factory.mode=direct
+bowstreet.designer.nmw.expandedCategories=[Consumidores de servicios][Proveedores de servicio][Modelos b\u00E1sicos][Creaci\u00F3n de prototipos r\u00E1pida]
+defaultNonServableContentFolder_SPREADSHEET=WEB-INF/spreadsheet
+webcontent.location=C\:\\LESPEZUA\\PortalCompras\\Spring105\\Sonar\\webapp-portalrecargas-portlet\\WebContent
+project.location=C\:\\LESPEZUA\\PortalCompras\\Spring105\\Sonar\\webapp-portalrecargas-portlet
+project.name=PortalRecargasServicios
+defaultNonServableContentFolder_RICH_DATA_DEFINITION=WEB-INF/rich_data_definition
+defaultNonServableContentFolder_SCHEMAS=WEB-INF/schemas
+bowstreet.rootDirectory=${bowstreet.designer.project.root}\\WebContent\\WEB-INF
+bowstreet.webapp.version=8.5.0 Release WEF8.5_20140414-1110
+defaultServableContentFolder_STYLE_SHEETS=style_sheets
+bowstreet.designer.serverHostName=localhost
+defaultServableContentFolder_CLIENT_JAVASCRIPT=client_javascript
+state.area=C\:\\LESPEZUA\\PortalCompras\\Wef_PortalCompras\\.metadata\\.plugins\\com.bowstreet.designer.webapp
+tools.location=C\:/IBM/Web Experience Factory/Designer/FeatureSets/Web-App_8.5.0/Deployment/antscripts
+bowstreet.designer.nmw.lastSelected=Vac\u00EDo
+link.factory=false
+deployment.version=2
+defaultNonServableContentFolder_LOOKUP_DEFINITIONS=WEB-INF/lookup_definitions
+bowstreet.designer.projectDomain=com.bowstreet.feature.webapp
+defaultServableContentFolder_HTML_TEMPLATES=html_templates

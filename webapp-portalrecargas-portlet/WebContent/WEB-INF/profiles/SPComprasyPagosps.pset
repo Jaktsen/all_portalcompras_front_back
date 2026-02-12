@@ -1,0 +1,16 @@
+<ProfileSet name="SPComprasyPagosps" useQualifiedProfileNames="true"><Description>Generated profile set for model SP_ComprasyPagos</Description>
+<LastModifiedBy>OMARDANTEBARBOZAPAST</LastModifiedBy>
+<ProfileSelectionClass>Explicit Handler</ProfileSelectionClass>
+<Models />
+<ProfileDef><Entries><Entry name="ServiceOperation_OperationName" isRuntime="false"><UI type="TextInput"><Prompt>ServiceOperation_OperationName</Prompt>
+<ExtraData></ExtraData>
+</UI>
+</Entry>
+</Entries>
+</ProfileDef>
+<Profiles><Profile name="Default" last_modified="1553789809889" isContainer="true"><Values><Value name="ServiceOperation_OperationName"></Value>
+</Values>
+<Roles />
+</Profile>
+</Profiles>
+</ProfileSet>

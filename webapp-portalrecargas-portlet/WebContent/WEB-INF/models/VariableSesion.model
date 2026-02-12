@@ -1,0 +1,435 @@
+<Model id="VariableSesion"><BuilderCallList><BuilderCall id="bc2"><BuilderDefID>com.bowstreet.builders.webapp.VariableBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="GenerateSchema">false</Input>
+<Input name="PersistChoice">0</Input>
+<Input name="GenerateSampleData">false</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="CreateSampleData">Crear datos de ejemplo</Input>
+<Input name="Name">var_datosSession</Input>
+<Input name="Type">XML</Input>
+<Input name="Value">&lt;datosLinea&gt;
+	&lt;codCliente&gt;&lt;/codCliente&gt;
+	&lt;contractNumber&gt;&lt;/contractNumber&gt;
+	&lt;custCode&gt;&lt;/custCode&gt;
+	&lt;customerStatus&gt;&lt;/customerStatus&gt;
+	&lt;descTipoDoc&gt;&lt;/descTipoDoc&gt;
+	&lt;descripcionPlan&gt;&lt;/descripcionPlan&gt;
+	&lt;emailUsuarioAnonimo&gt;&lt;/emailUsuarioAnonimo&gt;
+	&lt;emailUsuarioClaro&gt;&lt;/emailUsuarioClaro&gt;
+	&lt;idCustomerAccount&gt;&lt;/idCustomerAccount&gt;
+	&lt;idUsuarioClaro&gt;&lt;/idUsuarioClaro&gt;
+	&lt;numDocUsuarioClaro&gt;&lt;/numDocUsuarioClaro&gt;
+	&lt;idProductoServicio&gt;&lt;/idProductoServicio&gt;
+	&lt;numLinea&gt;&lt;/numLinea&gt;
+	&lt;origen&gt;&lt;/origen&gt;
+	&lt;tipoCliente&gt;&lt;/tipoCliente&gt;
+	&lt;plan&gt;&lt;/plan&gt;
+	&lt;tipoDoc&gt;&lt;/tipoDoc&gt;
+	&lt;tipoDocUsuarioClaro&gt;&lt;/tipoDocUsuarioClaro&gt;
+	&lt;tipoLinea&gt;&lt;/tipoLinea&gt;
+	&lt;tipoPermiso&gt;&lt;/tipoPermiso&gt;
+	&lt;autenticado&gt;&lt;/autenticado&gt;
+	&lt;fuenteIngreso&gt;&lt;/fuenteIngreso&gt;
+	&lt;idTransaccion&gt;&lt;/idTransaccion&gt;
+	&lt;idCuenta&gt;&lt;/idCuenta&gt;
+	&lt;idRecibo&gt;&lt;/idRecibo&gt;
+	&lt;numDoc&gt;&lt;/numDoc&gt;
+	&lt;wsIp&gt;&lt;/wsIp&gt;
+	&lt;desPlanTarifario&gt;&lt;/desPlanTarifario&gt;
+	&lt;codigoPlanTarifario&gt;&lt;/codigoPlanTarifario&gt;
+	&lt;codigoPlanComercial&gt;&lt;/codigoPlanComercial&gt;
+	&lt;emailNotificacion&gt;&lt;/emailNotificacion&gt;
+	&lt;nombres&gt;&lt;/nombres&gt;
+	&lt;apellidos&gt;&lt;/apellidos&gt;
+	&lt;razonSocial&gt;&lt;/razonSocial&gt;
+	&lt;direccion&gt;&lt;/direccion&gt;
+	&lt;ciudad&gt;&lt;/ciudad&gt;
+	&lt;canal&gt;&lt;/canal&gt;
+	&lt;numLineaHE&gt;&lt;/numLineaHE&gt;
+	&lt;root&gt;&lt;/root&gt;
+	&lt;valido&gt;&lt;/valido&gt;
+	&lt;imsi&gt;&lt;/imsi&gt;
+&lt;tiempoUltimoCaptcha&gt;&lt;/tiempoUltimoCaptcha&gt;
+	&lt;tokenApp&gt;&lt;/tokenApp&gt;
+	&lt;lineaApp&gt;&lt;/lineaApp&gt;
+    &lt;idTransaccionUnico&gt;&lt;/idTransaccionUnico&gt;
+	&lt;lineaOriginal&gt;&lt;/lineaOriginal&gt;
+	&lt;lineaOrigenPlanPrepago&gt;&lt;/lineaOrigenPlanPrepago&gt;
+	&lt;lineaOrigenPlanTMCode&gt;&lt;/lineaOrigenPlanTMCode&gt;
+	&lt;flagRecarga&gt;&lt;/flagRecarga&gt;
+	&lt;admin&gt;&lt;/admin&gt;
+	&lt;PivotRptaConsulta&gt;&lt;/PivotRptaConsulta&gt;
+	&lt;codigoBloqueo&gt;&lt;/codigoBloqueo&gt;
+	&lt;csIdPub&gt;&lt;/csIdPub&gt;
+	&lt;idProducto&gt;&lt;/idProducto&gt;
+	&lt;nombreTipoCliente&gt;&lt;/nombreTipoCliente&gt;
+	&lt;codigoTipoLinea&gt;&lt;/codigoTipoLinea&gt;
+	&lt;codigoTipoPlan&gt;&lt;/codigoTipoPlan&gt;
+&lt;/datosLinea&gt;</Input>
+</Inputs>
+<CacheMap><CacheEntry><CacheKey><![CDATA[<datosLinea>
+	<codCliente></codCliente>
+	<contractNumber></contractNumber>
+	<custCode></custCode>
+	<customerStatus></customerStatus>
+	<descTipoDoc></descTipoDoc>
+	<descripcionPlan></descripcionPlan>
+	<emailUsuarioAnonimo></emailUsuarioAnonimo>
+	<emailUsuarioClaro></emailUsuarioClaro>
+	<idCustomerAccount></idCustomerAccount>
+	<idUsuarioClaro></idUsuarioClaro>
+	<numDocUsuarioClaro></numDocUsuarioClaro>
+	<idProductoServicio></idProductoServicio>
+	<numLinea></numLinea>
+	<origen></origen>
+	<tipoCliente></tipoCliente>
+	<plan></plan>
+	<tipoDoc></tipoDoc>
+	<tipoDocUsuarioClaro></tipoDocUsuarioClaro>
+	<tipoLinea></tipoLinea>
+	<tipoPermiso></tipoPermiso>
+	<autenticado></autenticado>
+	<fuenteIngreso></fuenteIngreso>
+	<idTransaccion></idTransaccion>
+	<idCuenta></idCuenta>
+	<idRecibo></idRecibo>
+	<numDoc></numDoc>
+	<wsIp></wsIp>
+	<desPlanTarifario></desPlanTarifario>
+	<codigoPlanTarifario></codigoPlanTarifario>
+	<codigoPlanComercial></codigoPlanComercial>
+	<emailNotificacion></emailNotificacion>
+	<nombres></nombres>
+	<apellidos></apellidos>
+	<razonSocial></razonSocial>
+	<direccion></direccion>
+	<ciudad></ciudad>
+	<canal></canal>
+	<numLineaHE></numLineaHE>
+	<root></root>
+	<valido></valido>
+	<imsi></imsi>
+<tiempoUltimoCaptcha></tiempoUltimoCaptcha>
+	<tokenApp></tokenApp>
+	<lineaApp></lineaApp>
+    <idTransaccionUnico></idTransaccionUnico>
+	<lineaOriginal></lineaOriginal>
+	<lineaOrigenPlanPrepago></lineaOrigenPlanPrepago>
+	<lineaOrigenPlanTMCode></lineaOrigenPlanTMCode>
+	<flagRecarga></flagRecarga>
+	<admin></admin>
+	<PivotRptaConsulta></PivotRptaConsulta>
+	<codigoBloqueo></codigoBloqueo>
+	<csIdPub></csIdPub>
+	<idProducto></idProducto>
+	<nombreTipoCliente></nombreTipoCliente>
+	<codigoTipoLinea></codigoTipoLinea>
+	<codigoTipoPlan></codigoTipoPlan>
+</datosLinea>]]></CacheKey>
+<CacheValue><datosLinea><codCliente />
+<contractNumber />
+<custCode />
+<customerStatus />
+<descTipoDoc />
+<descripcionPlan />
+<emailUsuarioAnonimo />
+<emailUsuarioClaro />
+<idCustomerAccount />
+<idUsuarioClaro />
+<numDocUsuarioClaro />
+<idProductoServicio />
+<numLinea />
+<origen />
+<tipoCliente />
+<plan />
+<tipoDoc />
+<tipoDocUsuarioClaro />
+<tipoLinea />
+<tipoPermiso />
+<autenticado />
+<fuenteIngreso />
+<idTransaccion />
+<idCuenta />
+<idRecibo />
+<numDoc />
+<wsIp />
+<desPlanTarifario />
+<codigoPlanTarifario />
+<codigoPlanComercial />
+<emailNotificacion />
+<nombres />
+<apellidos />
+<razonSocial />
+<direccion />
+<ciudad />
+<canal />
+<numLineaHE />
+<root />
+<valido />
+<imsi />
+<tiempoUltimoCaptcha />
+<tokenApp />
+<lineaApp />
+<idTransaccionUnico />
+<lineaOriginal />
+<lineaOrigenPlanPrepago />
+<lineaOrigenPlanTMCode />
+<flagRecarga />
+<admin />
+<PivotRptaConsulta />
+<codigoBloqueo />
+<csIdPub />
+<idProducto />
+<nombreTipoCliente />
+<codigoTipoLinea />
+<codigoTipoPlan />
+</datosLinea>
+</CacheValue>
+</CacheEntry>
+</CacheMap>
+</BuilderCall>
+<BuilderCall id="bc6"><BuilderDefID>com.bowstreet.builders.webapp.VariableBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="GenerateSchema">false</Input>
+<Input name="PersistChoice">0</Input>
+<Input name="GenerateSampleData">false</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="CreateSampleData">Crear datos de ejemplo</Input>
+<Input name="Name">var_datoSessionTemp</Input>
+<Input name="Type">XML</Input>
+<Input name="Value">&lt;datosLinea&gt;
+	&lt;codCliente&gt;&lt;/codCliente&gt;
+	&lt;contractNumber&gt;&lt;/contractNumber&gt;
+	&lt;custCode&gt;&lt;/custCode&gt;
+	&lt;customerStatus&gt;&lt;/customerStatus&gt;
+	&lt;descTipoDoc&gt;&lt;/descTipoDoc&gt;
+	&lt;descripcionPlan&gt;&lt;/descripcionPlan&gt;
+	&lt;emailUsuarioAnonimo&gt;&lt;/emailUsuarioAnonimo&gt;
+	&lt;emailUsuarioClaro&gt;&lt;/emailUsuarioClaro&gt;
+	&lt;idCustomerAccount&gt;&lt;/idCustomerAccount&gt;
+	&lt;idUsuarioClaro&gt;&lt;/idUsuarioClaro&gt;
+	&lt;numDocUsuarioClaro&gt;&lt;/numDocUsuarioClaro&gt;
+	&lt;idProductoServicio&gt;&lt;/idProductoServicio&gt;
+	&lt;numLinea&gt;&lt;/numLinea&gt;
+	&lt;origen&gt;&lt;/origen&gt;
+	&lt;tipoCliente&gt;&lt;/tipoCliente&gt;
+	&lt;plan&gt;&lt;/plan&gt;
+	&lt;tipoDoc&gt;&lt;/tipoDoc&gt;
+	&lt;tipoDocUsuarioClaro&gt;&lt;/tipoDocUsuarioClaro&gt;
+	&lt;tipoLinea&gt;&lt;/tipoLinea&gt;
+	&lt;tipoPermiso&gt;&lt;/tipoPermiso&gt;
+	&lt;autenticado&gt;&lt;/autenticado&gt;
+	&lt;fuenteIngreso&gt;&lt;/fuenteIngreso&gt;
+	&lt;idTransaccion&gt;&lt;/idTransaccion&gt;
+	&lt;idCuenta&gt;&lt;/idCuenta&gt;
+	&lt;idRecibo&gt;&lt;/idRecibo&gt;
+	&lt;numDoc&gt;&lt;/numDoc&gt;
+	&lt;wsIp&gt;&lt;/wsIp&gt;
+	&lt;desPlanTarifario&gt;&lt;/desPlanTarifario&gt;
+	&lt;codigoPlanTarifario&gt;&lt;/codigoPlanTarifario&gt;
+	&lt;codigoPlanComercial&gt;&lt;/codigoPlanComercial&gt;
+	&lt;emailNotificacion&gt;&lt;/emailNotificacion&gt;
+	&lt;nombres&gt;&lt;/nombres&gt;
+	&lt;apellidos&gt;&lt;/apellidos&gt;
+	&lt;razonSocial&gt;&lt;/razonSocial&gt;
+	&lt;direccion&gt;&lt;/direccion&gt;
+	&lt;ciudad&gt;&lt;/ciudad&gt;
+	&lt;canal&gt;&lt;/canal&gt;
+	&lt;numLineaHE&gt;&lt;/numLineaHE&gt;
+	&lt;root&gt;&lt;/root&gt;
+	&lt;valido&gt;&lt;/valido&gt;
+	&lt;imsi&gt;&lt;/imsi&gt;
+&lt;tiempoUltimoCaptcha&gt;&lt;/tiempoUltimoCaptcha&gt;
+	&lt;tokenApp&gt;&lt;/tokenApp&gt;
+	&lt;lineaApp&gt;&lt;/lineaApp&gt;
+    &lt;idTransaccionUnico&gt;&lt;/idTransaccionUnico&gt;
+	&lt;lineaOriginal&gt;&lt;/lineaOriginal&gt;
+	&lt;lineaOrigenPlanPrepago&gt;&lt;/lineaOrigenPlanPrepago&gt;
+	&lt;lineaOrigenPlanTMCode&gt;&lt;/lineaOrigenPlanTMCode&gt;
+	&lt;flagRecarga&gt;&lt;/flagRecarga&gt;
+	&lt;admin&gt;&lt;/admin&gt;
+	&lt;PivotRptaConsulta&gt;&lt;/PivotRptaConsulta&gt;
+	&lt;codigoBloqueo&gt;&lt;/codigoBloqueo&gt;
+	&lt;csIdPub&gt;&lt;/csIdPub&gt;
+&lt;/datosLinea&gt;</Input>
+</Inputs>
+<CacheMap><CacheEntry><CacheKey><![CDATA[<datosLinea>
+	<codCliente></codCliente>
+	<contractNumber></contractNumber>
+	<custCode></custCode>
+	<customerStatus></customerStatus>
+	<descTipoDoc></descTipoDoc>
+	<descripcionPlan></descripcionPlan>
+	<emailUsuarioAnonimo></emailUsuarioAnonimo>
+	<emailUsuarioClaro></emailUsuarioClaro>
+	<idCustomerAccount></idCustomerAccount>
+	<idUsuarioClaro></idUsuarioClaro>
+	<numDocUsuarioClaro></numDocUsuarioClaro>
+	<idProductoServicio></idProductoServicio>
+	<numLinea></numLinea>
+	<origen></origen>
+	<tipoCliente></tipoCliente>
+	<plan></plan>
+	<tipoDoc></tipoDoc>
+	<tipoDocUsuarioClaro></tipoDocUsuarioClaro>
+	<tipoLinea></tipoLinea>
+	<tipoPermiso></tipoPermiso>
+	<autenticado></autenticado>
+	<fuenteIngreso></fuenteIngreso>
+	<idTransaccion></idTransaccion>
+	<idCuenta></idCuenta>
+	<idRecibo></idRecibo>
+	<numDoc></numDoc>
+	<wsIp></wsIp>
+	<desPlanTarifario></desPlanTarifario>
+	<codigoPlanTarifario></codigoPlanTarifario>
+	<codigoPlanComercial></codigoPlanComercial>
+	<emailNotificacion></emailNotificacion>
+	<nombres></nombres>
+	<apellidos></apellidos>
+	<razonSocial></razonSocial>
+	<direccion></direccion>
+	<ciudad></ciudad>
+	<canal></canal>
+	<numLineaHE></numLineaHE>
+	<root></root>
+	<valido></valido>
+	<imsi></imsi>
+<tiempoUltimoCaptcha></tiempoUltimoCaptcha>
+	<tokenApp></tokenApp>
+	<lineaApp></lineaApp>
+    <idTransaccionUnico></idTransaccionUnico>
+	<lineaOriginal></lineaOriginal>
+	<lineaOrigenPlanPrepago></lineaOrigenPlanPrepago>
+	<lineaOrigenPlanTMCode></lineaOrigenPlanTMCode>
+	<flagRecarga></flagRecarga>
+	<admin></admin>
+	<PivotRptaConsulta></PivotRptaConsulta>
+	<codigoBloqueo></codigoBloqueo>
+	<csIdPub></csIdPub>
+</datosLinea>]]></CacheKey>
+<CacheValue><datosLinea><codCliente />
+<contractNumber />
+<custCode />
+<customerStatus />
+<descTipoDoc />
+<descripcionPlan />
+<emailUsuarioAnonimo />
+<emailUsuarioClaro />
+<idCustomerAccount />
+<idUsuarioClaro />
+<numDocUsuarioClaro />
+<idProductoServicio />
+<numLinea />
+<origen />
+<tipoCliente />
+<plan />
+<tipoDoc />
+<tipoDocUsuarioClaro />
+<tipoLinea />
+<tipoPermiso />
+<autenticado />
+<fuenteIngreso />
+<idTransaccion />
+<idCuenta />
+<idRecibo />
+<numDoc />
+<wsIp />
+<desPlanTarifario />
+<codigoPlanTarifario />
+<codigoPlanComercial />
+<emailNotificacion />
+<nombres />
+<apellidos />
+<razonSocial />
+<direccion />
+<ciudad />
+<canal />
+<numLineaHE />
+<root />
+<valido />
+<imsi />
+<tiempoUltimoCaptcha />
+<tokenApp />
+<lineaApp />
+<idTransaccionUnico />
+<lineaOriginal />
+<lineaOrigenPlanPrepago />
+<lineaOrigenPlanTMCode />
+<flagRecarga />
+<admin />
+<PivotRptaConsulta />
+<codigoBloqueo />
+<csIdPub />
+</datosLinea>
+</CacheValue>
+</CacheEntry>
+</CacheMap>
+</BuilderCall>
+<BuilderCall id="bc4"><BuilderDefID>com.bowstreet.builders.webapp.SharedVariableBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="Scope">Session</Input>
+<Input name="Page">(None)</Input>
+<Input name="UseOuterSession">true</Input>
+<Input name="Name">shd_variableSesion</Input>
+<Input name="Variable">var_datosSession</Input>
+<Input name="UniqueID">var_datosSesion</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc8"><BuilderDefID>com.bowstreet.builders.webapp.SharedVariableBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="Scope">Session</Input>
+<Input name="Page">(None)</Input>
+<Input name="UseOuterSession">true</Input>
+<Input name="Name">shd_varibleSessionTemp</Input>
+<Input name="Variable">var_datoSessionTemp</Input>
+<Input name="UniqueID">var_datoSessionTemp</Input>
+</Inputs>
+</BuilderCall>
+<BuilderCall id="bc10"><BuilderDefID>com.bowstreet.builders.webapp.VariableBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="GenerateSchema">false</Input>
+<Input name="PersistChoice">0</Input>
+<Input name="GenerateSampleData">false</Input>
+<Input name="RenameExisting">false</Input>
+<Input name="CreateSampleData">Crear datos de ejemplo</Input>
+<Input name="Name">var_contadorRequest</Input>
+<Input name="Type">XML</Input>
+<Input name="Value">&lt;contadorSession&gt;
+	&lt;idSession&gt;&lt;/idSession&gt;
+	&lt;nroIntentos&gt;&lt;/nroIntentos&gt;
+&lt;/contadorSession&gt;</Input>
+</Inputs>
+<CacheMap><CacheEntry><CacheKey><![CDATA[<contadorSession>
+	<idSession></idSession>
+	<nroIntentos></nroIntentos>
+</contadorSession>]]></CacheKey>
+<CacheValue><contadorSession><idSession />
+<nroIntentos />
+</contadorSession>
+</CacheValue>
+</CacheEntry>
+</CacheMap>
+</BuilderCall>
+<BuilderCall id="bc12"><BuilderDefID>com.bowstreet.builders.webapp.SharedVariableBuilder</BuilderDefID>
+<Messages />
+<Inputs><Input name="BuilderCallEnabled">true</Input>
+<Input name="Scope">Session</Input>
+<Input name="Page">(None)</Input>
+<Input name="UseOuterSession">true</Input>
+<Input name="Name">shd_variableContadorRequest</Input>
+<Input name="Variable">var_contadorRequest</Input>
+<Input name="UniqueID">var_contadorRequest</Input>
+</Inputs>
+</BuilderCall>
+</BuilderCallList>
+<Properties><Contained>false</Contained>
+</Properties>
+<Dependencies />
+<ExternalProperties />
+</Model>

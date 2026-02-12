@@ -1,0 +1,38 @@
+{
+   "MessageResponse":{
+      "Header":{
+         "HeaderResponse":{
+            "consumer":"",
+            "pid":"f9b84bed-950e-4852-a7af-36787c628b3a",
+            "timestamp":"2021-07-06T11:23:51-05:00",
+            "VarArg":"",
+            "status":{
+               "type":"0",
+               "code":"0",
+               "message":"EJECUCIÓN CON ÉXITO",
+               "msgid":"DPS01-48133050-c39b-4fd5-937f-c017dfe138e7"
+            }
+         }
+      },
+      "Body":{
+         "responseStatus":{
+            "estado":0,
+            "codigoRespuesta":"0",
+            "descripcionRespuesta":"Operacion exitosa",
+            "ubicacionError":"",
+            "fecha":"2021-07-06T11:23:51Z",
+            "origen":""
+         },
+         "responseObtenerTipoCliente":{
+            "tipoCliente":"PREPAGO",
+            "msisdn":"972238069",
+            "objetoOpcional":[
+               {
+                  "campo":"flag_migrado",
+                  "valor":"false"
+               }
+            ]
+         }
+      }
+   }
+}

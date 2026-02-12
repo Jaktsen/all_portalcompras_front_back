@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>ConsultasCompras.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.services</a> &gt; <span class="el_source">ConsultasCompras.java</span></div><h1>ConsultasCompras.java</h1><pre class="source lang-java linenums">package com.claro.services;
+
+import java.io.IOException;
+import java.io.Serializable;
+import java.net.URL;
+import java.util.List;
+
+import javax.naming.NamingException;
+
+import org.apache.log4j.Logger;
+
+import com.bowstreet.util.IXml;
+import com.bowstreet.webapp.WebAppAccess;
+import com.claro.connect.ConnectionRest;
+import com.claro.domain.BodyIdentificadorUsuario;
+import com.claro.domain.BodyRequest;
+import com.claro.domain.HeaderRequest;
+import com.claro.domain.HeaderRequestBean;
+import com.claro.domain.MessageRequest;
+import com.claro.domain.MessageRequestBase;
+import com.claro.domain.ParamComprasyPagos;
+import com.claro.domain.ParamRequest;
+import com.claro.util.Constantes;
+import com.claro.util.CrearRequestServicios;
+import com.claro.util.Utilitarios;
+import com.claro.util.Utils;
+import com.claro.util.VariablesWas;
+import com.fasterxml.jackson.core.JsonGenerationException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+<span class="fc" id="L32">public class ConsultasCompras implements Serializable {</span>
+
+  /**
+   * create for jllopez
+   */
+  private static final long serialVersionUID = 1L;
+<span class="fc" id="L38">  private static final Logger log = Logger.getLogger(ConsultasCompras.class);</span>
+<span class="fc" id="L39">  private static final ObjectMapper mapper = new ObjectMapper();</span>
+<span class="fc" id="L40">  private Utils utils = new Utils();</span>
+
+  public IXml validarRomingActivo(WebAppAccess webAppAccess, String requestJson)
+	  throws IOException, NamingException {
+<span class="nc" id="L44">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L45">	    Constantes.HEADER_OPERACION_VALIDAR_ROAMING);</span>
+<span class="nc" id="L46">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L47">	    + Constantes.HEADER_OPERACION_VALIDAR_ROAMING);</span>
+<span class="nc" id="L48">	String urlValidarRoaming = VariablesWas.getURLValidarRoamingActivo();</span>
+<span class="nc" id="L49">	CrearRequestServicios crearRequestServicios = new CrearRequestServicios();</span>
+<span class="nc" id="L50">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L51">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L52">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L53">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L54">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L55">	URL url = new URL(urlValidarRoaming);</span>
+<span class="nc" id="L56">	IXml result = null;</span>
+<span class="nc" id="L57">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+<span class="nc" id="L58">	BodyIdentificadorUsuario bodyUsuario = crearRequestServicios</span>
+<span class="nc" id="L59">	    .requestIdentificadorUsuario(webAppAccess);</span>
+<span class="nc" id="L60">	BodyRequest bodyRequest = crearRequestServicios</span>
+<span class="nc" id="L61">	    .bodyRequestRoaming(webAppAccess);</span>
+<span class="nc" id="L62">	ComprasyPagos.llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L63">	    Constantes.HEADER_MODULO_COMPRAS_Y_PAGOS,</span>
+<span class="nc" id="L64">	    Constantes.HEADER_OPERACION_VALIDAR_ROAMING);</span>
+<span class="nc" id="L65">	bodyRequest.setBodyIdentificadorUsuario(bodyUsuario);</span>
+<span class="nc" id="L66">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L67">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L68">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L69">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L70">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L71">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L72">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L73">	    Constantes.HEADER_OPERACION_VALIDAR_ROAMING, webAppAccess);</span>
+<span class="nc" id="L74">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="nc" id="L75">	return result;</span>
+  }
+
+  @SuppressWarnings(&quot;static-access&quot;)
+  public IXml obtenerUltimaRecarga(WebAppAccess webAppAccess, String requestJson)
+	  throws IOException, NamingException {
+<span class="nc" id="L81">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L82">	    Constantes.HEADER_OPERACION_OBTENER_ULTIMA_RECARGA);</span>
+<span class="nc" id="L83">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L84">	    + Constantes.HEADER_OPERACION_OBTENER_ULTIMA_RECARGA);</span>
+<span class="nc" id="L85">	String urlObtenerUltimaRecarga = VariablesWas.getURLObtenerUltimaRecarga();</span>
+<span class="nc" id="L86">	MessageRequestBase messageRequestBase = new MessageRequestBase();</span>
+<span class="nc" id="L87">	HeaderRequestBean headerRequestBean = new HeaderRequestBean();</span>
+<span class="nc" id="L88">	MessageRequest messageRequest = new MessageRequest();</span>
+<span class="nc" id="L89">	HeaderRequest headerRequest = new HeaderRequest();</span>
+<span class="nc" id="L90">	URL url = new URL(urlObtenerUltimaRecarga);</span>
+<span class="nc" id="L91">	ComprasyPagos comprasyPagos = new ComprasyPagos();</span>
+<span class="nc" id="L92">	BodyRequest bodyRequest = new BodyRequest();</span>
+<span class="nc" id="L93">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L94">	ParamRequest param = new ParamRequest();</span>
+<span class="nc" id="L95">	IXml result = null;</span>
+<span class="nc" id="L96">	log.info(mensajeLog + &quot;2 requestJson :&quot; + requestJson);</span>
+	try {
+<span class="nc" id="L98">	  param = mapper.readValue(requestJson, ParamRequest.class);</span>
+<span class="nc" id="L99">	} catch (Exception e) {</span>
+<span class="nc" id="L100">	  result = Utilitarios.setearErrorGeneral(webAppAccess,</span>
+<span class="nc" id="L101">		  Constantes.HEADER_OPERACION_OBTENER_ULTIMA_RECARGA);</span>
+<span class="nc" id="L102">	  log.info(&quot;error mapeo parámetros :&quot; + e);</span>
+	}
+<span class="nc" id="L104">	comprasyPagos.llenarHeaderRequestDataPower(webAppAccess, headerRequestBean,</span>
+<span class="nc" id="L105">	    Constantes.HEADER_MODULO_CONSULTAS,</span>
+<span class="nc" id="L106">	    Constantes.HEADER_OPERACION_OBTENER_ULTIMA_RECARGA);</span>
+<span class="nc" id="L107">	bodyRequest.setNumeroLinea(param.getMsisdn());</span>
+<span class="nc" id="L108">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L109">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L110">	utils.setBodyRequestSessionId(datosSession, bodyRequest);</span>
+<span class="nc" id="L111">	headerRequest.setHeaderRequestBean(headerRequestBean);</span>
+<span class="nc" id="L112">	messageRequestBase.setHeaderRequest(headerRequest);</span>
+<span class="nc" id="L113">	messageRequestBase.setBodyRequest(bodyRequest);</span>
+<span class="nc" id="L114">	messageRequest.setMessageRequestBase(messageRequestBase);</span>
+<span class="nc" id="L115">	String input = mapper.writeValueAsString(messageRequest);</span>
+<span class="nc" id="L116">	log.info(mensajeLog + &quot;3 Antes de la Conexion&quot;);</span>
+<span class="nc" id="L117">	result = connRest.connectRest(url, input,</span>
+<span class="nc" id="L118">	    Constantes.HEADER_OPERACION_OBTENER_ULTIMA_RECARGA, webAppAccess);</span>
+<span class="nc" id="L119">	log.info(mensajeLog + &quot;4 resultResponse :&quot; + result);</span>
+<span class="nc" id="L120">	return result;</span>
+
+  }
+
+  public IXml obtenerPaquetesSugeridos(WebAppAccess webAppAccess,
+	  String requestJson) throws IOException, NamingException {
+<span class="nc" id="L126">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L127">	    Constantes.HEADER_OPERACION_OBTENER_RECOMENDADOS);</span>
+<span class="nc" id="L128">	log.info(mensajeLog + &quot;1 Inicio &quot;</span>
+<span class="nc" id="L129">	    + Constantes.HEADER_OPERACION_OBTENER_RECOMENDADOS);</span>
+<span class="nc" id="L130">	IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L131">	    Constantes.VAR_DATOS_SESION);</span>
+<span class="nc" id="L132">	String tipoLinea = datosSession.findElement(Constantes.SES_TIPO_LINEA)</span>
+<span class="nc" id="L133">	    .getText();</span>
+<span class="nc" id="L134">	IXml resultResponse = null;</span>
+<span class="nc" id="L135">	IXml cursorRecarga = null;</span>
+<span class="nc" id="L136">	Double triplica1 = new Double(Constantes.TRIPLICA_3);</span>
+<span class="nc" id="L137">	log.info(mensajeLog + &quot;2 tipoLinea :&quot; + tipoLinea);</span>
+
+<span class="nc" id="L139">	String isPontisEnabled = getPontisEnabledStatus(requestJson, mensajeLog);</span>
+<span class="nc" id="L140">	log.info(mensajeLog + &quot; Pontis enabled flag :&quot; + isPontisEnabled);</span>
+
+<span class="nc bnc" id="L142" title="All 2 branches missed.">	if (tipoLinea == Constantes.VALOR_TIPO_LINEA_PREPAGO) {</span>
+<span class="nc" id="L143">	  IXml xmlUltimaRecarga = obtenerUltimaRecarga(webAppAccess, requestJson);</span>
+<span class="nc" id="L144">	  String statusHeader = Utilitarios.obtenerHeaderResponseStatus(</span>
+<span class="nc" id="L145">		  webAppAccess, xmlUltimaRecarga);</span>
+<span class="nc" id="L146">	  String statusBody = Utilitarios.obtenerBodyResponseDefaultID(</span>
+<span class="nc" id="L147">		  webAppAccess, xmlUltimaRecarga);</span>
+<span class="nc" id="L148">	  log.info(mensajeLog + &quot;3: statusHeader:&quot; + statusHeader + &quot; statusBody&quot;</span>
+<span class="nc" id="L149">		  + statusBody);</span>
+<span class="nc bnc" id="L150" title="All 4 branches missed.">	  if (xmlUltimaRecarga != null &amp;&amp; Integer.parseInt(statusHeader) == 0) {</span>
+<span class="nc" id="L151">		cursorRecarga = Utilitarios.obtenerBodyUltimaRecarga(webAppAccess,</span>
+<span class="nc" id="L152">		    xmlUltimaRecarga);</span>
+<span class="nc" id="L153">		String estadoCompra = cursorRecarga.findElement(</span>
+<span class="nc" id="L154">		    Constantes.RESPONSE_BODY_RECARGA_CURSOR_ESTADO).getText();</span>
+<span class="nc" id="L155">		String monto = cursorRecarga.findElement(</span>
+<span class="nc" id="L156">		    Constantes.RESPONSE_BODY_RECARGA_CURSOR_MONTO).getText();</span>
+<span class="nc" id="L157">		String ultimoSaldo = cursorRecarga.findElement(</span>
+<span class="nc" id="L158">		    Constantes.RESPONSE_BODY_RECARGA_CURSOR_SALDO).getText();</span>
+<span class="nc" id="L159">		log.info(mensajeLog + &quot;4: estadoCompra:&quot; + estadoCompra + &quot; monto&quot;</span>
+<span class="nc" id="L160">		    + monto + &quot; ultimoSaldo:&quot; + ultimoSaldo);</span>
+<span class="nc bnc" id="L161" title="All 2 branches missed.">		if (Integer.parseInt(statusBody) == 0) {</span>
+<span class="nc bnc" id="L162" title="All 2 branches missed.">		  if (Integer.parseInt(estadoCompra) == 0) {</span>
+<span class="nc bnc" id="L163" title="All 2 branches missed.">			if (Double.parseDouble(monto) &gt;= triplica1</span>
+<span class="nc bnc" id="L164" title="All 2 branches missed.">			    &amp;&amp; Double.parseDouble(ultimoSaldo) &gt;= triplica1) {</span>
+<span class="nc" id="L165">			  resultResponse = obtenerProductosRecomendados(webAppAccess,</span>
+<span class="nc" id="L166">				  Constantes.VALOR_BUSQUEDA_TRIPLICA, cursorRecarga,</span>
+<span class="nc" id="L167">				  isPontisEnabled);</span>
+<span class="nc" id="L168">			} else {</span>
+<span class="nc" id="L169">			  resultResponse = obtenerProductosRecomendados(webAppAccess,</span>
+<span class="nc" id="L170">				  Constantes.VALOR_BUSQUEDA_SOLO_OFERTAS, cursorRecarga,</span>
+<span class="nc" id="L171">				  isPontisEnabled);</span>
+			}
+<span class="nc" id="L173">		  } else {</span>
+<span class="nc" id="L174">			resultResponse = obtenerProductosRecomendados(webAppAccess,</span>
+<span class="nc" id="L175">			    Constantes.VALOR_BUSQUEDA_SOLO_OFERTAS, cursorRecarga,</span>
+<span class="nc" id="L176">			    isPontisEnabled);</span>
+		  }
+<span class="nc" id="L178">		} else {</span>
+<span class="nc" id="L179">		  resultResponse = Utilitarios.setearErrorControladoOtrosMetodos(</span>
+<span class="nc" id="L180">			  webAppAccess, xmlUltimaRecarga);</span>
+		}
+<span class="nc" id="L182">	  } else {</span>
+<span class="nc" id="L183">		resultResponse = Utilitarios.setearErrorGeneral(webAppAccess,</span>
+<span class="nc" id="L184">		    Constantes.HEADER_OPERACION_ULTIMA_RECARGA);</span>
+	  }
+<span class="nc" id="L186">	} else {</span>
+<span class="nc" id="L187">	  resultResponse = obtenerProductosRecomendados(webAppAccess,</span>
+<span class="nc" id="L188">		  Constantes.VALOR_BUSQUEDA_SOLO_OFERTAS, cursorRecarga,</span>
+<span class="nc" id="L189">		  isPontisEnabled);</span>
+	}
+<span class="nc" id="L191">	return resultResponse;</span>
+  }
+
+  public String getPontisEnabledStatus(String requestJson, String mensajeLog) {
+	try {
+<span class="fc" id="L196">	  log.info(mensajeLog + &quot;Validando pontis habilitacion - requestJson :&quot;</span>
+<span class="fc" id="L197">		  + requestJson);</span>
+<span class="fc" id="L198">	  ParamRequest request = new ParamRequest();</span>
+<span class="fc" id="L199">	  request = mapper.readValue(requestJson, ParamRequest.class);</span>
+<span class="fc bfc" id="L200" title="All 2 branches covered.">	  if (request.getIsPontisEnabled() != null</span>
+<span class="fc" id="L201">		  &amp;&amp; request.getIsPontisEnabled().trim()</span>
+<span class="fc bfc" id="L202" title="All 2 branches covered.">		      .equals(Constantes.PONTIS_ENABLED_FLAG)) {</span>
+<span class="fc" id="L203">		log.info(mensajeLog + &quot; Linea habilitada para Pontis&quot;);</span>
+<span class="fc" id="L204">		return Constantes.PONTIS_ENABLED_FLAG;</span>
+	  } else {
+<span class="fc" id="L206">		log.info(mensajeLog + &quot; Linea no habilitada para Pontis&quot;);</span>
+<span class="fc" id="L207">		return Constantes.PONTIS_DISABLED_FLAG;</span>
+	  }
+<span class="fc" id="L209">	} catch (Exception e) {</span>
+<span class="fc" id="L210">	  log.error(mensajeLog</span>
+<span class="fc" id="L211">		  + &quot;error mapeo parámetros Error al obtener flag isPontisEnabled: &quot;, e);</span>
+<span class="fc" id="L212">	  return Constantes.PONTIS_DISABLED_FLAG;</span>
+	}
+  }
+
+  @SuppressWarnings(&quot;unchecked&quot;)
+  public IXml obtenerProductosRecomendados(WebAppAccess webAppAccess,
+	  Integer tipoBusqueda, IXml cursorRecarga, String isPontisEnabled) {
+<span class="nc" id="L219">	String mensajeLog = Utilitarios.obtenerMensajeLog(webAppAccess,</span>
+<span class="nc" id="L220">	    Constantes.HEADER_OPERACION_OBTENER_RECOMENDADOS);</span>
+<span class="nc" id="L221">	log.info(mensajeLog + &quot; Obtener prouductosRecomendados &quot;</span>
+<span class="nc" id="L222">	    + Constantes.HEADER_OPERACION_OBTENER_RECOMENDADOS);</span>
+<span class="nc" id="L223">	ParamComprasyPagos paramComprasyPagos = new ParamComprasyPagos();</span>
+<span class="nc" id="L224">	ComprasyPagos comprasyPagos = new ComprasyPagos();</span>
+<span class="nc" id="L225">	Double triplica3 = new Double(Constantes.TRIPLICA_3);</span>
+<span class="nc" id="L226">	Double triplica5 = new Double(Constantes.TRIPLICA_5);</span>
+<span class="nc" id="L227">	Double triplica10 = new Double(Constantes.TRIPLICA_10);</span>
+<span class="nc" id="L228">	Double triplica15 = new Double(Constantes.TRIPLICA_15);</span>
+<span class="nc" id="L229">	Double triplica30 = new Double(Constantes.TRIPLICA_30);</span>
+<span class="nc" id="L230">	String input = null;</span>
+<span class="nc" id="L231">	IXml xmlOfertas = null;</span>
+<span class="nc" id="L232">	IXml result = null;</span>
+<span class="nc" id="L233">	log.info(&quot;3.1  tipoBusqueda  :&quot; + tipoBusqueda);</span>
+	try {
+<span class="nc bnc" id="L235" title="All 2 branches missed.">	  if (tipoBusqueda == Constantes.VALOR_BUSQUEDA_TRIPLICA) {</span>
+<span class="nc" id="L236">		fillRecomendadosRequestParams(isPontisEnabled, paramComprasyPagos,</span>
+<span class="nc" id="L237">		    Constantes.VALOR_BUSQUEDA_TRIPLICA);</span>
+<span class="nc" id="L238">	  } else {</span>
+<span class="nc" id="L239">		fillRecomendadosRequestParams(isPontisEnabled, paramComprasyPagos,</span>
+<span class="nc" id="L240">		    Constantes.VALOR_BUSQUEDA_SOLO_OFERTAS);</span>
+	  }
+<span class="nc" id="L242">	  input = mapper.writeValueAsString(paramComprasyPagos);</span>
+
+<span class="nc" id="L244">	  xmlOfertas = comprasyPagos.obtenerOfertasxCategoria(webAppAccess, input);</span>
+<span class="nc" id="L245">	  String statusHeader = Utilitarios.obtenerHeaderResponseStatus(</span>
+<span class="nc" id="L246">		  webAppAccess, xmlOfertas);</span>
+<span class="nc" id="L247">	  String statusBody = Utilitarios.obtenerBodyResponseDefaultID(</span>
+<span class="nc" id="L248">		  webAppAccess, xmlOfertas);</span>
+<span class="nc" id="L249">	  log.info(&quot;3.1.1  statusHeader  :&quot; + statusHeader + &quot; statusBody: &quot;</span>
+<span class="nc" id="L250">		  + statusBody);</span>
+<span class="nc bnc" id="L251" title="All 2 branches missed.">	  if (tipoBusqueda == Constantes.VALOR_BUSQUEDA_TRIPLICA) {</span>
+<span class="nc" id="L252">		Double recarga = null, ultimoSaldo = null;</span>
+<span class="nc bnc" id="L253" title="All 2 branches missed.">		if (null != cursorRecarga) {</span>
+<span class="nc" id="L254">		  recarga = Double.parseDouble(cursorRecarga.findElement(</span>
+<span class="nc" id="L255">			  Constantes.RESPONSE_BODY_RECARGA_CURSOR_MONTO).getText());</span>
+<span class="nc" id="L256">		  ultimoSaldo = Double.parseDouble(cursorRecarga.findElement(</span>
+<span class="nc" id="L257">			  Constantes.RESPONSE_BODY_RECARGA_CURSOR_SALDO).getText());</span>
+<span class="nc" id="L258">		  log.info(&quot;3.1.1.1  recarga  :&quot; + recarga);</span>
+<span class="nc" id="L259">		  log.info(&quot;3.1.1.2  ultimoSaldo  :&quot; + ultimoSaldo);</span>
+		}
+<span class="nc bnc" id="L261" title="All 4 branches missed.">		if (xmlOfertas != null &amp;&amp; Integer.parseInt(statusHeader) == 0) {</span>
+<span class="nc bnc" id="L262" title="All 2 branches missed.">		  if (Integer.parseInt(statusBody) == 0) {</span>
+<span class="nc" id="L263">			List&lt;IXml&gt; lista = xmlOfertas</span>
+<span class="nc" id="L264">			    .findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L265">			    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L266">			    .getChildren(&quot;listaProductosDeCompra&quot;);</span>
+
+<span class="nc" id="L268">			log.info(mensajeLog + &quot; Data de entrada: &quot;</span>
+<span class="nc" id="L269">			    + xmlOfertas.cloneElement().toString());</span>
+
+<span class="nc bnc" id="L271" title="All 2 branches missed.">			for (IXml row2 : lista) {</span>
+<span class="nc bnc" id="L272" title="All 2 branches missed.">			  if (Integer.parseInt(row2.findElement(&quot;catvCodCategoria&quot;)</span>
+<span class="nc" id="L273">				  .getText()) == 99) {</span>
+<span class="nc" id="L274">				log.info(&quot;eliminando &quot; + row2);</span>
+<span class="nc" id="L275">				xmlOfertas.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L276">				    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L277">				    .removeChildElement(row2);</span>
+			  }
+			}
+
+<span class="nc bnc" id="L281" title="All 4 branches missed.">			if (lista != null &amp;&amp; !lista.isEmpty()) {</span>
+<span class="nc bnc" id="L282" title="All 2 branches missed.">			  for (IXml row : lista) {</span>
+<span class="nc" id="L283">				Double precio = Double.parseDouble(row.findElement(&quot;precio&quot;)</span>
+<span class="nc" id="L284">				    .getText());</span>
+<span class="nc" id="L285">				Integer idCategoria = Integer.parseInt(row.findElement(</span>
+<span class="nc" id="L286">				    &quot;catvCodCategoria&quot;).getText());</span>
+<span class="nc" id="L287">				Integer idMetodoPago = Integer.parseInt(row.findElement(</span>
+<span class="nc" id="L288">				    &quot;idMetodoPago&quot;).getText());</span>
+
+<span class="nc bnc" id="L290" title="All 4 branches missed.">				if (recarga &gt;= triplica3 &amp;&amp; recarga &lt; triplica5</span>
+<span class="nc bnc" id="L291" title="All 4 branches missed.">				    &amp;&amp; ultimoSaldo &gt;= triplica3 &amp;&amp; idCategoria == 99</span>
+<span class="nc bnc" id="L292" title="All 2 branches missed.">				    &amp;&amp; precio &lt; triplica5) {</span>
+<span class="nc" id="L293">				  xmlOfertas.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L294">					  .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L295">					  .addChildElement(row);</span>
+<span class="nc" id="L296">				  printTriplica(webAppAccess, &quot;Triplica3&quot;);</span>
+<span class="nc bnc" id="L297" title="All 4 branches missed.">				} else if (recarga &gt;= triplica5 &amp;&amp; recarga &lt; triplica10</span>
+<span class="nc bnc" id="L298" title="All 4 branches missed.">				    &amp;&amp; idCategoria == 99 &amp;&amp; ultimoSaldo &gt;= triplica5</span>
+<span class="nc bnc" id="L299" title="All 4 branches missed.">				    &amp;&amp; precio &gt;= triplica5 &amp;&amp; precio &lt; triplica10) {</span>
+<span class="nc" id="L300">				  xmlOfertas.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L301">					  .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L302">					  .addChildElement(row);</span>
+<span class="nc" id="L303">				  printTriplica(webAppAccess, &quot;Triplica5&quot;);</span>
+<span class="nc bnc" id="L304" title="All 4 branches missed.">				} else if (recarga &gt;= triplica10 &amp;&amp; recarga &lt; triplica15</span>
+<span class="nc bnc" id="L305" title="All 4 branches missed.">				    &amp;&amp; idCategoria == 99 &amp;&amp; ultimoSaldo &gt;= triplica10</span>
+<span class="nc bnc" id="L306" title="All 4 branches missed.">				    &amp;&amp; precio &gt;= triplica10 &amp;&amp; precio &lt; triplica15) {</span>
+<span class="nc" id="L307">				  xmlOfertas.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L308">					  .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L309">					  .addChildElement(row);</span>
+<span class="nc" id="L310">				  printTriplica(webAppAccess, &quot;Triplica10&quot;);</span>
+<span class="nc bnc" id="L311" title="All 4 branches missed.">				} else if (recarga &gt;= triplica15 &amp;&amp; recarga &lt; triplica30</span>
+<span class="nc bnc" id="L312" title="All 4 branches missed.">				    &amp;&amp; idCategoria == 99 &amp;&amp; ultimoSaldo &gt;= triplica15</span>
+<span class="nc bnc" id="L313" title="All 4 branches missed.">				    &amp;&amp; precio &gt;= triplica15 &amp;&amp; precio &lt; triplica30) {</span>
+<span class="nc" id="L314">				  xmlOfertas.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L315">					  .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L316">					  .addChildElement(row);</span>
+<span class="nc" id="L317">				  printTriplica(webAppAccess, &quot;Triplica15&quot;);</span>
+<span class="nc bnc" id="L318" title="All 4 branches missed.">				} else if (recarga &gt;= triplica30 &amp;&amp; idCategoria == 99</span>
+<span class="nc bnc" id="L319" title="All 4 branches missed.">				    &amp;&amp; ultimoSaldo &gt;= triplica30 &amp;&amp; precio &gt;= triplica30) {</span>
+<span class="nc" id="L320">				  xmlOfertas.findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L321">					  .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L322">					  .addChildElement(row);</span>
+<span class="nc bnc" id="L323" title="All 4 branches missed.">				} else if (recarga &gt;= triplica5 &amp;&amp; recarga &lt; triplica10</span>
+<span class="nc bnc" id="L324" title="All 2 branches missed.">				    &amp;&amp; idCategoria != 99) {</span>
+<span class="nc bnc" id="L325" title="All 4 branches missed.">				  if (idMetodoPago == 1 &amp;&amp; precio &lt; 107) {</span>
+<span class="nc" id="L326">					xmlOfertas</span>
+<span class="nc" id="L327">					    .findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L328">					    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L329">					    .addChildElement(row);</span>
+<span class="nc bnc" id="L330" title="All 4 branches missed.">				  } else if (idMetodoPago != 1 &amp;&amp; precio &lt;= ultimoSaldo) {</span>
+<span class="nc" id="L331">					xmlOfertas</span>
+<span class="nc" id="L332">					    .findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L333">					    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L334">					    .addChildElement(row);</span>
+				  }
+<span class="nc bnc" id="L336" title="All 4 branches missed.">				} else if (recarga &gt;= triplica10 &amp;&amp; idCategoria != 99) {</span>
+<span class="nc bnc" id="L337" title="All 4 branches missed.">				  if (idMetodoPago == 1 &amp;&amp; precio &lt; 107) {</span>
+<span class="nc" id="L338">					xmlOfertas</span>
+<span class="nc" id="L339">					    .findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L340">					    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L341">					    .addChildElement(row);</span>
+<span class="nc bnc" id="L342" title="All 4 branches missed.">				  } else if (idMetodoPago != 1 &amp;&amp; precio &lt;= ultimoSaldo) {</span>
+<span class="nc" id="L343">					xmlOfertas</span>
+<span class="nc" id="L344">					    .findElement(Constantes.RESPONSE_MESSAGE_RESPONSE)</span>
+<span class="nc" id="L345">					    .findElement(Constantes.RESPONSE_BODY)</span>
+<span class="nc" id="L346">					    .addChildElement(row);</span>
+				  }
+				}
+			  }
+<span class="nc" id="L350">			  result = xmlOfertas;</span>
+			}
+<span class="nc" id="L352">		  } else {</span>
+<span class="nc" id="L353">			result = Utilitarios.setearErrorControladoOtrosMetodos(</span>
+<span class="nc" id="L354">			    webAppAccess, xmlOfertas);</span>
+		  }
+<span class="nc" id="L356">		} else {</span>
+<span class="nc" id="L357">		  result = Utilitarios.setearErrorGeneral(webAppAccess,</span>
+<span class="nc" id="L358">			  Constantes.HEADER_OPERACION_OBTENER_OFERTA_X_CATEGORIA);</span>
+		}
+
+<span class="nc" id="L361">	  } else {</span>
+<span class="nc" id="L362">		result = xmlOfertas;</span>
+	  }
+<span class="nc" id="L364">	} catch (JsonGenerationException e) {</span>
+<span class="nc" id="L365">	  e.printStackTrace();</span>
+<span class="nc" id="L366">	} catch (JsonMappingException e) {</span>
+<span class="nc" id="L367">	  e.printStackTrace();</span>
+<span class="nc" id="L368">	} catch (IOException e) {</span>
+<span class="nc" id="L369">	  e.printStackTrace();</span>
+<span class="nc" id="L370">	} catch (NamingException e) {</span>
+<span class="nc" id="L371">	  e.printStackTrace();</span>
+	}
+	try {
+<span class="nc" id="L374">	  log.info(mensajeLog + &quot; Data de salida: &quot;</span>
+<span class="nc" id="L375">		  + result.cloneElement().toString());</span>
+<span class="nc" id="L376">	} catch (Exception e) {</span>
+<span class="nc" id="L377">	  log.error(&quot;Ocurrio excepcion imprimiendo result recomendados&quot;);</span>
+<span class="nc" id="L378">	  log.error(e);</span>
+	}
+<span class="nc" id="L380">	return result;</span>
+  }
+
+  public String printTriplica(WebAppAccess webAppAccess, String triplica) {
+	String result;
+	try {
+<span class="fc" id="L386">	  IXml datosSession = webAppAccess.getVariables().getXml(</span>
+<span class="fc" id="L387">		  Constantes.VAR_DATOS_SESION);</span>
+<span class="fc" id="L388">	  IXml lineaActualDatosSessionElement = datosSession</span>
+<span class="fc" id="L389">		  .findElement(Constantes.SES_ID_PRODUCTO_SERVICIO);</span>
+<span class="fc bfc" id="L390" title="All 2 branches covered.">	  String lineaActual = (lineaActualDatosSessionElement == null) ? Constantes.VALOR_VACIO</span>
+<span class="fc" id="L391">		  : lineaActualDatosSessionElement.getText();</span>
+<span class="fc" id="L392">	  result = String.format(&quot;tiene triplica: linea %s tiene %s&quot;, lineaActual,</span>
+<span class="fc" id="L393">		  triplica);</span>
+<span class="fc" id="L394">	  log.info(result);</span>
+<span class="fc" id="L395">	} catch (Exception e) {</span>
+<span class="fc" id="L396">	  result = Constantes.VALOR_VACIO;</span>
+<span class="fc" id="L397">	  log.error(&quot;Excepcion al imprimir tipo de triplica&quot;);</span>
+	}
+<span class="fc" id="L399">	return result;</span>
+  }
+
+  public void fillRecomendadosRequestParams(String isPontisEnabled,
+	  ParamComprasyPagos paramComprasyPagos, int searchType) {
+<span class="fc bfc" id="L404" title="All 2 branches covered.">	if (isPontisEnabled != null</span>
+<span class="fc bfc" id="L405" title="All 2 branches covered.">	    &amp;&amp; isPontisEnabled.equals(Constantes.PONTIS_ENABLED_FLAG)) {</span>
+<span class="fc" id="L406">	  paramComprasyPagos.setIdCategoria(String</span>
+<span class="fc" id="L407">		  .valueOf(Constantes.VALOR_BUSQUEDA_PONTIS));</span>
+<span class="fc" id="L408">	  paramComprasyPagos.setCodigoCategoria(String.valueOf(searchType));</span>
+<span class="fc" id="L409">	} else {</span>
+<span class="fc" id="L410">	  paramComprasyPagos.setIdCategoria(String.valueOf(searchType));</span>
+<span class="fc" id="L411">	  paramComprasyPagos.setCodigoCategoria(String.valueOf(searchType));</span>
+	}
+<span class="fc" id="L413">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

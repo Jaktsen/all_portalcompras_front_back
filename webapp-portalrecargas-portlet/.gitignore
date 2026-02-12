@@ -1,0 +1,32 @@
+.settings
+.classpath
+.deployment
+~temp
+
+/WebContent/WEB-INF/classes/
+# Java
+*.class
+*.war
+*.ear
+*.rar
+*.zip
+*.log
+*.properties
+
+# Eclipse
+.project
+.classpath
+.settings
+.tern-project
+LICENSE
+NOTICE
+# Idea
+.idea
+*.iml
+*.iws
+*.ipr
+
+
+# Maven
+target
+*.class

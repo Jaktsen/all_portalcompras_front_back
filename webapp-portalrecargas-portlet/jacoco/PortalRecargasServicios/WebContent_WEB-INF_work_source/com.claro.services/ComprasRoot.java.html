@@ -1,0 +1,546 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>ComprasRoot.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.services</a> &gt; <span class="el_source">ComprasRoot.java</span></div><h1>ComprasRoot.java</h1><pre class="source lang-java linenums">package com.claro.services;
+
+import java.io.Serializable;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.naming.NamingException;
+import javax.portlet.RenderRequest;
+import javax.servlet.http.HttpServletRequest;
+
+import org.apache.log4j.Logger;
+
+import com.bowstreet.util.IXml;
+import com.bowstreet.webapp.WebAppAccess;
+import com.claro.domain.CryptMethods;
+import com.claro.domain.CryptRequestBean;
+import com.claro.domain.MiClaroAppDataBean;
+import com.claro.domain.MiClaroAppLineTypes;
+import com.claro.util.Constantes;
+import com.claro.util.Utilitarios;
+import com.claro.util.Utils;
+import com.claro.util.VariablesWas;
+import com.ibm.portal.portlet.Constants;
+
+<span class="fc" id="L28">public class ComprasRoot implements Serializable {</span>
+
+  /**
+	 * 
+	 */
+  private static final long serialVersionUID = 1L;
+
+  private static final String CALLING_LINE_HEADER = &quot;x-up-calling-line-id&quot;;
+  private static final String CALLING_LINE_HEADER_2 = &quot;x-up-calling-line-id2&quot;;
+  private static final String NOKIA_IMSI_HEADER = &quot;x-nokia-imsi&quot;;
+
+<span class="fc" id="L39">  private static CryptMethods miClaroAppEncryptionMethod = CryptMethods.DES;</span>
+
+<span class="fc" id="L41">  Map&lt;String, String&gt; encryptionKeys = new HashMap&lt;String, String&gt;();</span>
+
+<span class="fc" id="L43">  private static final Logger LOGGER = Logger.getLogger(ComprasRoot.class);</span>
+
+<span class="fc" id="L45">  private Utils utils = new Utils();</span>
+
+  public void afterCompras(WebAppAccess webAppAccess) throws NamingException {
+
+<span class="nc" id="L49">	LOGGER.info(&quot;ComprasRoot-LEA&quot;);</span>
+
+<span class="nc" id="L51">	javax.portlet.PortletRequest portletReq = (javax.portlet.PortletRequest) webAppAccess</span>
+<span class="nc" id="L52">	    .getHttpServletRequest().getAttribute(Constants.PORTLET_REQUEST);</span>
+
+<span class="nc" id="L54">	RenderRequest renderRequest = (RenderRequest) portletReq;</span>
+<span class="nc" id="L55">	HttpServletRequest req = com.ibm.wps.pb.utils.portlet.PortletUtils</span>
+<span class="nc" id="L56">	    .getHttpServletRequest(renderRequest);</span>
+
+<span class="nc" id="L58">	String msisdnHeader = req.getHeader(CALLING_LINE_HEADER);</span>
+<span class="nc" id="L59">	String msisdnHeader2 = req.getHeader(CALLING_LINE_HEADER_2);</span>
+<span class="nc" id="L60">	String imsi = req.getHeader(NOKIA_IMSI_HEADER);</span>
+<span class="nc" id="L61">	String admin = Constantes.FLAG_ADMIN_DESACTIVADO;</span>
+<span class="nc" id="L62">	String idxP = Constantes.VALOR_ID_PRODUCTO;</span>
+<span class="nc" id="L63">	String idMp = Constantes.VALOR_ID_METODOPAGO;</span>
+
+<span class="nc" id="L65">	int flagRoot = Constantes.VALOR_FLAG_ROOT;</span>
+<span class="nc" id="L66">	String serverName = req.getServerName();</span>
+<span class="nc" id="L67">	String serverPort = String.valueOf(req.getServerPort());</span>
+
+	// Obtenemos el canal
+<span class="nc" id="L70">	LOGGER.info(&quot;LEA-PARAM_CANAL: &quot; + req.getParameter(Constantes.PARAM_CANAL));</span>
+<span class="nc" id="L71">	String cn = req.getParameter(Constantes.PARAM_CANAL);</span>
+<span class="nc bnc" id="L72" title="All 4 branches missed.">	String canal = (cn != null &amp;&amp; !cn.trim().isEmpty() &amp;&amp; Arrays.asList(</span>
+<span class="nc bnc" id="L73" title="All 2 branches missed.">	    VariablesWas.getConstanteCanales()).contains(cn)) ? cn : VariablesWas</span>
+<span class="nc" id="L74">	    .getConstanteCanal();</span>
+<span class="nc" id="L75">	LOGGER.info(&quot;QueryString: &quot; + req.getQueryString());</span>
+<span class="nc" id="L76">	LOGGER.info(&quot;Canal: &quot; + canal);</span>
+
+<span class="nc" id="L78">	LOGGER.info(&quot;Canal1: &quot; + canal);</span>
+
+<span class="nc" id="L80">	IXml datosSesion = webAppAccess.getVariables().getXml(</span>
+<span class="nc" id="L81">	    Constantes.VAR_DATOS_SESION);</span>
+
+<span class="nc bnc" id="L83" title="All 2 branches missed.">	if (req.getQueryString() != null) {</span>
+<span class="nc" id="L84">	  LOGGER.info(&quot;Querystring !=null&quot;);</span>
+	  try {
+<span class="nc" id="L86">		idxP = req.getParameter(Constantes.PARAM_IDXP);</span>
+<span class="nc" id="L87">		LOGGER.info(&quot;parametro de  idProducto: &quot; + idxP);</span>
+<span class="nc" id="L88">		idMp = req.getParameter(Constantes.PARAM_MP);</span>
+<span class="nc" id="L89">		LOGGER.info(&quot;parametro de  idMetodoPago: &quot; + idMp);</span>
+<span class="nc bnc" id="L90" title="All 2 branches missed.">		if (idxP == null) {</span>
+<span class="nc" id="L91">		  idxP = Constantes.VALOR_ID_PRODUCTO;</span>
+		}
+<span class="nc" id="L93">		LOGGER.info(&quot;parametro de  idProducto: &quot; + idxP);</span>
+<span class="nc" id="L94">		idMp = req.getParameter(Constantes.PARAM_MP);</span>
+<span class="nc bnc" id="L95" title="All 2 branches missed.">		if (idMp == null) {</span>
+<span class="nc" id="L96">		  idMp = Constantes.VALOR_ID_METODOPAGO;</span>
+		}
+
+<span class="nc" id="L99">	  } catch (Exception e) {</span>
+<span class="nc" id="L100">		LOGGER.info(&quot;Querystring =null&quot;, e);</span>
+	  }
+	}
+<span class="nc" id="L103">	datosSesion.findElement(Constantes.SES_ID_PRODUCTO).setText(idxP);</span>
+
+	// Obtenemos el flag de recarga
+<span class="nc" id="L106">	String flagRecarga = req.getParameter(Constantes.PARAM_RECARGAS);</span>
+<span class="nc" id="L107">	LOGGER.info(&quot;FlagRecarga: &quot; + flagRecarga);</span>
+<span class="nc" id="L108">	flagRecarga = utils.parseRechargeQueryString(flagRecarga);</span>
+<span class="nc" id="L109">	LOGGER.info(&quot;finalFlagRecargaValue: &quot; + flagRecarga);</span>
+
+<span class="nc" id="L111">	utils.setSafelySessionVariableItem(datosSesion, Constantes.FLAG_RECARGA,</span>
+<span class="nc" id="L112">	    flagRecarga);</span>
+<span class="nc" id="L113">	utils.startAndSaveSessionID(datosSesion);</span>
+
+	// Guardamos el canal como variable de sesion para usarlo en cada request
+	// sub siguiente
+<span class="nc" id="L117">	datosSesion.findElement(Constantes.SES_CANAL).setText(canal);</span>
+
+	// Guardamos el numero de linea del header, asi como el IMSI como variables
+	// de sesion
+<span class="nc" id="L121">	datosSesion</span>
+<span class="nc" id="L122">	    .findElement(Constantes.SES_NUM_LINEA_HE)</span>
+<span class="nc" id="L123">	    .setText(</span>
+<span class="nc bnc" id="L124" title="All 4 branches missed.">	        msisdnHeader != null &amp;&amp; !msisdnHeader.trim().isEmpty() ? msisdnHeader</span>
+<span class="nc bnc" id="L125" title="All 4 branches missed.">	            : (msisdnHeader2 != null &amp;&amp; !msisdnHeader2.trim().isEmpty() ? msisdnHeader2</span>
+<span class="nc" id="L126">	                : &quot;&quot;));</span>
+<span class="nc" id="L127">	datosSesion.findElement(Constantes.SES_IMSI).setText(</span>
+<span class="nc bnc" id="L128" title="All 2 branches missed.">	    imsi != null ? imsi : &quot;&quot;);</span>
+
+	// Seteamos el valor root para saber si paso por el root en validaciones
+	// posteriores
+<span class="nc" id="L132">	datosSesion.findElement(Constantes.SES_ROOT).setText(</span>
+<span class="nc" id="L133">	    String.valueOf(Constantes.VALOR_FLAG_ROOT));</span>
+
+<span class="nc" id="L135">	LOGGER</span>
+<span class="nc" id="L136">	    .debug(&quot;MiClaroApp integracion fase 1 inicio - SOLO PARA CANAL 3 CON NUEVO PARAMETRO LISTNUM&quot;);</span>
+	// NOTA IMPORTANTE:wef automaticamente decodifica urlencoded parametros
+<span class="nc" id="L138">	String listnum = req.getParameter(Constantes.LIST_NUM_MICLAROAPP);</span>
+
+<span class="nc" id="L140">	LOGGER.debug(&quot;listnum query param (automatically url-decoded by WEF): &quot;</span>
+<span class="nc" id="L141">	    + listnum);</span>
+<span class="nc" id="L142">	LOGGER.debug(&quot;MiClaroApp integración - limpiando variables de sesión&quot;);</span>
+<span class="nc" id="L143">	datosSesion.findElement(Constantes.MICLAROAPP_AUTHENTICATED_LINE).setText(</span>
+<span class="nc" id="L144">	    Constantes.VALOR_VACIO);</span>
+<span class="nc" id="L145">	datosSesion.findElement(Constantes.MICLAROAPP_TOKEN).setText(</span>
+<span class="nc" id="L146">	    Constantes.VALOR_VACIO);</span>
+
+<span class="nc bnc" id="L148" title="All 2 branches missed.">	if (listnum != null) {</span>
+<span class="nc" id="L149">	  LOGGER</span>
+<span class="nc" id="L150">		  .info(&quot;Storing data in SP to allow redirection to integrated channel&quot;);</span>
+	  try {
+<span class="nc" id="L152">		datosSesion.findElement(Constantes.MICLAROAPP_TOKEN).setText(</span>
+<span class="nc" id="L153">		    URLEncoder.encode(listnum, Constantes.UTF_8));</span>
+<span class="nc" id="L154">	  } catch (UnsupportedEncodingException e) {</span>
+<span class="nc" id="L155">		LOGGER.error(</span>
+<span class="nc" id="L156">		    &quot;Ocurrio error guardando token encriptado para redireccion&quot;, e);</span>
+	  }
+	}
+
+<span class="nc bnc" id="L160" title="All 4 branches missed.">	if (canal.equals(Constantes.MICLAROAPP_CANAL) &amp;&amp; listnum != null) {</span>
+<span class="nc" id="L161">	  LOGGER.debug(&quot;Este es el canal&quot; + canal);</span>
+<span class="nc" id="L162">	  LOGGER.debug(&quot;Init MiClaroApp&quot;);</span>
+	  try {
+<span class="nc" id="L164">		MiClaroAppDataBean miClaroAppData = parseData(listnum, canal,</span>
+<span class="nc" id="L165">		    getEncryptionKey(canal));</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">		if (miClaroAppData != null</span>
+<span class="nc bnc" id="L167" title="All 2 branches missed.">		    &amp;&amp; (miClaroAppData.getLineType() == MiClaroAppLineTypes.M || miClaroAppData</span>
+<span class="nc bnc" id="L168" title="All 2 branches missed.">		        .getLineType() == MiClaroAppLineTypes.F)</span>
+<span class="nc bnc" id="L169" title="All 2 branches missed.">		    &amp;&amp; miClaroAppData.isLogin()) {</span>
+<span class="nc" id="L170">		  LOGGER.info(&quot;Parsed data: &quot; + miClaroAppData.toString());</span>
+<span class="nc" id="L171">		  LOGGER</span>
+<span class="nc" id="L172">			  .info(&quot;Prevalece data de MiClaroApp sobre header enrichment, procederemos a forzar el autenticado&quot;);</span>
+<span class="nc" id="L173">		  datosSesion.findElement(Constantes.MICLAROAPP_AUTHENTICATED_LINE)</span>
+<span class="nc" id="L174">			  .setText(miClaroAppData.getIdentifier()); // esto guardara en SP</span>
+														// el valor de linea
+														// autenticada
+<span class="nc" id="L177">		  datosSesion.findElement(Constantes.SES_CANAL).setText(canal);</span>
+<span class="nc" id="L178">		  datosSesion.findElement(Constantes.SES_NUM_LINEA_HE).setText(</span>
+<span class="nc" id="L179">			  miClaroAppData.getIdentifier());</span>
+<span class="nc" id="L180">		  datosSesion.findElement(Constantes.SES_ROOT).setText(</span>
+<span class="nc" id="L181">			  String.valueOf(Constantes.VALOR_FLAG_ROOT));</span>
+
+		  // escogemos el primer header arbitrariamente, podria ser el 2do
+<span class="nc" id="L184">		  msisdnHeader = miClaroAppData.getIdentifier();</span>
+<span class="nc" id="L185">		  msisdnHeader2 = null;</span>
+<span class="nc" id="L186">		  LOGGER.info(&quot;IDPRODUCTO FlagRecarga  Req: &quot;);</span>
+		  // Obtener el idproducto
+<span class="nc" id="L188">		  idxP = req.getParameter(Constantes.PARAM_IDXP);</span>
+<span class="nc" id="L189">		  LOGGER.info(&quot;IDPRODUCTO idProducto: &quot; + idxP);</span>
+<span class="nc" id="L190">		  idMp = req.getParameter(Constantes.PARAM_MP);</span>
+<span class="nc" id="L191">		  LOGGER.info(&quot;IDPRODUCTO idProducto: &quot; + idMp);</span>
+<span class="nc bnc" id="L192" title="All 2 branches missed.">		  if (idxP == null) {</span>
+<span class="nc" id="L193">			idxP = Constantes.VALOR_ID_PRODUCTO;</span>
+		  }
+<span class="nc" id="L195">		  LOGGER.info(&quot;parametro de  idProducto: &quot; + idxP);</span>
+<span class="nc" id="L196">		  idMp = req.getParameter(Constantes.PARAM_MP);</span>
+<span class="nc bnc" id="L197" title="All 2 branches missed.">		  if (idMp == null) {</span>
+<span class="nc" id="L198">			idMp = Constantes.VALOR_ID_METODOPAGO;</span>
+		  }
+<span class="nc" id="L200">		  datosSesion.findElement(Constantes.SES_ID_PRODUCTO).setText(idxP);</span>
+
+<span class="nc" id="L202">		} else {</span>
+<span class="nc" id="L203">		  LOGGER</span>
+<span class="nc" id="L204">			  .info(&quot;Se procesó data de miClaroApp pero no aplica realizar ajustes de lógica del portal de compras para esta petición&quot;);</span>
+		}
+<span class="nc bnc" id="L206" title="All 2 branches missed.">		if (miClaroAppData == null) {</span>
+<span class="nc" id="L207">		  LOGGER</span>
+<span class="nc" id="L208">			  .info(&quot;Ocurrió un error al obtener la data de miClaroApp. miClaroAppData==null is true &quot;);</span>
+		}
+<span class="nc" id="L210">	  } catch (Exception e) {</span>
+<span class="nc" id="L211">		LOGGER.error(e);</span>
+	  }
+<span class="nc" id="L213">	  LOGGER.debug(&quot;End MiClaroApp&quot;);</span>
+<span class="nc" id="L214">	} else {</span>
+<span class="nc" id="L215">	  LOGGER.debug(&quot;No pasa por flujo miclaroapp&quot;);</span>
+
+	}
+<span class="nc" id="L218">	LOGGER.debug(&quot;MiClaroApp integracion fase 1 fin&quot;);</span>
+
+	// Canal MICLAROAPP_RECARGA 23
+<span class="nc bnc" id="L221" title="All 4 branches missed.">	if (canal.equals(Constantes.MICLAROAPP_RECARGAS) &amp;&amp; listnum != null) {</span>
+<span class="nc" id="L222">	  LOGGER.debug(&quot;Este es el canal&quot; + canal);</span>
+	  try {
+<span class="nc" id="L224">		MiClaroAppDataBean miClaroAppData = parseData(listnum, canal,</span>
+<span class="nc" id="L225">		    getEncryptionKey(canal));</span>
+<span class="nc bnc" id="L226" title="All 2 branches missed.">		if (miClaroAppData != null</span>
+<span class="nc bnc" id="L227" title="All 2 branches missed.">		    &amp;&amp; (miClaroAppData.getLineType() == MiClaroAppLineTypes.M || miClaroAppData</span>
+<span class="nc bnc" id="L228" title="All 2 branches missed.">		        .getLineType() == MiClaroAppLineTypes.F)</span>
+<span class="nc bnc" id="L229" title="All 2 branches missed.">		    &amp;&amp; miClaroAppData.isLogin()) {</span>
+<span class="nc" id="L230">		  LOGGER.info(&quot;Parsed data: &quot; + miClaroAppData.toString());</span>
+<span class="nc" id="L231">		  LOGGER</span>
+<span class="nc" id="L232">			  .info(&quot;Prevalece data de MiClaroApp sobre header enrichment, procederemos a forzar el autenticado&quot;);</span>
+<span class="nc" id="L233">		  datosSesion.findElement(Constantes.MICLAROAPP_AUTHENTICATED_LINE)</span>
+<span class="nc" id="L234">			  .setText(miClaroAppData.getIdentifier()); // esto guardara en SP</span>
+														// el valor de linea
+														// autenticada
+<span class="nc" id="L237">		  datosSesion.findElement(Constantes.SES_CANAL).setText(canal);</span>
+<span class="nc" id="L238">		  datosSesion.findElement(Constantes.SES_NUM_LINEA_HE).setText(</span>
+<span class="nc" id="L239">			  miClaroAppData.getIdentifier());</span>
+<span class="nc" id="L240">		  datosSesion.findElement(Constantes.SES_ROOT).setText(</span>
+<span class="nc" id="L241">			  String.valueOf(Constantes.VALOR_FLAG_ROOT));</span>
+
+		  // escogemos el primer header arbitrariamente, podria ser el 2do
+<span class="nc" id="L244">		  msisdnHeader = miClaroAppData.getIdentifier();</span>
+<span class="nc" id="L245">		  msisdnHeader2 = null;</span>
+<span class="nc" id="L246">		  LOGGER.info(&quot;IDPRODUCTO FlagRecarga  Req: &quot; + flagRecarga);</span>
+		  // Obtener el idproducto
+<span class="nc" id="L248">		  idxP = req.getParameter(Constantes.PARAM_IDXP);</span>
+<span class="nc" id="L249">		  LOGGER.info(&quot;IDPRODUCTO idProducto: &quot; + idxP);</span>
+<span class="nc" id="L250">		  idMp = req.getParameter(Constantes.PARAM_MP);</span>
+<span class="nc" id="L251">		  LOGGER.info(&quot;IDPRODUCTO idProducto: &quot; + idMp);</span>
+<span class="nc bnc" id="L252" title="All 2 branches missed.">		  if (idxP == null) {</span>
+<span class="nc" id="L253">			idxP = Constantes.VALOR_ID_PRODUCTO;</span>
+		  }
+<span class="nc" id="L255">		  LOGGER.info(&quot;parametro de  idProducto: &quot; + idxP);</span>
+<span class="nc" id="L256">		  idMp = req.getParameter(Constantes.PARAM_MP);</span>
+<span class="nc bnc" id="L257" title="All 2 branches missed.">		  if (idMp == null) {</span>
+<span class="nc" id="L258">			idMp = Constantes.VALOR_ID_METODOPAGO;</span>
+		  }
+<span class="nc" id="L260">		  datosSesion.findElement(Constantes.SES_ID_PRODUCTO).setText(idxP);</span>
+<span class="nc" id="L261">		} else {</span>
+<span class="nc" id="L262">		  LOGGER</span>
+<span class="nc" id="L263">			  .info(&quot;Se procesó data de MICLAROAPP_RECARGAS pero no aplica realizar ajustes de lógica del portal de recargas para esta petición&quot;);</span>
+		}
+<span class="nc bnc" id="L265" title="All 2 branches missed.">		if (miClaroAppData == null) {</span>
+<span class="nc" id="L266">		  LOGGER</span>
+<span class="nc" id="L267">			  .info(&quot;Ocurrió un error al obtener la data de MICLAROAPP_RECARGAS. miClaroAppData == null is true &quot;);</span>
+		}
+<span class="nc" id="L269">	  } catch (Exception e) {</span>
+<span class="nc" id="L270">		LOGGER.error(e);</span>
+	  }
+<span class="nc" id="L272">	  LOGGER.debug(&quot;End MiClaroApp&quot;);</span>
+<span class="nc" id="L273">	} else {</span>
+<span class="nc" id="L274">	  LOGGER.debug(&quot;No pasa por flujo MICLAROAPP_RECARGAS&quot;);</span>
+
+	}
+<span class="nc" id="L277">	LOGGER.debug(&quot;MICLAROAPP_RECARGAS fin. &quot;);</span>
+
+	try {
+	  // MCW integracion
+<span class="nc bnc" id="L281" title="All 2 branches missed.">	  if (canal.equals(Constantes.MICLARO_CORPORATIVO_CANAL)</span>
+<span class="nc bnc" id="L282" title="All 2 branches missed.">		  || canal.equals(Constantes.MICLAROWEB_CANAL)) {</span>
+<span class="nc" id="L283">		MiClaroAppDataBean miClaroAppData = parseData(listnum, canal,</span>
+<span class="nc" id="L284">		    getEncryptionKey(canal));</span>
+
+		if (
+		// condicion de autenticacion MCW masivo
+<span class="nc bnc" id="L288" title="All 2 branches missed.">		(miClaroAppData != null</span>
+<span class="nc bnc" id="L289" title="All 2 branches missed.">		    &amp;&amp; (miClaroAppData.getLineType() == MiClaroAppLineTypes.M || miClaroAppData</span>
+<span class="nc bnc" id="L290" title="All 2 branches missed.">		        .getLineType() == MiClaroAppLineTypes.F)</span>
+<span class="nc bnc" id="L291" title="All 2 branches missed.">		    &amp;&amp; miClaroAppData.isLogin() &amp;&amp; canal</span>
+<span class="nc bnc" id="L292" title="All 2 branches missed.">		      .equals(Constantes.MICLAROWEB_CANAL))</span>
+		    ||
+		    // condicion de autenticacion MCW corpo
+<span class="nc bnc" id="L295" title="All 2 branches missed.">		    (miClaroAppData != null</span>
+<span class="nc bnc" id="L296" title="All 2 branches missed.">		        &amp;&amp; (miClaroAppData.getLineType() == MiClaroAppLineTypes.M || miClaroAppData</span>
+<span class="nc bnc" id="L297" title="All 2 branches missed.">		            .getLineType() == MiClaroAppLineTypes.F)</span>
+<span class="nc bnc" id="L298" title="All 2 branches missed.">		        &amp;&amp; miClaroAppData.isLogin()</span>
+<span class="nc" id="L299">		        &amp;&amp; miClaroAppData.getAdmin().equals(</span>
+<span class="nc bnc" id="L300" title="All 2 branches missed.">		            Constantes.FLAG_ADMIN_ACTIVADO) &amp;&amp; canal</span>
+<span class="nc bnc" id="L301" title="All 2 branches missed.">		          .equals(Constantes.MICLARO_CORPORATIVO_CANAL))) {</span>
+<span class="nc" id="L302">		  LOGGER.info(&quot;Parsed data: &quot; + miClaroAppData.toString());</span>
+<span class="nc" id="L303">		  LOGGER</span>
+<span class="nc" id="L304">			  .info(&quot;Prevalece data de MCW &quot;</span>
+<span class="nc" id="L305">			      + canal</span>
+<span class="nc" id="L306">			      + &quot; sobre header enrichment, procederemos a forzar el autenticado&quot;);</span>
+<span class="nc" id="L307">		  datosSesion.findElement(Constantes.SES_CANAL).setText(canal);</span>
+<span class="nc" id="L308">		  datosSesion.findElement(Constantes.MICLAROAPP_AUTHENTICATED_LINE)</span>
+<span class="nc" id="L309">			  .setText(miClaroAppData.getIdentifier());</span>
+<span class="nc" id="L310">		  datosSesion.findElement(Constantes.SES_NUM_LINEA_HE).setText(</span>
+<span class="nc" id="L311">			  miClaroAppData.getIdentifier());</span>
+<span class="nc" id="L312">		  datosSesion.findElement(Constantes.SES_ROOT).setText(</span>
+<span class="nc" id="L313">			  String.valueOf(Constantes.VALOR_FLAG_ROOT));</span>
+<span class="nc" id="L314">		  msisdnHeader = miClaroAppData.getIdentifier();</span>
+<span class="nc" id="L315">		  msisdnHeader2 = null;</span>
+<span class="nc" id="L316">		  admin = miClaroAppData.getAdmin();</span>
+<span class="nc" id="L317">		} else {</span>
+<span class="nc" id="L318">		  msisdnHeader = null;</span>
+<span class="nc" id="L319">		  msisdnHeader2 = null;</span>
+<span class="nc" id="L320">		  LOGGER</span>
+<span class="nc" id="L321">			  .info(&quot;Ocurrio excepcion o no cumple condiciones para mostrarle el portal del canal &quot;</span>
+<span class="nc" id="L322">			      + canal);</span>
+		}
+<span class="nc" id="L324">		LOGGER.info(&quot;Fin autenticacion MCW &quot; + canal);</span>
+	  }
+<span class="nc" id="L326">	} catch (Exception e) {</span>
+<span class="nc" id="L327">	  LOGGER.error(e);</span>
+	}
+
+<span class="nc" id="L330">	LOGGER.debug(&quot;msisdnHeader:::&quot; + msisdnHeader);</span>
+<span class="nc" id="L331">	LOGGER.debug(&quot;msisdnHeader2:::&quot; + msisdnHeader2);</span>
+<span class="nc" id="L332">	LOGGER.debug(&quot;imsi:::&quot; + imsi);</span>
+<span class="nc" id="L333">	LOGGER.debug(&quot;serverPort :::&quot; + serverPort);</span>
+<span class="nc" id="L334">	LOGGER.debug(&quot;serverName :::&quot; + serverName);</span>
+
+<span class="nc bnc" id="L336" title="All 2 branches missed.">	boolean isDevEnabled = VariablesWas.getConstanteEnvDev() != null</span>
+<span class="nc bnc" id="L337" title="All 2 branches missed.">	    &amp;&amp; VariablesWas.getConstanteEnvDev().equals(Constantes.CADENA_UNO);</span>
+
+<span class="nc" id="L339">	idxP = datosSesion.findElement(Constantes.SES_ID_PRODUCTO).getText();</span>
+
+<span class="nc" id="L341">	String redirectURL = getRedirectURL(msisdnHeader, msisdnHeader2, admin,</span>
+<span class="nc" id="L342">	    flagRoot, serverName, canal, flagRecarga, isDevEnabled, idxP, idMp);</span>
+
+<span class="nc" id="L344">	utils</span>
+<span class="nc" id="L345">	    .setSafelySessionVariableItem(datosSesion, Constantes.SES_ADMIN, admin);</span>
+<span class="nc" id="L346">	LOGGER.debug(&quot;URL a redireccionar: &quot; + redirectURL);</span>
+<span class="nc" id="L347">	com.bowstreet.builderutilities.PageAutomationRuntime.assign(webAppAccess,</span>
+<span class="nc" id="L348">	    &quot;var_urlRedirect&quot;, redirectURL, false);</span>
+<span class="nc" id="L349">	(new Utils()).storeOriginalLine(datosSesion, msisdnHeader, msisdnHeader2);</span>
+
+<span class="nc" id="L351">	webAppAccess.processPage(&quot;ip_comprasRoot&quot;);</span>
+
+<span class="nc" id="L353">  }</span>
+
+  public String getRedirectURL(String msisdnHeader, String msisdnHeader2,
+	  String admin, int flagRoot, String serverName, String canal,
+	  String flagRecarga, boolean isDevEnabled, String idxP, String idMp) {
+<span class="fc" id="L358">	String redirectURL = Constantes.VALOR_VACIO;</span>
+<span class="fc" id="L359">	String numeroConsulta = Constantes.VALOR_VACIO;</span>
+<span class="fc bfc" id="L360" title="All 4 branches covered.">	if (null != msisdnHeader &amp;&amp; !msisdnHeader.isEmpty()) {</span>
+<span class="fc" id="L361">	  numeroConsulta = msisdnHeader.substring(2, msisdnHeader.length());</span>
+<span class="fc" id="L362">	} else {</span>
+<span class="fc bfc" id="L363" title="All 4 branches covered.">	  if (null != msisdnHeader2 &amp;&amp; !msisdnHeader2.isEmpty()) {</span>
+<span class="fc" id="L364">		numeroConsulta = msisdnHeader2.substring(2, msisdnHeader2.length());</span>
+<span class="fc" id="L365">	  } else {</span>
+<span class="fc" id="L366">		numeroConsulta = Constantes.VALOR_VACIO;</span>
+	  }
+	}
+<span class="fc" id="L369">	LOGGER.info(&quot;numeroConsulta:::&quot; + numeroConsulta);</span>
+<span class="fc bfc" id="L370" title="All 2 branches covered.">	if (isDevEnabled) {</span>
+	  // DESARROLLO
+<span class="fc bfc" id="L372" title="All 2 branches covered.">	  if (canal.equals(&quot;2&quot;)) {</span>
+<span class="fc" id="L373">		redirectURL = String.format(Constantes.REDIRECT_URL_AUTHENTICATED_DEV</span>
+<span class="fc" id="L374">		    + Constantes.REDIRECT_DETAIL_LOCATION_URL, numeroConsulta,</span>
+<span class="fc" id="L375">		    flagRoot, canal, flagRecarga, admin, idxP, idMp);</span>
+<span class="fc bfc" id="L376" title="All 2 branches covered.">	  } else if (canal.equals(&quot;4&quot;)) {</span>
+<span class="fc" id="L377">		redirectURL = String.format(</span>
+<span class="fc" id="L378">		    Constantes.REDIRECT_URL_AUTHENTICATED_ALT_DEV</span>
+<span class="fc" id="L379">		        + Constantes.REDIRECT_DETAIL_LOCATION_URL, numeroConsulta,</span>
+<span class="fc" id="L380">		    flagRoot, canal, flagRecarga, admin, idxP, idMp);</span>
+<span class="fc bfc" id="L381" title="All 2 branches covered.">	  } else if (canal.equals(Constantes.MICLARO_CORPORATIVO_CANAL)) {</span>
+<span class="fc" id="L382">		redirectURL = String.format(</span>
+<span class="fc" id="L383">		    Constantes.REDIRECT_URL_AUTHENTICATED_CORPO_DEV</span>
+<span class="fc" id="L384">		        + Constantes.REDIRECT_DETAIL_LOCATION_URL, numeroConsulta,</span>
+<span class="fc" id="L385">		    flagRoot, canal, flagRecarga, admin, idxP, idMp);</span>
+
+<span class="pc bpc" id="L387" title="1 of 2 branches missed.">	  } else if (canal.equals(&quot;3&quot;)) {</span>
+<span class="nc" id="L388">		redirectURL = String.format(Constantes.REDIRECT_URL_AUTHENTICATED_DEV</span>
+<span class="nc" id="L389">		    + Constantes.REDIRECT_DETAIL_LOCATION_URL, numeroConsulta,</span>
+<span class="nc" id="L390">		    flagRoot, canal, flagRecarga, admin, idxP, idMp);</span>
+<span class="pc bpc" id="L391" title="1 of 2 branches missed.">	  } else if (canal.equals(&quot;23&quot;)) {</span>
+<span class="nc" id="L392">		redirectURL = String.format(Constantes.REDIRECT_URL_AUTHENTICATED_DEV</span>
+<span class="nc" id="L393">		    + Constantes.REDIRECT_DETAIL_LOCATION_URL, numeroConsulta,</span>
+<span class="nc" id="L394">		    flagRoot, canal, flagRecarga, admin, idxP, idMp);</span>
+<span class="nc" id="L395">		LOGGER.info(&quot;MICLAROAPP_RECARGAS entro....&quot;);</span>
+<span class="nc" id="L396">	  } else {</span>
+<span class="fc" id="L397">		redirectURL = String.format(Constantes.REDIRECT_URL_AUTHENTICATED_DEV</span>
+<span class="fc" id="L398">		    + Constantes.REDIRECT_DETAIL_LOCATION_URL, numeroConsulta,</span>
+<span class="fc" id="L399">		    flagRoot, canal, flagRecarga, admin, idxP, idMp);</span>
+	  }
+<span class="fc" id="L401">	} else {</span>
+	  // PRODUCCION
+<span class="fc" id="L403">	  redirectURL = String.format(Constantes.REDIRECT_URL_AUTHENTICATED_PROD</span>
+<span class="fc" id="L404">		  + Constantes.REDIRECT_DETAIL_LOCATION_URL, serverName,</span>
+<span class="fc" id="L405">		  numeroConsulta, flagRoot, canal, flagRecarga, admin, idxP, idMp);</span>
+	}
+
+<span class="fc" id="L408">	return redirectURL;</span>
+  }
+
+  public String getEncryptionKey(String canal) {
+<span class="pc bpc" id="L412" title="1 of 2 branches missed.">	if (encryptionKeys.size() == 0) {</span>
+<span class="fc" id="L413">	  encryptionKeys.put(Constantes.MICLARO_CORPORATIVO_CANAL,</span>
+<span class="fc" id="L414">		  VariablesWas.getConstanteEncryptionKeyMCWCorporativo());</span>
+<span class="fc" id="L415">	  encryptionKeys.put(Constantes.MICLAROWEB_CANAL,</span>
+<span class="fc" id="L416">		  VariablesWas.getConstanteEncryptionKeyMCWMasivo());</span>
+<span class="fc" id="L417">	  encryptionKeys.put(Constantes.MICLAROAPP_CANAL,</span>
+<span class="fc" id="L418">		  VariablesWas.getConstanteEncryptionKeyMiClaroApp());</span>
+<span class="fc" id="L419">	  encryptionKeys.put(Constantes.MICLAROAPP_RECARGAS,</span>
+<span class="fc" id="L420">		  VariablesWas.getConstanteEncryptionKeyMiClaroApp());</span>
+
+	}
+<span class="fc" id="L423">	return encryptionKeys.get(canal);</span>
+  }
+
+  @SuppressWarnings(&quot;finally&quot;)
+  public MiClaroAppDataBean parseData(String listnum, String canal,
+	  String encryptionKey) {
+<span class="fc" id="L429">	LOGGER.info(&quot;Data a parsear: &quot; + listnum);</span>
+<span class="fc" id="L430">	MiClaroAppDataBean data = null;</span>
+<span class="fc" id="L431">	LOGGER.info(&quot;encryptionKey: &quot; + encryptionKey);</span>
+	try {
+<span class="fc" id="L433">	  CryptRequestBean cryptRequest = new CryptRequestBean();</span>
+<span class="fc" id="L434">	  cryptRequest.setType(CryptMethods.DES);</span>
+<span class="fc" id="L435">	  cryptRequest.setKey(encryptionKey);</span>
+<span class="fc" id="L436">	  cryptRequest.setTextoOscuro(listnum);</span>
+
+<span class="fc" id="L438">	  String decodedData = Utilitarios.decrypt(cryptRequest);</span>
+<span class="fc" id="L439">	  LOGGER.info(&quot;Data que envía canal &quot; + canal + &quot; desencriptada: [&quot;</span>
+<span class="fc" id="L440">		  + decodedData + &quot;]&quot;);</span>
+<span class="fc bfc" id="L441" title="All 2 branches covered.">	  if (decodedData != null</span>
+<span class="fc bfc" id="L442" title="All 2 branches covered.">		  &amp;&amp; !decodedData.trim().equals(Constantes.VALOR_VACIO)) {</span>
+<span class="fc" id="L443">		String[] dataParts = decodedData</span>
+<span class="fc" id="L444">		    .split(Constantes.CARACTER_PALOTE_ESCAPED);</span>
+
+<span class="fc" id="L446">		String expectedFormat = Constantes.ENCRYPTED_DATA_FORMAT_DEFAULT;</span>
+<span class="fc" id="L447">		int numberOfParts = 3;</span>
+<span class="fc bfc" id="L448" title="All 2 branches covered.">		if (Constantes.MICLARO_CORPORATIVO_CANAL.equals(canal)) {</span>
+<span class="fc" id="L449">		  numberOfParts = 4;</span>
+<span class="fc" id="L450">		  expectedFormat = Constantes.ENCRYPTED_DATA_FORMAT_MCW_CORPO;</span>
+		}
+<span class="fc bfc" id="L452" title="All 2 branches covered.">		if (dataParts.length != numberOfParts) {</span>
+<span class="fc" id="L453">		  throw new RuntimeException(</span>
+<span class="fc" id="L454">			  &quot;Error. Estructura de data encriptada no cumple formato &quot;</span>
+<span class="fc" id="L455">			      + expectedFormat + &quot;.  Se recibió &quot; + decodedData);</span>
+		}
+
+<span class="fc" id="L458">		String linetype = dataParts[0];</span>
+<span class="fc" id="L459">		String identifier = dataParts[1];</span>
+<span class="fc" id="L460">		String login = dataParts[2];</span>
+<span class="fc" id="L461">		LOGGER.info(&quot;linetype: &quot; + linetype);</span>
+<span class="fc" id="L462">		LOGGER.info(&quot;identifier: &quot; + identifier);</span>
+<span class="fc" id="L463">		LOGGER.info(&quot;login: &quot; + login);</span>
+
+<span class="fc" id="L465">		String admin = Constantes.VALOR_VACIO;</span>
+<span class="fc bfc" id="L466" title="All 2 branches covered.">		if (Constantes.MICLARO_CORPORATIVO_CANAL.equals(canal)) {</span>
+<span class="fc" id="L467">		  admin = dataParts[3];</span>
+<span class="fc" id="L468">		  LOGGER.info(&quot;admin: &quot; + admin);</span>
+		}
+
+<span class="fc" id="L471">		data = new MiClaroAppDataBean();</span>
+<span class="fc bfc" id="L472" title="All 2 branches covered.">		if (linetype.equals(Constantes.MICLAROAPP_LINETYPE_MOVIL)) {</span>
+<span class="fc" id="L473">		  data.setLineType(MiClaroAppLineTypes.M);</span>
+<span class="pc bpc" id="L474" title="1 of 2 branches missed.">		  if (identifier != null</span>
+<span class="fc bfc" id="L475" title="All 2 branches covered.">			  &amp;&amp; !identifier.trim().equals(Constantes.VALOR_VACIO)</span>
+<span class="fc bfc" id="L476" title="All 2 branches covered.">			  &amp;&amp; identifier.trim().length() == Constantes.NUMERO_ONCE) {</span>
+<span class="fc" id="L477">			data.setIdentifier(identifier);</span>
+<span class="fc" id="L478">		  } else {</span>
+<span class="fc" id="L479">			throw new RuntimeException(</span>
+<span class="fc" id="L480">			    &quot;Missing or incorrect identifier Móvil [expected a line](linea o customerId) 51xxxxxxxxx.  Recibimos &quot;</span>
+<span class="fc" id="L481">			        + identifier);</span>
+		  }
+
+<span class="fc bfc" id="L484" title="All 2 branches covered.">		} else if (linetype.equals(Constantes.MICLAROAPP_LINETYPE_FIJO)) {</span>
+<span class="fc" id="L485">		  data.setLineType(MiClaroAppLineTypes.F);</span>
+<span class="pc bpc" id="L486" title="1 of 2 branches missed.">		  if (identifier != null</span>
+<span class="fc bfc" id="L487" title="All 2 branches covered.">			  &amp;&amp; !identifier.trim().equals(Constantes.VALOR_VACIO)</span>
+<span class="fc bfc" id="L488" title="All 2 branches covered.">			  &amp;&amp; identifier.trim().length() &gt;= Constantes.NUMERO_DIEZ) {</span>
+<span class="fc" id="L489">			data.setIdentifier(identifier);</span>
+<span class="fc" id="L490">		  } else {</span>
+<span class="fc" id="L491">			throw new RuntimeException(</span>
+<span class="fc" id="L492">			    &quot;Missing or incorrect identifier Fijo [expected a line](linea o customerId) 51xxx... Recibimos &quot;</span>
+<span class="fc" id="L493">			        + identifier);</span>
+		  }
+
+		} else {
+<span class="fc" id="L497">		  throw new RuntimeException(&quot;Unsupported line type: &quot; + linetype);</span>
+		}
+
+<span class="pc bpc" id="L500" title="1 of 4 branches missed.">		if (login != null &amp;&amp; login.equals(Constantes.MICLAROAPP_LOGIN_TRUE)) {</span>
+<span class="fc" id="L501">		  data.setLogin(true);</span>
+<span class="pc bpc" id="L502" title="1 of 2 branches missed.">		} else if (login != null</span>
+<span class="fc bfc" id="L503" title="All 2 branches covered.">		    &amp;&amp; login.equals(Constantes.MICLAROAPP_LOGIN_FALSE)) {</span>
+<span class="fc" id="L504">		  data.setLogin(false);</span>
+<span class="fc" id="L505">		} else {</span>
+<span class="fc" id="L506">		  throw new RuntimeException(</span>
+<span class="fc" id="L507">			  &quot;Missing or incorrect login information from encriptado: &quot;</span>
+<span class="fc" id="L508">			      + login);</span>
+		}
+
+<span class="fc bfc" id="L511" title="All 2 branches covered.">		if (Constantes.MICLARO_CORPORATIVO_CANAL.equals(canal)) {</span>
+<span class="fc bfc" id="L512" title="All 2 branches covered.">		  if (admin.equals(Constantes.FLAG_ADMIN_DESACTIVADO)</span>
+<span class="fc bfc" id="L513" title="All 2 branches covered.">			  || admin.equals(Constantes.FLAG_ADMIN_ACTIVADO)) {</span>
+<span class="fc" id="L514">			data.setAdmin(admin);</span>
+<span class="fc" id="L515">		  } else {</span>
+<span class="fc" id="L516">			throw new RuntimeException(</span>
+<span class="fc" id="L517">			    &quot;Expected values for admin field are 0 or 1 from encriptado.  Received value &quot;</span>
+<span class="fc" id="L518">			        + admin);</span>
+		  }
+		} else {
+<span class="fc" id="L521">		  data.setAdmin(Constantes.FLAG_ADMIN_DESACTIVADO);</span>
+		}
+
+<span class="fc" id="L524">		LOGGER.info(data);</span>
+<span class="fc" id="L525">	  } else {</span>
+<span class="fc" id="L526">		LOGGER.info(&quot;Null data&quot;);</span>
+<span class="fc" id="L527">		return null;</span>
+	  }
+<span class="fc" id="L529">	  return data;</span>
+<span class="fc" id="L530">	} catch (Exception e) {</span>
+<span class="fc" id="L531">	  LOGGER.error(&quot;Error parsing integration encrypted data : &quot;, e);</span>
+<span class="fc" id="L532">	  return null;</span>
+	}
+
+  }
+
+  public static CryptMethods getMiClaroAppEncryptionMethod() {
+<span class="nc" id="L538">	return miClaroAppEncryptionMethod;</span>
+  }
+
+  public static void setMiClaroAppEncryptionMethod(
+	  CryptMethods miClaroAppEncryptionMethod) {
+<span class="fc" id="L543">	ComprasRoot.miClaroAppEncryptionMethod = miClaroAppEncryptionMethod;</span>
+<span class="fc" id="L544">  }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>

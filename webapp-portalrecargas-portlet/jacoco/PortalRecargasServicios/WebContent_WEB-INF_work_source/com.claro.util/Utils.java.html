@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="es"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../../../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../../../jacoco-resources/report.gif" type="image/gif"/><title>Utils.java</title><link rel="stylesheet" href="../../../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../../../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=2;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../../../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../../../index.html" class="el_report">PortalRecargasServicios (10/11/2022 10:57:18 AM)</a> &gt; <a href="../../index.html" class="el_group">PortalRecargasServicios</a> &gt; <a href="../index.html" class="el_bundle">WebContent/WEB-INF/work/source</a> &gt; <a href="index.source.html" class="el_package">com.claro.util</a> &gt; <span class="el_source">Utils.java</span></div><h1>Utils.java</h1><pre class="source lang-java linenums">package com.claro.util;
+
+import java.net.URL;
+import java.util.UUID;
+
+import javax.naming.NamingException;
+
+import org.apache.log4j.Logger;
+
+import com.bowstreet.util.IXml;
+import com.bowstreet.util.JSONUtil;
+import com.bowstreet.webapp.WebAppAccess;
+import com.claro.connect.ConnectionRest;
+import com.claro.domain.BodyRequest;
+import com.claro.services.ConsultasCompras;
+
+<span class="fc" id="L17">public class Utils {</span>
+
+<span class="fc" id="L19">  private static final Logger LOGGER = Logger.getLogger(Utils.class);</span>
+
+  public boolean isRechargeFeatureEnabled(IXml datosSession) {
+<span class="fc" id="L22">	String flagRecarga = getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L23">	    Constantes.FLAG_RECARGA);</span>
+<span class="fc" id="L24">	LOGGER.info(&quot;flagRecarga de datosSesion: &quot; + flagRecarga);</span>
+<span class="fc bfc" id="L25" title="All 2 branches covered.">	if (Constantes.FLAG_RECARGA_ACTIVO.equals(flagRecarga)) {</span>
+<span class="fc" id="L26">	  return true;</span>
+	} else {
+<span class="fc" id="L28">	  return false;</span>
+	}
+  }
+
+  public String parseRechargeQueryString(String raw) {
+
+	try {
+<span class="fc bfc" id="L35" title="All 2 branches covered.">	  if (raw.trim().equals(Constantes.FLAG_RECARGA_ACTIVO)) {</span>
+<span class="fc" id="L36">		return Constantes.FLAG_RECARGA_ACTIVO;</span>
+	  } else {
+<span class="fc" id="L38">		return Constantes.FLAG_RECARGA_INACTIVO;</span>
+	  }
+<span class="fc" id="L40">	} catch (Exception e) {</span>
+<span class="fc" id="L41">	  LOGGER.error(&quot;Error parseando flag de recarga: &quot; + e.getMessage());</span>
+<span class="fc" id="L42">	  return Constantes.FLAG_RECARGA_INACTIVO;</span>
+	}
+  }
+
+  public String setSafelySessionVariableItem(IXml datosSession,
+	  String itemLabel, String itemValue) {
+	try {
+<span class="fc" id="L49">	  datosSession.findElement(itemLabel).setText(itemValue);</span>
+<span class="fc" id="L50">	  return datosSession.findElement(itemLabel).getText();</span>
+<span class="fc" id="L51">	} catch (Exception e) {</span>
+<span class="fc" id="L52">	  LOGGER.error(String.format(</span>
+<span class="fc" id="L53">		  &quot;Error controlado guardando variable de sesion %s&quot;, itemLabel), e);</span>
+<span class="fc" id="L54">	  return Constantes.VALOR_VACIO;</span>
+	}
+  }
+
+  public String getSafelySessionVariableItem(IXml datosSession, String itemLabel) {
+	try {
+<span class="fc" id="L60">	  return datosSession.findElement(itemLabel).getText();</span>
+<span class="fc" id="L61">	} catch (Exception e) {</span>
+<span class="fc" id="L62">	  LOGGER.error(String.format(</span>
+<span class="fc" id="L63">		  &quot;Error controlado leyendo variable de sesion %s&quot;, itemLabel), e);</span>
+<span class="fc" id="L64">	  return Constantes.VALOR_VACIO;</span>
+	}
+  }
+
+  public String startAndSaveSessionID(IXml datosSession) {
+<span class="fc" id="L69">	String idTransaccionUnico = UUID.randomUUID().toString();</span>
+<span class="fc" id="L70">	LOGGER.info(&quot;Se creo idSesion: [&quot; + idTransaccionUnico + &quot;]&quot;);</span>
+<span class="fc" id="L71">	return setSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L72">	    Constantes.SES_ID_TRANSACCION_UNICO, idTransaccionUnico);</span>
+  }
+
+  public String setBodyRequestSessionId(IXml datosSession,
+	  BodyRequest bodyRequest) {
+<span class="fc" id="L77">	bodyRequest.setIdSesion(getSafelySessionVariableItem(datosSession,</span>
+<span class="fc" id="L78">	    Constantes.SES_ID_TRANSACCION_UNICO));</span>
+<span class="fc" id="L79">	return bodyRequest.getIdSesion();</span>
+  }
+
+  /***
+   * 
+   * @param datosSesion
+   * @param msisdnHeader
+   *          debe incluir el codigo de pais 51 seguido de 9 digitos
+   * @param msisdnHeader2
+   *          debe incluir el codigo de pais 51 seguido de 9 digitos
+   * @return
+   */
+  public String storeOriginalLine(IXml datosSesion, String msisdnHeader,
+	  String msisdnHeader2) {
+	try {
+<span class="fc" id="L94">	  String lineaOriginal = Constantes.VALOR_VACIO;</span>
+<span class="fc" id="L95">	  LOGGER.info(String.format(</span>
+<span class="fc" id="L96">		  &quot; storeOriginalLine [msisdnHeader: %s, msisdnHeader2: %s]&quot;,</span>
+<span class="fc" id="L97">		  msisdnHeader, msisdnHeader2));</span>
+<span class="fc" id="L98">	  String logResult = Constantes.VALOR_VACIO;</span>
+<span class="fc bfc" id="L99" title="All 4 branches covered.">	  if (null != msisdnHeader &amp;&amp; !msisdnHeader.isEmpty()</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">		  &amp;&amp; msisdnHeader.length() == 11) {</span>
+<span class="fc" id="L101">		lineaOriginal = msisdnHeader;</span>
+<span class="fc bfc" id="L102" title="All 4 branches covered.">	  } else if (null != msisdnHeader2 &amp;&amp; !msisdnHeader2.isEmpty()</span>
+<span class="fc bfc" id="L103" title="All 2 branches covered.">		  &amp;&amp; msisdnHeader2.length() == 11) {</span>
+<span class="fc" id="L104">		lineaOriginal = msisdnHeader2;</span>
+	  }
+<span class="fc" id="L106">	  datosSesion.findElement(Constantes.LINEA_ORIGINAL).setText(lineaOriginal);</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">	  if (!lineaOriginal.equalsIgnoreCase(Constantes.VALOR_VACIO)) {</span>
+<span class="fc" id="L108">		logResult = &quot;Se registró linea original en comprasRoot: &quot;;</span>
+<span class="fc" id="L109">	  } else {</span>
+<span class="fc" id="L110">		logResult = &quot;No se registra linea original en comprasRoot: &quot;;</span>
+	  }
+<span class="fc" id="L112">	  LOGGER.info(logResult</span>
+<span class="fc" id="L113">		  + datosSesion.findElement(Constantes.LINEA_ORIGINAL).getText());</span>
+<span class="fc" id="L114">	  return lineaOriginal;</span>
+<span class="fc" id="L115">	} catch (Exception e) {</span>
+<span class="fc" id="L116">	  return Constantes.VALOR_VACIO;</span>
+	}
+  }
+
+  public PincodeKeys getPincodeKeys(String codigoCategoria, String logPrefix) {
+	try {
+<span class="nc" id="L122">	  PincodeKeys keys = null;</span>
+<span class="nc" id="L123">	  String key = VariablesWas.getKeyPincode(codigoCategoria, logPrefix);</span>
+<span class="nc" id="L124">	  String salt = VariablesWas.getSaltPincode(codigoCategoria, logPrefix);</span>
+<span class="nc bnc" id="L125" title="All 4 branches missed.">	  if (key != null &amp;&amp; salt != null) {</span>
+<span class="nc" id="L126">		keys = new PincodeKeys();</span>
+<span class="nc" id="L127">		keys.setKey(key);</span>
+<span class="nc" id="L128">		keys.setSalt(salt);</span>
+<span class="nc" id="L129">		LOGGER.info(logPrefix + &quot;keys ok&quot;);</span>
+<span class="nc" id="L130">		return keys;</span>
+	  } else {
+<span class="nc" id="L132">		return null;</span>
+	  }
+<span class="nc" id="L134">	} catch (Exception e) {</span>
+<span class="nc" id="L135">	  return null;</span>
+	}
+  }
+
+  public IXml connectRest(URL url, String input, String metodo,
+	  WebAppAccess webAppAccess) {
+<span class="nc" id="L141">	ConnectionRest connRest = new ConnectionRest();</span>
+<span class="nc" id="L142">	return connRest.connectRest(url, input, metodo, webAppAccess);</span>
+  }
+
+  public IXml convertJson2Xml(String input) {
+<span class="nc" id="L146">	return JSONUtil.json2Xml(input);</span>
+  }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.8.202204050719</span>PortalRecargasServicios (10/11/2022 10:57:18 AM)</div></body></html>
